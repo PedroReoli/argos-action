@@ -94,3 +94,17 @@ python benchmark_argos.py --device cuda --paired-escalation --prompt-contract --
 ```
 
 The comparison keeps the prompt, scoring and escalation criterion fixed across the base model, LoRA v1, LoRA v2 and the paired continuation. Score the paired holdout once with the frozen recipe before using its errors to design a subsequent experiment.
+
+On this suite the original v2 scored 39/72 exact actions, with 10/36 valid escalations and zero unnecessary escalations. The paired continuation scored 35/72 exact actions, with 8/36 valid escalations and 7/36 unnecessary escalations. Its 36/36 actionable schema validations met that part of the criterion. The comparison motivated the explicit evidence checks. [Report and raw responses](results/argos-paired-colab.json)
+
+## Evidence checks experiment
+
+This continuation starts from the original v2 weights. Each response records whether the requested target is unique, missing or ambiguous, whether its state permits action, and whether the requested option is listed in the correct control. The three facts fit in the existing `thought` field. The scoring records their accuracy separately from the action and release criterion.
+
+Training uses 288 evidence-labelled examples across four domains and three tree syntaxes, plus 96 replay rows from the original dataset. The frozen evaluation uses 72 cases in three separate domains. Its audit checks for exact goal or tree overlap with the original data, the prior suites and the new training cases. The manifest SHA-256 is `7d7742ba6d223592c462f4813e3c26c2a94c70609e175dc56dc105612eca6ff1`. Both the original v2 and the continuation see the same evidence prompt and the same cases, with no tool execution. The three release limits are unchanged.
+
+```bash
+python train_argos_escalation.py --evidence --reference /path/to/v2 --output /path/to/v2-evidence
+python benchmark_argos.py --device cuda --evidence --prompt-contract --batch-size 4 \
+  --reference /path/to/v2 --candidate /path/to/v2-evidence --output /path/to/evidence-evaluation
+```

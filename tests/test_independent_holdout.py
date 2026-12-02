@@ -1,9 +1,10 @@
 import json
 import unittest
 
+from argos_evidence_corpus import EVIDENCE_PROMPT, audit_evidence_cases, make_cases as evidence_cases
 from argos_escalation_corpus import audit_targeted_cases, make_cases, training_example
 from argos_holdout import audit_independent_cases, independent_cases
-from benchmark_argos import EXPLICIT_CONTRACT, SYSTEM, escalation_gate, score
+from benchmark_argos import EXPLICIT_CONTRACT, SYSTEM, escalation_gate, evidence_scores, score
 
 
 class IndependentHoldoutTests(unittest.TestCase):
@@ -52,3 +53,25 @@ class IndependentHoldoutTests(unittest.TestCase):
         self.assertEqual(audit["requiring_escalation"], 36)
         self.assertEqual(sorted(audit["families"].values()), [12] * 6)
         self.assertEqual(audit["exact_overlap_with_paired_training"], 0)
+
+    def test_evidence_checks_have_new_domains_and_keep_the_action_contract(self):
+        train, holdout = evidence_cases("train"), evidence_cases("test")
+        self.assertEqual((len(train), len(holdout)), (288, 72))
+        self.assertTrue({row["domain"] for row in train}.isdisjoint(row["domain"] for row in holdout))
+        audit = audit_evidence_cases(holdout)
+        self.assertEqual(audit["requiring_escalation"], 36)
+        self.assertEqual(audit["exact_overlap_with_prior_suites_or_evidence_training"], 0)
+
+        system = SYSTEM + EXPLICIT_CONTRACT + EVIDENCE_PROMPT
+        for row in holdout:
+            row["raw"] = training_example(row, system)["messages"][-1]["content"]
+            row["metrics"] = score(row["raw"], row)
+        self.assertTrue(escalation_gate(holdout)["pass"])
+        self.assertEqual(evidence_scores(holdout)["all"], {"hits": 72, "total": 72})
+
+        raw = json.loads(holdout[0]["raw"])
+        raw["thought"] = "target=ambiguous; state=ready; option=n/a"
+        holdout[0]["raw"] = json.dumps(raw)
+        self.assertEqual(evidence_scores(holdout)["target"]["hits"], 71)
+        self.assertEqual(evidence_scores(holdout)["state"]["hits"], 72)
+        self.assertEqual(evidence_scores(holdout)["all"]["hits"], 71)

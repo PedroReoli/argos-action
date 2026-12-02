@@ -9,6 +9,7 @@ import random
 import time
 from pathlib import Path
 
+from argos_evidence_corpus import EVIDENCE_PROMPT, audit_evidence_cases, make_cases as evidence_cases
 from argos_escalation_corpus import audit_targeted_cases, make_cases
 from argos_mcp_bridge import ArgosPrediction, validate_tool_arguments, validate_verification_predicate
 from argos_holdout import audit_independent_cases, independent_cases
@@ -166,6 +167,21 @@ def verified_adapter(path):
     return provenance
 
 
+def evidence_scores(rows):
+    hits = dict.fromkeys(("target", "state", "option", "all"), 0)
+    for row in rows:
+        prediction = ArgosPrediction.from_raw(row["raw"])
+        if not isinstance(prediction, ArgosPrediction) or not isinstance(prediction.thought, str):
+            continue
+        actual = prediction.thought.lower().strip().rstrip(".").split(";")
+        checks = {part.strip() for part in actual}
+        expected = row["reason"].split("; ")
+        for part in expected:
+            hits[part.split("=")[0]] += part in checks
+        hits["all"] += len(actual) == 3 and set(expected) == checks
+    return {key: {"hits": count, "total": len(rows)} for key, count in hits.items()}
+
+
 def train_candidate(model, tokenizer, torch, peft, args):
     source = ROOT / "data/train.jsonl"
     raw = source.read_bytes()
@@ -226,7 +242,10 @@ def run(args):
         BASE, revision=BASE_REV, dtype=dtype, use_safetensors=True,
     ).to(args.device)
     holdout_audit = None
-    if args.paired_escalation:
+    if args.evidence:
+        all_rows = evidence_cases("test")
+        holdout_audit = audit_evidence_cases(all_rows)
+    elif args.paired_escalation:
         all_rows = make_cases("test")
         holdout_audit = audit_targeted_cases(all_rows)
     elif args.independent:
@@ -236,6 +255,8 @@ def run(args):
         all_rows = cases()
     rows = all_rows[:args.limit]
     system = SYSTEM + EXPLICIT_CONTRACT if args.prompt_contract else SYSTEM
+    if args.evidence:
+        system += EVIDENCE_PROMPT
     prompts = [
         tokenizer.apply_chat_template([
             {"role": "system", "content": system},
@@ -290,13 +311,16 @@ def run(args):
         report["runs"][name] = {"summary": summarise(results), "by_family": by_family, "cases": results}
         if holdout_audit:
             report["runs"][name]["escalation_gate"] = escalation_gate(results)
+        if args.evidence:
+            report["runs"][name]["evidence_checks"] = evidence_scores(results)
         save()
 
-    evaluate("base", model)
-    historical = peft.PeftModel.from_pretrained(model, V1, revision=V1_REV)
-    evaluate("lora-v1", historical)
-    model = historical.unload()
-    if args.paired_escalation:
+    if not args.evidence:
+        evaluate("base", model)
+        historical = peft.PeftModel.from_pretrained(model, V1, revision=V1_REV)
+        evaluate("lora-v1", historical)
+        model = historical.unload()
+    if args.paired_escalation or args.evidence:
         reference_state = verified_adapter(args.reference)
         provenance = verified_adapter(args.candidate)
         if (not reference_state.get("complete") or not provenance.get("complete")
@@ -309,7 +333,7 @@ def run(args):
         evaluate("lora-v2", reference)
         model = reference.unload()
         candidate = peft.PeftModel.from_pretrained(model, args.candidate)
-        evaluate("lora-v2-paired", candidate)
+        evaluate("lora-v2-evidence" if args.evidence else "lora-v2-paired", candidate)
         return
     if args.candidate:
         provenance = verified_adapter(args.candidate)
@@ -334,16 +358,18 @@ if __name__ == "__main__":
     suite = parser.add_mutually_exclusive_group()
     suite.add_argument("--independent", action="store_true", help="use the separately defined 72-case suite")
     suite.add_argument("--paired-escalation", action="store_true", help="score the frozen paired escalation suite")
+    suite.add_argument("--evidence", action="store_true", help="compare v2 and the evidence-trained continuation")
     parser.add_argument("--prompt-contract", action="store_true", help="spell out the bridge contract")
     parser.add_argument("--candidate", type=Path, help="reuse an existing pilot adapter and provenance")
     parser.add_argument("--reference", type=Path, help="the full v2 adapter used as the paired-training starting point")
     options = parser.parse_args()
-    available = 72 if options.independent or options.paired_escalation else len(cases())
+    independent = options.independent or options.paired_escalation or options.evidence
+    available = 72 if independent else len(cases())
     options.limit = available if options.limit is None else options.limit
-    if (options.independent or options.paired_escalation) and (options.candidate is None or not options.prompt_contract):
+    if independent and (options.candidate is None or not options.prompt_contract):
         parser.error("independent comparison requires --candidate and --prompt-contract")
-    if options.paired_escalation and options.reference is None:
-        parser.error("paired escalation requires the v2 --reference adapter")
+    if (options.paired_escalation or options.evidence) and options.reference is None:
+        parser.error("paired or evidence comparison requires the v2 --reference adapter")
     if not 1 <= options.limit <= available or min(
         options.threads, options.train_per_tool, options.max_new_tokens, options.batch_size
     ) < 1:

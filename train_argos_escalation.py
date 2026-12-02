@@ -6,6 +6,7 @@ import json
 import random
 from pathlib import Path
 
+from argos_evidence_corpus import EVIDENCE_PROMPT, audit_evidence_cases, make_cases as evidence_cases
 from argos_escalation_corpus import audit_targeted_cases, make_cases, training_example
 from benchmark_argos import BASE, BASE_REV, EXPLICIT_CONTRACT, SEED, SYSTEM
 
@@ -19,6 +20,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reference", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--evidence", action="store_true", help="train explicit target, state and option checks")
     args = parser.parse_args()
 
     import torch
@@ -42,9 +44,12 @@ def main():
     if dataset_sha != provenance["dataset_sha256"]["train"]:
         parser.error("replay dataset digest does not match the reference")
 
-    paired = make_cases("train")
-    holdout = audit_targeted_cases(make_cases("test"))
-    rows = [training_example(row, SYSTEM + EXPLICIT_CONTRACT) for row in paired]
+    make = evidence_cases if args.evidence else make_cases
+    audit = audit_evidence_cases if args.evidence else audit_targeted_cases
+    paired = make("train")
+    holdout = audit(make("test"))
+    system = SYSTEM + EXPLICIT_CONTRACT + (EVIDENCE_PROMPT if args.evidence else "")
+    rows = [training_example(row, system) for row in paired]
     rng = random.Random(SEED)
     replay = [json.loads(line)["messages"] for line in dataset_path.read_text(encoding="utf-8").splitlines()]
     rows.extend({"messages": messages} for messages in rng.sample(replay, 96))
@@ -80,13 +85,14 @@ def main():
     trainer.save_model()
     trainer.save_metrics("train", result.metrics)
     state = {
-        "experiment": "paired-escalation-v1", "base_model": BASE, "base_revision": BASE_REV,
+        "experiment": "evidence-checks-v1" if args.evidence else "paired-escalation-v1",
+        "base_model": BASE, "base_revision": BASE_REV,
         "reference_sha256": reference_sha, "adapter_sha256": file_sha(args.output / "adapter_model.safetensors"),
         "replay_dataset_sha256": dataset_sha, "holdout_sha256": holdout["sha256"],
         "training_rows_sha256": hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest(),
         "train_rows": len(rows), "paired_rows": len(paired), "replay_rows": 96,
         "optimizer_steps": trainer.state.global_step, "expected_optimizer_steps": trainer.state.max_steps,
-        "complete": trainer.state.global_step == trainer.state.max_steps == 54,
+        "complete": trainer.state.global_step == trainer.state.max_steps == (72 if args.evidence else 54),
         "hardware": torch.cuda.get_device_name(), "seed": SEED,
     }
     (args.output / "training_provenance.json").write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
