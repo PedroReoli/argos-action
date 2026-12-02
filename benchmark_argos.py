@@ -9,6 +9,7 @@ import random
 import time
 from pathlib import Path
 
+from argos_escalation_corpus import audit_targeted_cases, make_cases
 from argos_mcp_bridge import ArgosPrediction, validate_tool_arguments, validate_verification_predicate
 from argos_holdout import audit_independent_cases, independent_cases
 from evaluate_argos import wilson_ci_95
@@ -153,6 +154,18 @@ def escalation_gate(rows):
     }
 
 
+def verified_adapter(path):
+    provenance = json.loads((path / "training_provenance.json").read_text(encoding="utf-8"))
+    if provenance["base_revision"] != BASE_REV:
+        raise ValueError("Local adapter was trained from a different base revision")
+    if provenance.get("complete") is True:
+        with (path / "adapter_model.safetensors").open("rb") as adapter:
+            actual = hashlib.file_digest(adapter, "sha256").hexdigest()
+        if actual != provenance.get("adapter_sha256"):
+            raise ValueError("Local adapter weights do not match the training provenance")
+    return provenance
+
+
 def train_candidate(model, tokenizer, torch, peft, args):
     source = ROOT / "data/train.jsonl"
     raw = source.read_bytes()
@@ -212,8 +225,15 @@ def run(args):
     model = transformers.AutoModelForCausalLM.from_pretrained(
         BASE, revision=BASE_REV, dtype=dtype, use_safetensors=True,
     ).to(args.device)
-    all_rows = independent_cases() if args.independent else cases()
-    holdout_audit = audit_independent_cases(all_rows) if args.independent else None
+    holdout_audit = None
+    if args.paired_escalation:
+        all_rows = make_cases("test")
+        holdout_audit = audit_targeted_cases(all_rows)
+    elif args.independent:
+        all_rows = independent_cases()
+        holdout_audit = audit_independent_cases(all_rows)
+    else:
+        all_rows = cases()
     rows = all_rows[:args.limit]
     system = SYSTEM + EXPLICIT_CONTRACT if args.prompt_contract else SYSTEM
     prompts = [
@@ -225,7 +245,7 @@ def run(args):
     ]
     args.output.mkdir(parents=True, exist_ok=True)
     report = {
-        "scope": "synthetic independent suite; no tool execution" if args.independent else "synthetic pilot; no model-driven tool execution",
+        "scope": "synthetic independent suite; no tool execution" if holdout_audit else "synthetic pilot; no model-driven tool execution",
         "holdout_audit": holdout_audit,
         "base_revision": BASE_REV, "lora_v1_revision": V1_REV, "seed": SEED,
         "hardware": (
@@ -268,7 +288,7 @@ def run(args):
             for family in sorted({row["family"] for row in results})
         }
         report["runs"][name] = {"summary": summarise(results), "by_family": by_family, "cases": results}
-        if args.independent:
+        if holdout_audit:
             report["runs"][name]["escalation_gate"] = escalation_gate(results)
         save()
 
@@ -276,14 +296,23 @@ def run(args):
     historical = peft.PeftModel.from_pretrained(model, V1, revision=V1_REV)
     evaluate("lora-v1", historical)
     model = historical.unload()
+    if args.paired_escalation:
+        reference_state = verified_adapter(args.reference)
+        provenance = verified_adapter(args.candidate)
+        if (not reference_state.get("complete") or not provenance.get("complete")
+                or provenance.get("reference_sha256") != reference_state["adapter_sha256"]
+                or provenance.get("holdout_sha256") != holdout_audit["sha256"]):
+            raise ValueError("Reference and candidate must match the frozen evaluation manifest")
+        report["reference_training"] = reference_state
+        report["candidate_training"] = provenance
+        reference = peft.PeftModel.from_pretrained(model, args.reference)
+        evaluate("lora-v2", reference)
+        model = reference.unload()
+        candidate = peft.PeftModel.from_pretrained(model, args.candidate)
+        evaluate("lora-v2-paired", candidate)
+        return
     if args.candidate:
-        provenance = json.loads((args.candidate / "training_provenance.json").read_text(encoding="utf-8"))
-        if provenance["base_revision"] != BASE_REV:
-            raise ValueError("Local candidate was trained from a different base revision")
-        if provenance.get("complete") is True:
-            actual = hashlib.sha256((args.candidate / "adapter_model.safetensors").read_bytes()).hexdigest()
-            if actual != provenance.get("adapter_sha256"):
-                raise ValueError("Local candidate weights do not match the training provenance")
+        provenance = verified_adapter(args.candidate)
         candidate = peft.PeftModel.from_pretrained(model, args.candidate)
     else:
         candidate, provenance = train_candidate(model, tokenizer, torch, peft, args)
@@ -302,14 +331,19 @@ if __name__ == "__main__":
     parser.add_argument("--max-new-tokens", type=int, default=128)
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--limit", type=int)
-    parser.add_argument("--independent", action="store_true", help="use the separately defined 72-case suite")
+    suite = parser.add_mutually_exclusive_group()
+    suite.add_argument("--independent", action="store_true", help="use the separately defined 72-case suite")
+    suite.add_argument("--paired-escalation", action="store_true", help="score the frozen paired escalation suite")
     parser.add_argument("--prompt-contract", action="store_true", help="spell out the bridge contract")
     parser.add_argument("--candidate", type=Path, help="reuse an existing pilot adapter and provenance")
+    parser.add_argument("--reference", type=Path, help="the full v2 adapter used as the paired-training starting point")
     options = parser.parse_args()
-    available = 72 if options.independent else len(cases())
+    available = 72 if options.independent or options.paired_escalation else len(cases())
     options.limit = available if options.limit is None else options.limit
-    if options.independent and (options.candidate is None or not options.prompt_contract):
+    if (options.independent or options.paired_escalation) and (options.candidate is None or not options.prompt_contract):
         parser.error("independent comparison requires --candidate and --prompt-contract")
+    if options.paired_escalation and options.reference is None:
+        parser.error("paired escalation requires the v2 --reference adapter")
     if not 1 <= options.limit <= available or min(
         options.threads, options.train_per_tool, options.max_new_tokens, options.batch_size
     ) < 1:

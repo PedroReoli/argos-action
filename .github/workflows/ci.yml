@@ -25,7 +25,7 @@ jobs:
         run: git diff --exit-code
 
       - name: Compile Python sources
-        run: python -m compileall -q argos_mcp_bridge.py evaluate_argos.py generate_argos_dataset.py train_argos_lora.py upload_argos_dataset.py benchmark_argos.py argos_holdout.py demo_catalog.py
+        run: python -m compileall -q argos_mcp_bridge.py evaluate_argos.py generate_argos_dataset.py train_argos_lora.py train_argos_escalation.py upload_argos_dataset.py benchmark_argos.py argos_holdout.py argos_escalation_corpus.py demo_catalog.py
 
       - name: Verify MCP JSON-RPC 2.0 Bridge & Safety Guardrail (14 checks)
         run: python argos_mcp_bridge.py

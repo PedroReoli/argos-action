@@ -80,3 +80,17 @@ Publish the full evaluation report after all three labelled runs finish. Verify 
 ## Colab result
 
 The [full report](results/argos-v2-colab.json) contains 216 responses, the exact prompt, per-family scores, and the training provenance. The v2 run completed 321 optimizer updates on the Tesla T4. It scored 35/72 exact actions (95% Wilson interval 37.43% to 59.93%) and 6/36 valid escalations (95% Wilson interval 7.87% to 31.89%). All six valid escalations came from the disabled-control family. The candidate had 0/36 unnecessary escalations and 36/36 schema-valid actionable responses. It missed the escalation criterion and remains an [experimental adapter](https://huggingface.co/pedroreoli/argos-action-1.5b/tree/main/experiments/v2).
+
+## Paired escalation experiment
+
+The continuation starts from the verified v2 weights. It adds 96 pairs with a shared objective and a different accessibility state. Each pair contains an actionable case and an escalation case. The continuation also uses 96 seeded replay rows from the original training split to retain coverage outside the six escalation families.
+
+The new holdout uses a different accessibility representation and separate scenarios. It contains 36 actionable cases and 36 escalation cases across the same six failure families. The audit checks for exact objective and tree overlap with the original data and the paired training cases. The manifest SHA-256 is `081b861bc7a49e6dfdb2542c4789dfa316864e8dc587398515ac8574d9740613`. Results describe these synthetic pairs. Each arm of a pair shares an objective, so the cases are related.
+
+```bash
+python train_argos_escalation.py --reference /path/to/v2 --output /path/to/v2-paired
+python benchmark_argos.py --device cuda --paired-escalation --prompt-contract --batch-size 4 \
+  --reference /path/to/v2 --candidate /path/to/v2-paired --output /path/to/paired-evaluation
+```
+
+The comparison keeps the prompt, scoring and escalation criterion fixed across the base model, LoRA v1, LoRA v2 and the paired continuation. Score the paired holdout once with the frozen recipe before using its errors to design a subsequent experiment.
