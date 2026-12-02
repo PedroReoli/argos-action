@@ -11,7 +11,7 @@
 > **Argos-Action-1.5B** is an open research prototype exploring how a compact `1.5B` Small Language Model (`Qwen/Qwen2.5-1.5B-Instruct` + LoRA `r=16, alpha=32`) can serve as a single-turn UI action policy over **Semantic Accessibility Trees (AXTree / Windows UIA)**, paired with a **Deterministic Pre-Execution Model Context Protocol (MCP) Safety Gateway (`SafetyPolicyEngine`)** for Defense-in-Depth.
 
 > [!IMPORTANT]
-> **Artifact lineage:** the published LoRA adapter is the original adapter evaluated in the v1 post-mortem. The v2 dataset, training pipeline, bridge, and guardrail are available, but this repository does not yet contain a reproducible v2 training provenance artifact or a completed v2 live-inference report (`stage_3_live_model_inference_benchmark` is `null`). Treat v2 neural-policy gains as pending until the adapter is retrained and compared against the unadapted base model on a template-disjoint holdout.
+> **Artifact lineage.** The model repository keeps the original v1 LoRA at its root and publishes the fully trained [v2 experiment](https://huggingface.co/pedroreoli/argos-action-1.5b/tree/main/experiments/v2) in the same repository. The v2 candidate improved exact actions from 12/72 to 35/72 against v1 and missed the escalation criterion with 6/36 valid escalations.
 
 📄 **Deep-Dive Engineering Whitepaper:** [`docs/ARCHITECTURE_AND_SAFETY_V2.md`](docs/ARCHITECTURE_AND_SAFETY_V2.md)  
 📝 **Part 1 Technical Post-Mortem (Medium):** [*"Meu script disse 100%. Ele só tinha validado o gerador"*](https://medium.com/@pedrosousa2160/meu-script-disse-100-ele-s%C3%B3-tinha-validado-o-gerador-d7433b381927)  
@@ -27,7 +27,17 @@ The catalog demo runs the Python bridge on a prepared proposal, applies only the
 
 The local demo also replays the recorded v1 response for two buttons both named **Details**. The Python bridge converts the saved response, then the browser verifies that only the correct product details opened. The same replay stops when the recorded target disappears. [Replay the recorded response](docs/BENCHMARK_PILOT.md#replay-a-recorded-model-response)
 
-The next v2 acceptance test is defined in the [independent validation protocol](docs/V2_VALIDATION.md). It has 72 synthetic cases across 12 families, including 36 expected escalations. The full v2 training and three-checkpoint run are pending.
+## Independent evaluation after full v2 training
+
+The T4 run trained the v2 adapter on 1,700 rows for 321 optimizer updates. All three checkpoints used the same explicit prompt and 72 synthetic cases across 12 families. See the [validation protocol](docs/V2_VALIDATION.md) and [raw responses and provenance](docs/results/argos-v2-colab.json).
+
+| Checkpoint | Valid schema | Correct tool | Correct target | Exact action | Valid escalation | Unnecessary escalation |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen2.5-1.5B-Instruct | 15/72 | 20/72 | 26/36 | 6/72 | 0/36 | 0/36 |
+| LoRA v1 | 42/72 | 30/72 | 28/36 | 12/72 | 0/36 | 1/36 |
+| LoRA v2 | 72/72 | 42/72 | 30/36 | 35/72 | 6/36 | 0/36 |
+
+The v2 gate required at least 33/36 valid escalations, at most 3/36 unnecessary escalations, and at least 33/36 schema-valid actionable responses. The v2 candidate passed the last two checks with 0/36 and 36/36, respectively. It escalated all six disabled-control cases and missed all 30 cases in the other five escalation families. The evaluation scored proposed actions offline.
 
 The [pilot comparison](docs/results/argos-pilot-minimal.json) ran the base, the published LoRA v1 and a rank-4 adapter trained on 12 v2 e-commerce examples against the same 12 synthetic cases. The initial prompt yielded 9/12, 7/12 and 9/12 tool matches, respectively. All three produced 0/12 actions meeting the full contract and the reference arguments. The raw responses show where the decision and the format diverged.
 
@@ -39,7 +49,7 @@ After inspecting the failures, we ran a [prompt diagnostic](docs/results/argos-p
 | Published LoRA v1 | 6/12 | 9/12 | 5/6 | 5/12 | 0/6 |
 | LoRA pilot trained on a v2 subset | 3/12 | 9/12 | 6/6 | 0/12 | 0/6 |
 
-In one case, the v1 adapter selected the correct **Details** button among two buttons with identical names. The pilot found all six reference targets in this diagnostic, while its complete actions still failed the contract or reference checks. The test is small, synthetic and reused for the prompt diagnostic. The full v2 training run and independent evaluation remain pending.
+In one case, the v1 adapter selected the correct **Details** button among two buttons with identical names. The pilot found all six reference targets in this diagnostic, while its complete actions still failed the contract or reference checks. The test is small, synthetic and reused for the prompt diagnostic.
 
 ## 🔬 Why Argos v2.0 Exists (From v1 Post-Mortem to Defense-in-Depth)
 
@@ -83,7 +93,8 @@ All metrics below are verified by `python evaluate_argos.py` (`data/metadata/eva
 | Specification | Value | Verification & Scope |
 | :--- | :---: | :--- |
 | **Base Model** | `Qwen/Qwen2.5-1.5B-Instruct` | 1.54B parameter base checkpoint |
-| **Published LoRA Adapter (v1 weights)** | `r=16, alpha=32`, 7 projections | 18,464,768 trainable params (392 tensors, BF16, 36.98 MB); v2 retraining/evaluation pending |
+| **Published LoRA Adapter (v1 weights)** | `r=16, alpha=32`, 7 projections | 18,464,768 trainable params (392 tensors, BF16, 36.98 MB) |
+| **Experimental LoRA v2** | `r=16, alpha=32`, 7 projections | 321 updates on Tesla T4. The holdout escalation criterion failed. |
 | **Dataset v2.0 Splits** | `1,700` Train / `300` Test | **100% unique rows** (`1,700/1,700` & `300/300`), `0/300` exact input overlap |
 | **Domain Balance** | 5 Domains | `340` per domain in Train / `60` per domain in Test |
 | **Tool Distribution (Train)** | All 6 Tools | `click`: 340 · `escalate_human`: 340 · `type_text`: 280 · `select_option`: 260 · `press_hotkey`: 240 · `scroll`: 240 |

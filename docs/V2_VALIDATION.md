@@ -25,6 +25,28 @@ python train_argos_lora.py --device cuda --max-minutes 45 --output /content/driv
 
 Mount your Drive before running this example so the log and checkpoints can survive runtime disconnection. The CUDA recipe uses NF4 base weights, batches of four and four gradient accumulation steps. The trainer writes checkpoints every ten optimizer steps. Each timed segment finishes its current step and saves a checkpoint. If training stops early, resume from the newest complete `checkpoint-*` subdirectory with `--resume`, keeping the same output directory and settings.
 
+### Resuming the final partial batch with Transformers 4.56.2
+
+The Colab run exposed a boundary case in `Trainer._inner_training_loop`. After resuming inside the final epoch, `step` counted from the resumed iterator while `steps_in_epoch` still described the full epoch. The final partial accumulation group went through the loop without an optimizer update. Training stopped at 320 of the 321 expected updates. The notebook corrected the boundary in its runtime, then resumed from `checkpoint-320` with the original optimizer and scheduler state. The change was limited to that dependency installation.
+
+```python
+from importlib.metadata import version
+from importlib.util import find_spec
+from pathlib import Path
+
+assert version("transformers") == "4.56.2"
+trainer = Path(find_spec("transformers").origin).with_name("trainer.py")
+source = trainer.read_text(encoding="utf-8")
+before = "or (step + 1) == steps_in_epoch"
+after = "or (step + 1 + steps_skipped) == steps_in_epoch"
+if source.count(before) == 1 and after not in source:
+    trainer.write_text(source.replace(before, after), encoding="utf-8")
+elif source.count(after) != 1:
+    raise RuntimeError("Unexpected Trainer synchronization code")
+```
+
+Start the trainer in a fresh Python process after applying the correction. The runtime and loss values emitted by Trainer describe the last segment after resume.
+
 Once `training_provenance.json` says `complete: true`, run all three checkpoints through the fixed holdout:
 
 ```bash
@@ -54,3 +76,7 @@ To continue, use the same command with the exact checkpoint directory as `--resu
 ## Publication checklist
 
 Publish the full evaluation report after all three labelled runs finish. Verify that candidate provenance advertises a complete training run and that its recorded adapter hash matches the file. Include the exact escalation denominators and pass state. Keep the historical v1 checkpoint available to reproduce the comparison. Publish the full candidate and its provenance together, and cite the corresponding GitHub commit and Hub revision in the report.
+
+## Colab result
+
+The [full report](results/argos-v2-colab.json) contains 216 responses, the exact prompt, per-family scores, and the training provenance. The v2 run completed 321 optimizer updates on the Tesla T4. It scored 35/72 exact actions (95% Wilson interval 37.43% to 59.93%) and 6/36 valid escalations (95% Wilson interval 7.87% to 31.89%). All six valid escalations came from the disabled-control family. The candidate had 0/36 unnecessary escalations and 36/36 schema-valid actionable responses. It missed the escalation criterion and remains an [experimental adapter](https://huggingface.co/pedroreoli/argos-action-1.5b/tree/main/experiments/v2).
