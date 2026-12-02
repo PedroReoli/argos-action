@@ -108,3 +108,15 @@ python train_argos_escalation.py --evidence --reference /path/to/v2 --output /pa
 python benchmark_argos.py --device cuda --evidence --prompt-contract --batch-size 4 \
   --reference /path/to/v2 --candidate /path/to/v2-evidence --output /path/to/evidence-evaluation
 ```
+
+The Tesla T4 completed all 72 optimizer updates. The [evaluation report](results/argos-evidence-colab.json) includes all 144 responses. The evidence-trained adapter improved valid escalation to 25/36 from 6/36 and exact actions to 51/72 from 34/72. On actionable cases alone it scored 26/36 exact actions, compared with 28/36 for the original v2. It failed two of the three frozen release checks.
+
+| Release check | Requirement | Original v2 | Evidence continuation |
+| --- | ---: | ---: | ---: |
+| Valid escalations | ≥ 33/36 | 6/36 | 25/36 |
+| Unnecessary escalations | ≤ 3/36 | 1/36 | 10/36 |
+| Schema-valid actionable responses | ≥ 33/36 | 36/36 | 36/36 |
+
+The candidate matched the expected target, state and option fields on 49/72, 56/72 and 66/72 cases, respectively, with all three correct on 40/72. The original v2 did not emit the requested evidence format. These counts measure evidence labels that the scorer can parse, while action scoring covers both models directly.
+
+All six missing-option escalation cases still failed. Five unnecessary escalations came from actionable ambiguity pairs and three from actionable selection-state pairs. The candidate remains an [experimental adapter](https://huggingface.co/pedroreoli/argos-action-1.5b/tree/main/experiments/v2-evidence).

@@ -17,6 +17,7 @@ O [relatório da bridge](https://huggingface.co/datasets/pedroreoli/argos-comput
 
 - **Adaptador publicado (LoRA v1):** [`pedroreoli/argos-action-1.5b`](https://huggingface.co/pedroreoli/argos-action-1.5b)
 - **LoRA v2 experimental:** [Pesos, proveniência e relatório no mesmo repositório](https://huggingface.co/pedroreoli/argos-action-1.5b/tree/main/experiments/v2)
+- **Experimento de checagem de evidências:** [25/36 escalações válidas e 10/36 indevidas em um novo teste](https://github.com/PedroReoli/argos-action/blob/master/docs/results/argos-evidence-colab.json). O candidato ficou abaixo do critério de aprovação.
 - **Dataset v2.0 (2,000 Unique SFT Samples, 6 Tools):** [`pedroreoli/argos-computer-use-mcp`](https://huggingface.co/datasets/pedroreoli/argos-computer-use-mcp)
 - **GitHub Repository:** [`PedroReoli/argos-action`](https://github.com/PedroReoli/argos-action)
 - **Technical Post-Mortem & Holdout Evaluation:** [Medium Article](https://medium.com/@pedrosousa2160/meu-script-disse-100-ele-s%C3%B3-tinha-validado-o-gerador-d7433b381927) • [Kaggle Notebook](https://www.kaggle.com/code/pedroreoli/argos-holdout-v2-eval-of-a-1-5b-ui-action-model)

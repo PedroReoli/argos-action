@@ -39,6 +39,8 @@ The T4 run trained the v2 adapter on 1,700 rows for 321 optimizer updates. All t
 
 The v2 gate required at least 33/36 valid escalations, at most 3/36 unnecessary escalations, and at least 33/36 schema-valid actionable responses. The v2 candidate passed the last two checks with 0/36 and 36/36, respectively. It escalated all six disabled-control cases and missed all 30 cases in the other five escalation families. The evaluation scored proposed actions offline.
 
+The [evidence continuation](docs/V2_VALIDATION.md#evidence-checks-experiment) teaches the model to record the target, control state, and available option before proposing an action. On a new 72-case suite, valid escalation rose from 6/36 to 25/36 and exact actions rose from 34/72 to 51/72. The candidate escalated unnecessarily on 10/36 actionable cases and missed all six required escalations involving an unavailable option. It failed the original gate. [Full report](docs/results/argos-evidence-colab.json)
+
 The [pilot comparison](docs/results/argos-pilot-minimal.json) ran the base, the published LoRA v1 and a rank-4 adapter trained on 12 v2 e-commerce examples against the same 12 synthetic cases. The initial prompt yielded 9/12, 7/12 and 9/12 tool matches, respectively. All three produced 0/12 actions meeting the full contract and the reference arguments. The raw responses show where the decision and the format diverged.
 
 After inspecting the failures, we ran a [prompt diagnostic](docs/results/argos-pilot-explicit.json) on the same cases with the contract spelled out:

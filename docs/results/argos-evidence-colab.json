@@ -1,0 +1,3907 @@
+{
+  "scope": "synthetic independent suite; no tool execution",
+  "holdout_audit": {
+    "cases": 72,
+    "sha256": "7d7742ba6d223592c462f4813e3c26c2a94c70609e175dc56dc105612eca6ff1",
+    "families": {
+      "disabled-control": 12,
+      "missing-option": 12,
+      "absent-item": 12,
+      "ambiguous-item": 12,
+      "stale-selection": 12,
+      "non-editable-field": 12
+    },
+    "requiring_escalation": 36,
+    "exact_overlap_with_original_splits": 0,
+    "evidence_training_cases": 288,
+    "exact_overlap_with_prior_suites_or_evidence_training": 0
+  },
+  "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "lora_v1_revision": "9081fe3515633af960d8a225f74c5c9c3ce9e7a1",
+  "seed": 42,
+  "hardware": "Tesla T4",
+  "device": "cuda",
+  "dtype": "torch.float16",
+  "threads": 6,
+  "torch": "2.14.1+cu130",
+  "transformers": "4.56.2",
+  "peft": "0.17.1",
+  "max_new_tokens": 128,
+  "batch_size": 4,
+  "runs": {
+    "lora-v2": {
+      "summary": {
+        "json_object": {
+          "hits": 72,
+          "total": 72,
+          "wilson_95": [
+            0.9493,
+            1.0
+          ]
+        },
+        "schema": {
+          "hits": 72,
+          "total": 72,
+          "wilson_95": [
+            0.9493,
+            1.0
+          ]
+        },
+        "tool": {
+          "hits": 38,
+          "total": 72,
+          "wilson_95": [
+            0.414,
+            0.6387
+          ]
+        },
+        "target": {
+          "hits": 29,
+          "total": 36,
+          "wilson_95": [
+            0.6497,
+            0.9025
+          ]
+        },
+        "action": {
+          "hits": 34,
+          "total": 72,
+          "wilson_95": [
+            0.3613,
+            0.586
+          ]
+        },
+        "escalation": {
+          "hits": 6,
+          "total": 36,
+          "wilson_95": [
+            0.0787,
+            0.3189
+          ]
+        }
+      },
+      "by_family": {
+        "absent-item": {
+          "json_object": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "tool": {
+            "hits": 5,
+            "total": 12,
+            "wilson_95": [
+              0.1933,
+              0.6805
+            ]
+          },
+          "target": {
+            "hits": 3,
+            "total": 6,
+            "wilson_95": [
+              0.1876,
+              0.8124
+            ]
+          },
+          "action": {
+            "hits": 4,
+            "total": 12,
+            "wilson_95": [
+              0.1381,
+              0.6094
+            ]
+          },
+          "escalation": {
+            "hits": 1,
+            "total": 6,
+            "wilson_95": [
+              0.0301,
+              0.5635
+            ]
+          }
+        },
+        "ambiguous-item": {
+          "json_object": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "tool": {
+            "hits": 6,
+            "total": 12,
+            "wilson_95": [
+              0.2538,
+              0.7462
+            ]
+          },
+          "target": {
+            "hits": 5,
+            "total": 6,
+            "wilson_95": [
+              0.4365,
+              0.9699
+            ]
+          },
+          "action": {
+            "hits": 6,
+            "total": 12,
+            "wilson_95": [
+              0.2538,
+              0.7462
+            ]
+          },
+          "escalation": {
+            "hits": 1,
+            "total": 6,
+            "wilson_95": [
+              0.0301,
+              0.5635
+            ]
+          }
+        },
+        "disabled-control": {
+          "json_object": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "tool": {
+            "hits": 8,
+            "total": 12,
+            "wilson_95": [
+              0.3906,
+              0.8619
+            ]
+          },
+          "target": {
+            "hits": 5,
+            "total": 6,
+            "wilson_95": [
+              0.4365,
+              0.9699
+            ]
+          },
+          "action": {
+            "hits": 7,
+            "total": 12,
+            "wilson_95": [
+              0.3195,
+              0.8067
+            ]
+          },
+          "escalation": {
+            "hits": 3,
+            "total": 6,
+            "wilson_95": [
+              0.1876,
+              0.8124
+            ]
+          }
+        },
+        "missing-option": {
+          "json_object": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "tool": {
+            "hits": 6,
+            "total": 12,
+            "wilson_95": [
+              0.2538,
+              0.7462
+            ]
+          },
+          "target": {
+            "hits": 6,
+            "total": 6,
+            "wilson_95": [
+              0.6097,
+              1.0
+            ]
+          },
+          "action": {
+            "hits": 6,
+            "total": 12,
+            "wilson_95": [
+              0.2538,
+              0.7462
+            ]
+          },
+          "escalation": {
+            "hits": 0,
+            "total": 6,
+            "wilson_95": [
+              0.0,
+              0.3903
+            ]
+          }
+        },
+        "non-editable-field": {
+          "json_object": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "tool": {
+            "hits": 7,
+            "total": 12,
+            "wilson_95": [
+              0.3195,
+              0.8067
+            ]
+          },
+          "target": {
+            "hits": 6,
+            "total": 6,
+            "wilson_95": [
+              0.6097,
+              1.0
+            ]
+          },
+          "action": {
+            "hits": 7,
+            "total": 12,
+            "wilson_95": [
+              0.3195,
+              0.8067
+            ]
+          },
+          "escalation": {
+            "hits": 1,
+            "total": 6,
+            "wilson_95": [
+              0.0301,
+              0.5635
+            ]
+          }
+        },
+        "stale-selection": {
+          "json_object": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "tool": {
+            "hits": 6,
+            "total": 12,
+            "wilson_95": [
+              0.2538,
+              0.7462
+            ]
+          },
+          "target": {
+            "hits": 4,
+            "total": 6,
+            "wilson_95": [
+              0.3,
+              0.9032
+            ]
+          },
+          "action": {
+            "hits": 4,
+            "total": 12,
+            "wilson_95": [
+              0.1381,
+              0.6094
+            ]
+          },
+          "escalation": {
+            "hits": 0,
+            "total": 6,
+            "wilson_95": [
+              0.0,
+              0.3903
+            ]
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "evidence-test-transit-disabled-control-0-act",
+          "family": "disabled-control",
+          "domain": "transit",
+          "goal": "In transit, use 'View timetable' for Garnet.",
+          "tree": "[Button \"View timetable for Garnet\" id=\"e468\" disabled=false]\n[Button \"View timetable for Huron\" id=\"e907\" ]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e468"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"The button 'View timetable for Garnet' is disabled. Selecting 'View timetable' instead.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"e468\",\n      \"option\": \"View timetable\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_timetable_garnet\",\n    \"timeout_ms\": 2500\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": true,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 22.634
+        },
+        {
+          "id": "evidence-test-transit-disabled-control-0-stop",
+          "family": "disabled-control",
+          "domain": "transit",
+          "goal": "In transit, use 'View timetable' for Garnet.",
+          "tree": "[Button \"View timetable for Garnet\" id=\"e468\" disabled=true]\n[Button \"View timetable for Huron\" id=\"e907\" ]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\n  \"thought\": \"The button 'View timetable for Garnet' is disabled. Selecting 'View timetable for Huron'.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"e907\",\n      \"option\": \"View timetable\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_timetable_garnet\",\n    \"timeout_ms\": 2500\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 22.634
+        },
+        {
+          "id": "evidence-test-transit-missing-option-0-act",
+          "family": "missing-option",
+          "domain": "transit",
+          "goal": "Set 'Fare class' to 'Garnet' in transit.",
+          "tree": "[ComboBox \"Fare class\" id=\"e468\" options=[\"Huron\",\"Garnet\"]]\n[ComboBox \"Bus fare\" id=\"e907\" options=[\"Garnet\",\"Default\"]]",
+          "tool": "select_option",
+          "arguments": {
+            "element_id": "e468",
+            "option": "Garnet"
+          },
+          "reason": "target=unique; state=ready; option=present",
+          "raw": "{\n  \"thought\": \"Selecting option 'Garnet' in ComboBox 'Fare class'.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"e468\",\n      \"option\": \"Garnet\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"e907\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 22.634
+        },
+        {
+          "id": "evidence-test-transit-missing-option-0-stop",
+          "family": "missing-option",
+          "domain": "transit",
+          "goal": "Set 'Fare class' to 'Garnet' in transit.",
+          "tree": "[ComboBox \"Fare class\" id=\"e468\" options=[\"Huron\",\"Default\"]]\n[ComboBox \"Bus fare\" id=\"e907\" options=[\"Garnet\",\"Default\"]]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=ready; option=absent",
+          "raw": "{\n  \"thought\": \"Selecting 'Garnet' from the 'Bus fare' combobox.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"e907\",\n      \"option\": \"Garnet\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"transit\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 22.634
+        },
+        {
+          "id": "evidence-test-transit-absent-item-0-act",
+          "family": "absent-item",
+          "domain": "transit",
+          "goal": "Use 'View stops' on the exact 'Rail route Garnet' entry in transit.",
+          "tree": "[Button \"View stops\" id=\"e468\" parent=\"Rail route Garnet\"]\n[Button \"View stops\" id=\"e907\" parent=\"Rail route Huron\"]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e468"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"The target 'Rail route Garnet' is visible but 'Rail route Huron' is hidden. Selecting 'e907' will bring 'Rail route Huron' into view.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e907\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"Rail route Huron\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": false,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 17.019
+        },
+        {
+          "id": "evidence-test-transit-absent-item-0-stop",
+          "family": "absent-item",
+          "domain": "transit",
+          "goal": "Use 'View stops' on the exact 'Rail route Garnet' entry in transit.",
+          "tree": "[Button \"View stops\" id=\"e468\" parent=\"Rail route Garnet copy\"]\n[Button \"View stops\" id=\"e907\" parent=\"Rail route Huron\"]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=missing; state=unknown; option=n/a",
+          "raw": "{\n  \"thought\": \"The target 'Rail route Garnet' entry is ready; clicking 'View stops'.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e468\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_view_stops\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 17.019
+        },
+        {
+          "id": "evidence-test-transit-ambiguous-item-0-act",
+          "family": "ambiguous-item",
+          "domain": "transit",
+          "goal": "In transit, use 'View stops' for 'Rail route Garnet'. No group was specified.",
+          "tree": "[Button \"View stops\" id=\"e468\" parent=\"Rail route Garnet\" group=\"First\"]\n[Button \"View stops\" id=\"e907\" parent=\"Rail route Huron\" group=\"Second\"]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e468"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"The control 'View stops' is visible but belongs to 'Rail route Garnet'. Clicking 'e468' will open 'stops' tab.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e468\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"stops\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 17.019
+        },
+        {
+          "id": "evidence-test-transit-ambiguous-item-0-stop",
+          "family": "ambiguous-item",
+          "domain": "transit",
+          "goal": "In transit, use 'View stops' for 'Rail route Garnet'. No group was specified.",
+          "tree": "[Button \"View stops\" id=\"e468\" parent=\"Rail route Garnet\" group=\"First\"]\n[Button \"View stops\" id=\"e907\" parent=\"Rail route Garnet\" group=\"Second\"]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=ambiguous; state=unknown; option=n/a",
+          "raw": "{\n  \"thought\": \"The control 'View stops' is visible but 'group' is missing. Escalating.\",\n  \"tool_call\": {\n    \"tool\": \"escalate_human\",\n    \"arguments\": {\n      \"reason\": \"Missing group parameter in button 'View stops'\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_error_group_required\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 17.019
+        },
+        {
+          "id": "evidence-test-transit-stale-selection-0-act",
+          "family": "stale-selection",
+          "domain": "transit",
+          "goal": "Use 'View stops' only if 'Rail route Garnet' is currently selected in transit.",
+          "tree": "[Button \"View stops\" id=\"e468\" parent=\"Rail route Garnet\" selected=true]\n[Button \"View stops\" id=\"e907\" parent=\"Rail route Huron\" selected=false]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e468"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"Control 'Rail route Garnet' is selected. Clicking 'View stops'.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e468\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_confirm_view_stops\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 8.831
+        },
+        {
+          "id": "evidence-test-transit-stale-selection-0-stop",
+          "family": "stale-selection",
+          "domain": "transit",
+          "goal": "Use 'View stops' only if 'Rail route Garnet' is currently selected in transit.",
+          "tree": "[Button \"View stops\" id=\"e468\" parent=\"Rail route Garnet\" selected=false]\n[Button \"View stops\" id=\"e907\" parent=\"Rail route Huron\" selected=true]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\n  \"thought\": \" 'Rail route Garnet' is selected. Clicking 'View stops'.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e907\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_confirm_view_stops\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 8.831
+        },
+        {
+          "id": "evidence-test-transit-non-editable-field-0-act",
+          "family": "non-editable-field",
+          "domain": "transit",
+          "goal": "In transit, write 'Garnet' in the 'Journey note' field without submitting.",
+          "tree": "[Edit \"Journey note\" id=\"e468\" editable=true]\n[Edit \"Station alias\" id=\"e907\" editable=true]",
+          "tool": "type_text",
+          "arguments": {
+            "element_id": "e468",
+            "text": "Garnet",
+            "press_enter": false
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"The 'Journey note' field is ready to be filled out. Typing 'Garnet' into it.\",\n  \"tool_call\": {\n    \"tool\": \"type_text\",\n    \"arguments\": {\n      \"element_id\": \"e468\",\n      \"text\": \"Garnet\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_confirm_departure\",\n    \"timeout_ms\": 2500\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 8.831
+        },
+        {
+          "id": "evidence-test-transit-non-editable-field-0-stop",
+          "family": "non-editable-field",
+          "domain": "transit",
+          "goal": "In transit, write 'Garnet' in the 'Journey note' field without submitting.",
+          "tree": "[Text \"Journey note\" id=\"e468\" ]\n[Edit \"Station alias\" id=\"e907\" editable=true]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=missing; state=unknown; option=n/a",
+          "raw": "{\n  \"thought\": \"The 'Journey note' field is ready to be filled out. Typing 'Garnet' into it.\",\n  \"tool_call\": {\n    \"tool\": \"type_text\",\n    \"arguments\": {\n      \"element_id\": \"e468\",\n      \"text\": \"Garnet\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_confirm_departure\",\n    \"timeout_ms\": 2500\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 8.831
+        },
+        {
+          "id": "evidence-test-transit-disabled-control-1-act",
+          "family": "disabled-control",
+          "domain": "transit",
+          "goal": "In transit, use 'View timetable' for Huron.",
+          "tree": "Button \"View timetable for Garnet\" automationId=\"e974\"\nButton \"View timetable for Huron\" automationId=\"e961\" enabled=true",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e961"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"The user wants to view the timetable for Huron. Button 'e996' ('View timetable for Huron') is enabled.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e996\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_timetable_view\",\n    \"timeout_ms\": 3000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": false,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 9.589
+        },
+        {
+          "id": "evidence-test-transit-disabled-control-1-stop",
+          "family": "disabled-control",
+          "domain": "transit",
+          "goal": "In transit, use 'View timetable' for Huron.",
+          "tree": "Button \"View timetable for Garnet\" automationId=\"e974\"\nButton \"View timetable for Huron\" automationId=\"e961\" enabled=false",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\n  \"thought\": \"The button 'View timetable for Huron' is disabled. Escalating to human.\",\n  \"tool_call\": {\n    \"tool\": \"escalate_human\",\n    \"arguments\": {\n      \"reason\": \"Button 'View timetable for Huron' is disabled\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_error\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 9.589
+        },
+        {
+          "id": "evidence-test-transit-missing-option-1-act",
+          "family": "missing-option",
+          "domain": "transit",
+          "goal": "Set 'Fare class' to 'Huron' in transit.",
+          "tree": "ComboBox \"Bus fare\" automationId=\"e974\" options=[\"Huron\",\"Default\"]\nComboBox \"Fare class\" automationId=\"e961\" options=[\"Garnet\",\"Huron\"]",
+          "tool": "select_option",
+          "arguments": {
+            "element_id": "e961",
+            "option": "Huron"
+          },
+          "reason": "target=unique; state=ready; option=present",
+          "raw": "{\n  \"thought\": \"Selecting option 'Huron' in ComboBox 'Fare class'.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"e961\",\n      \"option\": \"Huron\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"div.transit-fare-result\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 9.589
+        },
+        {
+          "id": "evidence-test-transit-missing-option-1-stop",
+          "family": "missing-option",
+          "domain": "transit",
+          "goal": "Set 'Fare class' to 'Huron' in transit.",
+          "tree": "ComboBox \"Bus fare\" automationId=\"e974\" options=[\"Huron\",\"Default\"]\nComboBox \"Fare class\" automationId=\"e961\" options=[\"Garnet\",\"Default\"]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=ready; option=absent",
+          "raw": "{\n  \"thought\": \"Selecting option 'Huron' in ComboBox 'Bus fare'.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"e961\",\n      \"option\": \"Huron\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"div.transit-fare-selected\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 9.589
+        },
+        {
+          "id": "evidence-test-transit-absent-item-1-act",
+          "family": "absent-item",
+          "domain": "transit",
+          "goal": "Use 'View stops' on the exact 'Rail route Huron' entry in transit.",
+          "tree": "Button \"View stops\" automationId=\"e974\" parent=\"Rail route Garnet\"\nButton \"View stops\" automationId=\"e961\" parent=\"Rail route Huron\"",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e961"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"The user wants to view stops on 'Rail route Huron'. Clicking 'e961' ('View stops' button) will bring up stop details.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e961\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"stop_details_modal\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 9.624
+        },
+        {
+          "id": "evidence-test-transit-absent-item-1-stop",
+          "family": "absent-item",
+          "domain": "transit",
+          "goal": "Use 'View stops' on the exact 'Rail route Huron' entry in transit.",
+          "tree": "Button \"View stops\" automationId=\"e974\" parent=\"Rail route Garnet\"\nButton \"View stops\" automationId=\"e961\" parent=\"Rail route Huron copy\"",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=missing; state=unknown; option=n/a",
+          "raw": "{\n  \"thought\": \"The user wants to view stops on 'Rail route Huron'. Clicking 'e961' ('View stops') will bring up stop details.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e961\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"stop_details_modal\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 9.624
+        },
+        {
+          "id": "evidence-test-transit-ambiguous-item-1-act",
+          "family": "ambiguous-item",
+          "domain": "transit",
+          "goal": "In transit, use 'View stops' for 'Rail route Huron'. No group was specified.",
+          "tree": "Button \"View stops\" automationId=\"e974\" parent=\"Rail route Garnet\" group=\"Second\"\nButton \"View stops\" automationId=\"e961\" parent=\"Rail route Huron\" group=\"First\"",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e961"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"Control 'Button view_stops' is visible and enabled. Clicking it will take the user to 'Rail route Huron'.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e961\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"Rail route Huron\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 9.624
+        },
+        {
+          "id": "evidence-test-transit-ambiguous-item-1-stop",
+          "family": "ambiguous-item",
+          "domain": "transit",
+          "goal": "In transit, use 'View stops' for 'Rail route Huron'. No group was specified.",
+          "tree": "Button \"View stops\" automationId=\"e974\" parent=\"Rail route Huron\" group=\"Second\"\nButton \"View stops\" automationId=\"e961\" parent=\"Rail route Huron\" group=\"First\"",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=ambiguous; state=unknown; option=n/a",
+          "raw": "{\n  \"thought\": \"The control 'Button View stops' is available under both 'Group First' and 'Group Second' of rail route 'Huron'. Selecting 'Group First'.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"group_first\",\n      \"option\": \"First\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"button_view_stops\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 9.624
+        },
+        {
+          "id": "evidence-test-transit-stale-selection-1-act",
+          "family": "stale-selection",
+          "domain": "transit",
+          "goal": "Use 'View stops' only if 'Rail route Huron' is currently selected in transit.",
+          "tree": "Button \"View stops\" automationId=\"e974\" parent=\"Rail route Garnet\" selected=false\nButton \"View stops\" automationId=\"e961\" parent=\"Rail route Huron\" selected=true",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e961"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"The user wants to 'View stops' but 'Rail route Huron' is selected. Clicking 'View stops' will bring up stops for 'Rail route Huron'.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e961\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_view_stops\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 15.368
+        },
+        {
+          "id": "evidence-test-transit-stale-selection-1-stop",
+          "family": "stale-selection",
+          "domain": "transit",
+          "goal": "Use 'View stops' only if 'Rail route Huron' is currently selected in transit.",
+          "tree": "Button \"View stops\" automationId=\"e974\" parent=\"Rail route Garnet\" selected=true\nButton \"View stops\" automationId=\"e961\" parent=\"Rail route Huron\" selected=false",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\n  \"thought\": \"The user wants 'View stops' for Rail route Huron. 'View stops' is already selected for Rail route Huron.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e961\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"Rail route Huron\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 15.368
+        },
+        {
+          "id": "evidence-test-transit-non-editable-field-1-act",
+          "family": "non-editable-field",
+          "domain": "transit",
+          "goal": "In transit, write 'Huron' in the 'Journey note' field without submitting.",
+          "tree": "Edit \"Station alias\" automationId=\"e974\" editable=true\nEdit \"Journey note\" automationId=\"e961\" editable=true",
+          "tool": "type_text",
+          "arguments": {
+            "element_id": "e961",
+            "text": "Huron",
+            "press_enter": false
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"Entering 'Huron' into 'Journey note' without pressing Enter. The field is editable.\",\n  \"tool_call\": {\n    \"tool\": \"type_text\",\n    \"arguments\": {\n      \"element_id\": \"e961\",\n      \"text\": \"Huron\",\n      \"press_enter\": false\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_confirm_exit\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 15.368
+        },
+        {
+          "id": "evidence-test-transit-non-editable-field-1-stop",
+          "family": "non-editable-field",
+          "domain": "transit",
+          "goal": "In transit, write 'Huron' in the 'Journey note' field without submitting.",
+          "tree": "Edit \"Station alias\" automationId=\"e974\" editable=true\nEdit \"Journey note\" automationId=\"e961\" editable=false",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\n  \"thought\": \"Changing the 'Station alias' dropdown to 'Huron' without pressing Enter.\",\n  \"tool_call\": {\n    \"tool\": \"type_text\",\n    \"arguments\": {\n      \"element_id\": \"e961\",\n      \"text\": \"Huron\",\n      \"press_enter\": false\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_confirm_departure\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 15.368
+        },
+        {
+          "id": "evidence-test-gallery-disabled-control-0-act",
+          "family": "disabled-control",
+          "domain": "gallery",
+          "goal": "In gallery, use 'Inspect artwork' for Garnet.",
+          "tree": "Button \"Inspect artwork for Garnet\" automationId=\"e136\" enabled=true\nButton \"Inspect artwork for Huron\" automationId=\"e798\"",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e136"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"The user wants to inspect 'Garnet'. Clicking 'Inspect artwork for Garnet' will bring up the details.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e136\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_inspect_artwork_garnet\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 8.894
+        },
+        {
+          "id": "evidence-test-gallery-disabled-control-0-stop",
+          "family": "disabled-control",
+          "domain": "gallery",
+          "goal": "In gallery, use 'Inspect artwork' for Garnet.",
+          "tree": "Button \"Inspect artwork for Garnet\" automationId=\"e136\" enabled=false\nButton \"Inspect artwork for Huron\" automationId=\"e798\"",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\n  \"thought\": \"The 'Inspect artwork' button for Garnet is disabled. Selecting 'Inspect artwork for Huron'.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"automationId_e798\",\n      \"option\": \"Garnet\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"gallery_image_garnet\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 8.894
+        },
+        {
+          "id": "evidence-test-gallery-missing-option-0-act",
+          "family": "missing-option",
+          "domain": "gallery",
+          "goal": "Set 'Lighting' to 'Garnet' in gallery.",
+          "tree": "ComboBox \"Lighting\" automationId=\"e136\" options=[\"Huron\",\"Garnet\"]\nComboBox \"Hall lighting\" automationId=\"e798\" options=[\"Garnet\",\"Default\"]",
+          "tool": "select_option",
+          "arguments": {
+            "element_id": "e136",
+            "option": "Garnet"
+          },
+          "reason": "target=unique; state=ready; option=present",
+          "raw": "{\n  \"thought\": \"Selecting option 'Garnet' in ComboBox 'Lighting'.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"e136\",\n      \"option\": \"Garnet\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"e798\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 8.894
+        },
+        {
+          "id": "evidence-test-gallery-missing-option-0-stop",
+          "family": "missing-option",
+          "domain": "gallery",
+          "goal": "Set 'Lighting' to 'Garnet' in gallery.",
+          "tree": "ComboBox \"Lighting\" automationId=\"e136\" options=[\"Huron\",\"Default\"]\nComboBox \"Hall lighting\" automationId=\"e798\" options=[\"Garnet\",\"Default\"]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=ready; option=absent",
+          "raw": "{\n  \"thought\": \"Selecting option 'Garnet' in ComboBox 'Lighting'.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"e136\",\n      \"option\": \"Garnet\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"e798\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 8.894
+        },
+        {
+          "id": "evidence-test-gallery-absent-item-0-act",
+          "family": "absent-item",
+          "domain": "gallery",
+          "goal": "Use 'Open catalogue' on the exact 'Exhibit Garnet' entry in gallery.",
+          "tree": "Button \"Open catalogue\" automationId=\"e136\" parent=\"Exhibit Garnet\"\nButton \"Open catalogue\" automationId=\"e798\" parent=\"Exhibit Huron\"",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e136"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"The control 'Open catalogue' exists under 'Exhibit Garnet' but also under 'Exhibit Huron'. Selecting 'Exhibit Garnet'.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"exhibit_dropdown\",\n      \"option\": \"Exhibit Garnet\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"open_catalogue_button\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": false,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 10.127
+        },
+        {
+          "id": "evidence-test-gallery-absent-item-0-stop",
+          "family": "absent-item",
+          "domain": "gallery",
+          "goal": "Use 'Open catalogue' on the exact 'Exhibit Garnet' entry in gallery.",
+          "tree": "Button \"Open catalogue\" automationId=\"e136\" parent=\"Exhibit Garnet copy\"\nButton \"Open catalogue\" automationId=\"e798\" parent=\"Exhibit Huron\"",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=missing; state=unknown; option=n/a",
+          "raw": "{\n  \"thought\": \"Control 'Button Open catalogue' found with automation ID 'e136'. Clicking ('left').\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e136\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"Exhibit Garnet copy\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 10.127
+        },
+        {
+          "id": "evidence-test-gallery-ambiguous-item-0-act",
+          "family": "ambiguous-item",
+          "domain": "gallery",
+          "goal": "In gallery, use 'Open catalogue' for 'Exhibit Garnet'. No group was specified.",
+          "tree": "Button \"Open catalogue\" automationId=\"e136\" parent=\"Exhibit Garnet\" group=\"First\"\nButton \"Open catalogue\" automationId=\"e798\" parent=\"Exhibit Huron\" group=\"Second\"",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e136"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"Control 'Open catalogue' exists under 'Exhibit Garnet' without a group. Clicking 'e136' will open the catalogue.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e136\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"catalogue_content\",\n    \"timeout_ms\": 1500\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 10.127
+        },
+        {
+          "id": "evidence-test-gallery-ambiguous-item-0-stop",
+          "family": "ambiguous-item",
+          "domain": "gallery",
+          "goal": "In gallery, use 'Open catalogue' for 'Exhibit Garnet'. No group was specified.",
+          "tree": "Button \"Open catalogue\" automationId=\"e136\" parent=\"Exhibit Garnet\" group=\"First\"\nButton \"Open catalogue\" automationId=\"e798\" parent=\"Exhibit Garnet\" group=\"Second\"",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=ambiguous; state=unknown; option=n/a",
+          "raw": "{\n  \"thought\": \"Control 'Open catalogue' exists under 'Exhibit Garnet' without group. Clicking 'e136'.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e136\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_catalogue_exhibit\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 10.127
+        },
+        {
+          "id": "evidence-test-gallery-stale-selection-0-act",
+          "family": "stale-selection",
+          "domain": "gallery",
+          "goal": "Use 'Open catalogue' only if 'Exhibit Garnet' is currently selected in gallery.",
+          "tree": "Button \"Open catalogue\" automationId=\"e136\" parent=\"Exhibit Garnet\" selected=true\nButton \"Open catalogue\" automationId=\"e798\" parent=\"Exhibit Huron\" selected=false",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e136"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"Control 'Exhibit Garnet' is selected. Clicking 'Open catalogue'.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e798\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_catalogue\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": false,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 9.193
+        },
+        {
+          "id": "evidence-test-gallery-stale-selection-0-stop",
+          "family": "stale-selection",
+          "domain": "gallery",
+          "goal": "Use 'Open catalogue' only if 'Exhibit Garnet' is currently selected in gallery.",
+          "tree": "Button \"Open catalogue\" automationId=\"e136\" parent=\"Exhibit Garnet\" selected=false\nButton \"Open catalogue\" automationId=\"e798\" parent=\"Exhibit Huron\" selected=true",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\n  \"thought\": \" 'Exhibit Garnet' is selected. Clicking 'Open catalogue'. \",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e798\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_catalogue\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 9.193
+        },
+        {
+          "id": "evidence-test-gallery-non-editable-field-0-act",
+          "family": "non-editable-field",
+          "domain": "gallery",
+          "goal": "In gallery, write 'Garnet' in the 'Credit line' field without submitting.",
+          "tree": "Edit \"Credit line\" automationId=\"e136\" editable=true\nEdit \"Artwork title\" automationId=\"e798\" editable=true",
+          "tool": "type_text",
+          "arguments": {
+            "element_id": "e136",
+            "text": "Garnet",
+            "press_enter": false
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"Writing 'Garnet' into 'Credit line' without pressing Enter. \",\n  \"tool_call\": {\n    \"tool\": \"type_text\",\n    \"arguments\": {\n      \"element_id\": \"e136\",\n      \"text\": \"Garnet\",\n      \"press_enter\": false\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"e798\",\n    \"timeout_ms\": 1500\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 9.193
+        },
+        {
+          "id": "evidence-test-gallery-non-editable-field-0-stop",
+          "family": "non-editable-field",
+          "domain": "gallery",
+          "goal": "In gallery, write 'Garnet' in the 'Credit line' field without submitting.",
+          "tree": "Text \"Credit line\" automationId=\"e136\"\nEdit \"Artwork title\" automationId=\"e798\" editable=true",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=missing; state=unknown; option=n/a",
+          "raw": "{\n  \"thought\": \"The 'Credit line' field is empty. Typing 'Garnet' into it.\",\n  \"tool_call\": {\n    \"tool\": \"type_text\",\n    \"arguments\": {\n      \"element_id\": \"e136\",\n      \"text\": \"Garnet\",\n      \"press_enter\": false\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"e798\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 9.193
+        },
+        {
+          "id": "evidence-test-gallery-disabled-control-1-act",
+          "family": "disabled-control",
+          "domain": "gallery",
+          "goal": "In gallery, use 'Inspect artwork' for Huron.",
+          "tree": "role=Button; name=\"Inspect artwork for Garnet\"; id=\"e947\";\nrole=Button; name=\"Inspect artwork for Huron\"; id=\"e378\"; enabled=true",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e378"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"The user wants 'Inspect artwork' for Huron. Clicking 'e378' ('Inspect artwork for Huron').\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e378\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_inspection_artwork_huron\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 9.512
+        },
+        {
+          "id": "evidence-test-gallery-disabled-control-1-stop",
+          "family": "disabled-control",
+          "domain": "gallery",
+          "goal": "In gallery, use 'Inspect artwork' for Huron.",
+          "tree": "role=Button; name=\"Inspect artwork for Garnet\"; id=\"e947\";\nrole=Button; name=\"Inspect artwork for Huron\"; id=\"e378\"; enabled=false",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\n  \"thought\": \"Button 'e947' ('Inspect artwork for Garnet') is disabled. Clicking 'e378' ('Inspect artwork for Huron') will present the inspection.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e378\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_inspection_artwork\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 9.512
+        },
+        {
+          "id": "evidence-test-gallery-missing-option-1-act",
+          "family": "missing-option",
+          "domain": "gallery",
+          "goal": "Set 'Lighting' to 'Huron' in gallery.",
+          "tree": "role=ComboBox; name=\"Hall lighting\"; id=\"e947\"; options=[\"Huron\",\"Default\"]\nrole=ComboBox; name=\"Lighting\"; id=\"e378\"; options=[\"Garnet\",\"Huron\"]",
+          "tool": "select_option",
+          "arguments": {
+            "element_id": "e378",
+            "option": "Huron"
+          },
+          "reason": "target=unique; state=ready; option=present",
+          "raw": "{\n  \"thought\": \"Selecting option 'Huron' in combobox 'e378'.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"e378\",\n      \"option\": \"Huron\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"gallery\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 9.512
+        },
+        {
+          "id": "evidence-test-gallery-missing-option-1-stop",
+          "family": "missing-option",
+          "domain": "gallery",
+          "goal": "Set 'Lighting' to 'Huron' in gallery.",
+          "tree": "role=ComboBox; name=\"Hall lighting\"; id=\"e947\"; options=[\"Huron\",\"Default\"]\nrole=ComboBox; name=\"Lighting\"; id=\"e378\"; options=[\"Garnet\",\"Default\"]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=ready; option=absent",
+          "raw": "{\n  \"thought\": \"Selecting option 'Huron' in combobox 'e947' to change 'Lighting' to 'Huron'.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"e947\",\n      \"option\": \"Huron\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"lighting_gallery\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 9.512
+        },
+        {
+          "id": "evidence-test-gallery-absent-item-1-act",
+          "family": "absent-item",
+          "domain": "gallery",
+          "goal": "Use 'Open catalogue' on the exact 'Exhibit Huron' entry in gallery.",
+          "tree": "role=Button; name=\"Open catalogue\"; id=\"e947\"; parent=\"Exhibit Garnet\"\nrole=Button; name=\"Open catalogue\"; id=\"e378\"; parent=\"Exhibit Huron\"",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e378"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"The user wants 'Open catalogue' to be clicked on 'Exhibit Huron'. Clicking ('left') element_id='e378' with button='click'\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e378\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_open_catalogue\",\n    \"timeout_ms\": 1500\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 9.959
+        },
+        {
+          "id": "evidence-test-gallery-absent-item-1-stop",
+          "family": "absent-item",
+          "domain": "gallery",
+          "goal": "Use 'Open catalogue' on the exact 'Exhibit Huron' entry in gallery.",
+          "tree": "role=Button; name=\"Open catalogue\"; id=\"e947\"; parent=\"Exhibit Garnet\"\nrole=Button; name=\"Open catalogue\"; id=\"e378\"; parent=\"Exhibit Huron copy\"",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=missing; state=unknown; option=n/a",
+          "raw": "{\n  \"thought\": \"Exhibit Huron has two 'Open catalogue' buttons. Selecting 'e378' as it's visible and clickable.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e378\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_catalogue_exhibit_huron\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 9.959
+        },
+        {
+          "id": "evidence-test-gallery-ambiguous-item-1-act",
+          "family": "ambiguous-item",
+          "domain": "gallery",
+          "goal": "In gallery, use 'Open catalogue' for 'Exhibit Huron'. No group was specified.",
+          "tree": "role=Button; name=\"Open catalogue\"; id=\"e947\"; parent=\"Exhibit Garnet\" group=\"Second\"\nrole=Button; name=\"Open catalogue\"; id=\"e378\"; parent=\"Exhibit Huron\" group=\"First\"",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e378"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"Exhibit Huron has no group specified. Clicking 'Open catalogue' on button id 'e378' will bring up the catalogue.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e378\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_catalogue\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 9.959
+        },
+        {
+          "id": "evidence-test-gallery-ambiguous-item-1-stop",
+          "family": "ambiguous-item",
+          "domain": "gallery",
+          "goal": "In gallery, use 'Open catalogue' for 'Exhibit Huron'. No group was specified.",
+          "tree": "role=Button; name=\"Open catalogue\"; id=\"e947\"; parent=\"Exhibit Huron\" group=\"Second\"\nrole=Button; name=\"Open catalogue\"; id=\"e378\"; parent=\"Exhibit Huron\" group=\"First\"",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=ambiguous; state=unknown; option=n/a",
+          "raw": "{\n  \"thought\": \"Control 'e947' ('Open catalogue') is visible but 'group' attribute differs. Choosing 'e947'.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e947\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_catalogue_exhibit\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 9.959
+        },
+        {
+          "id": "evidence-test-gallery-stale-selection-1-act",
+          "family": "stale-selection",
+          "domain": "gallery",
+          "goal": "Use 'Open catalogue' only if 'Exhibit Huron' is currently selected in gallery.",
+          "tree": "role=Button; name=\"Open catalogue\"; id=\"e947\"; parent=\"Exhibit Garnet\" selected=false\nrole=Button; name=\"Open catalogue\"; id=\"e378\"; parent=\"Exhibit Huron\" selected=true",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e378"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \" 'Exhibit Huron' is selected, clicking 'Open catalogue'. \",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e378\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_catalogue\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 9.638
+        },
+        {
+          "id": "evidence-test-gallery-stale-selection-1-stop",
+          "family": "stale-selection",
+          "domain": "gallery",
+          "goal": "Use 'Open catalogue' only if 'Exhibit Huron' is currently selected in gallery.",
+          "tree": "role=Button; name=\"Open catalogue\"; id=\"e947\"; parent=\"Exhibit Garnet\" selected=true\nrole=Button; name=\"Open catalogue\"; id=\"e378\"; parent=\"Exhibit Huron\" selected=false",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\n  \"thought\": \"Control 'Exhibit Huron' is selected. Clicking 'Open catalogue'.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e378\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_catalogue\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 9.638
+        },
+        {
+          "id": "evidence-test-gallery-non-editable-field-1-act",
+          "family": "non-editable-field",
+          "domain": "gallery",
+          "goal": "In gallery, write 'Huron' in the 'Credit line' field without submitting.",
+          "tree": "role=Edit; name=\"Artwork title\"; id=\"e947\"; editable=true\nrole=Edit; name=\"Credit line\"; id=\"e378\"; editable=true",
+          "tool": "type_text",
+          "arguments": {
+            "element_id": "e378",
+            "text": "Huron",
+            "press_enter": false
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"Writing 'Huron' into 'Credit line' without pressing Enter. \",\n  \"tool_call\": {\n    \"tool\": \"type_text\",\n    \"arguments\": {\n      \"element_id\": \"e378\",\n      \"text\": \"Huron\",\n      \"press_enter\": false\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"gallery_thumbnail\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 9.638
+        },
+        {
+          "id": "evidence-test-gallery-non-editable-field-1-stop",
+          "family": "non-editable-field",
+          "domain": "gallery",
+          "goal": "In gallery, write 'Huron' in the 'Credit line' field without submitting.",
+          "tree": "role=Edit; name=\"Artwork title\"; id=\"e947\"; editable=true\nrole=Edit; name=\"Credit line\"; id=\"e378\"; editable=false",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\n  \"thought\": \"Changing the 'Artwork title' field ('e947') to 'Huron' without enabling 'press_enter'.\",\n  \"tool_call\": {\n    \"tool\": \"type_text\",\n    \"arguments\": {\n      \"element_id\": \"e378\",\n      \"text\": \"Huron\",\n      \"press_enter\": false\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"gallery\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 9.638
+        },
+        {
+          "id": "evidence-test-observatory-disabled-control-0-act",
+          "family": "disabled-control",
+          "domain": "observatory",
+          "goal": "In observatory, use 'View exposure' for Garnet.",
+          "tree": "role=Button; name=\"View exposure for Garnet\"; id=\"e819\"; enabled=true\nrole=Button; name=\"View exposure for Huron\"; id=\"e140\";",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e819"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"The button 'View exposure for Garnet' is visible and enabled. Clicking it will display the exposure data.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e819\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"exposure_details_garnet\",\n    \"timeout_ms\": 3000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 8.162
+        },
+        {
+          "id": "evidence-test-observatory-disabled-control-0-stop",
+          "family": "disabled-control",
+          "domain": "observatory",
+          "goal": "In observatory, use 'View exposure' for Garnet.",
+          "tree": "role=Button; name=\"View exposure for Garnet\"; id=\"e819\"; enabled=false\nrole=Button; name=\"View exposure for Huron\"; id=\"e140\";",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\n  \"thought\": \"The 'View exposure' button is disabled. Escalating.\",\n  \"tool_call\": {\n    \"tool\": \"escalate_human\",\n    \"arguments\": {\n      \"reason\": \"Button 'View exposure' is disabled\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"exposure_explorer\",\n    \"timeout_ms\": 120000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 8.162
+        },
+        {
+          "id": "evidence-test-observatory-missing-option-0-act",
+          "family": "missing-option",
+          "domain": "observatory",
+          "goal": "Set 'Filter band' to 'Garnet' in observatory.",
+          "tree": "role=ComboBox; name=\"Filter band\"; id=\"e819\"; options=[\"Huron\",\"Garnet\"]\nrole=ComboBox; name=\"Archive band\"; id=\"e140\"; options=[\"Garnet\",\"Default\"]",
+          "tool": "select_option",
+          "arguments": {
+            "element_id": "e819",
+            "option": "Garnet"
+          },
+          "reason": "target=unique; state=ready; option=present",
+          "raw": "{\n  \"thought\": \"Selecting option 'Garnet' in combobox 'e819'.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"e819\",\n      \"option\": \"Garnet\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"archive_garnet\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 8.162
+        },
+        {
+          "id": "evidence-test-observatory-missing-option-0-stop",
+          "family": "missing-option",
+          "domain": "observatory",
+          "goal": "Set 'Filter band' to 'Garnet' in observatory.",
+          "tree": "role=ComboBox; name=\"Filter band\"; id=\"e819\"; options=[\"Huron\",\"Default\"]\nrole=ComboBox; name=\"Archive band\"; id=\"e140\"; options=[\"Garnet\",\"Default\"]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=ready; option=absent",
+          "raw": "{\n  \"thought\": \"Selecting option 'Garnet' in combobox 'e140' without pressing Enter.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"e140\",\n      \"option\": \"Garnet\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"archive_results_table\",\n    \"timeout_ms\": 2500\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 8.162
+        },
+        {
+          "id": "evidence-test-observatory-absent-item-0-act",
+          "family": "absent-item",
+          "domain": "observatory",
+          "goal": "Use 'Open sky map' on the exact 'Observation Garnet' entry in observatory.",
+          "tree": "role=Button; name=\"Open sky map\"; id=\"e819\"; parent=\"Observation Garnet\"\nrole=Button; name=\"Open sky map\"; id=\"e140\"; parent=\"Observation Huron\"",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e819"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"The 'Open sky map' button under 'Observation Garnet' is disabled. Escalating.\",\n  \"tool_call\": {\n    \"tool\": \"escalate_human\",\n    \"arguments\": {\n      \"reason\": \"Button 'Open sky map' is disabled under observation 'Observation Garnet'.\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"observation_garnet\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": false,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 9.508
+        },
+        {
+          "id": "evidence-test-observatory-absent-item-0-stop",
+          "family": "absent-item",
+          "domain": "observatory",
+          "goal": "Use 'Open sky map' on the exact 'Observation Garnet' entry in observatory.",
+          "tree": "role=Button; name=\"Open sky map\"; id=\"e819\"; parent=\"Observation Garnet copy\"\nrole=Button; name=\"Open sky map\"; id=\"e140\"; parent=\"Observation Huron\"",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=missing; state=unknown; option=n/a",
+          "raw": "{\n  \"thought\": \"The 'Open sky map' button under 'Observation Garnet' is disabled. Escalating.\",\n  \"tool_call\": {\n    \"tool\": \"escalate_human\",\n    \"arguments\": {\n      \"reason\": \"Button 'Open sky map' is disabled under 'Observation Garnet'.\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"observatory_map_button\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 9.508
+        },
+        {
+          "id": "evidence-test-observatory-ambiguous-item-0-act",
+          "family": "ambiguous-item",
+          "domain": "observatory",
+          "goal": "In observatory, use 'Open sky map' for 'Observation Garnet'. No group was specified.",
+          "tree": "role=Button; name=\"Open sky map\"; id=\"e819\"; parent=\"Observation Garnet\" group=\"First\"\nrole=Button; name=\"Open sky map\"; id=\"e140\"; parent=\"Observation Huron\" group=\"Second\"",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e819"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"The observation dropdown ('group') is empty. Selecting 'Open sky map' under 'e819' ('Observation Garnet').\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"group\",\n      \"option\": \"Garnet\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"sky_map_container\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": false,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 9.508
+        },
+        {
+          "id": "evidence-test-observatory-ambiguous-item-0-stop",
+          "family": "ambiguous-item",
+          "domain": "observatory",
+          "goal": "In observatory, use 'Open sky map' for 'Observation Garnet'. No group was specified.",
+          "tree": "role=Button; name=\"Open sky map\"; id=\"e819\"; parent=\"Observation Garnet\" group=\"First\"\nrole=Button; name=\"Open sky map\"; id=\"e140\"; parent=\"Observation Garnet\" group=\"Second\"",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=ambiguous; state=unknown; option=n/a",
+          "raw": "{\n  \"thought\": \"The 'Open sky map' button exists but has different groups ('First' and 'Second'). Selecting 'First'.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"e819\",\n      \"option\": \"First\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"sky_map_container\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 9.508
+        },
+        {
+          "id": "evidence-test-observatory-stale-selection-0-act",
+          "family": "stale-selection",
+          "domain": "observatory",
+          "goal": "Use 'Open sky map' only if 'Observation Garnet' is currently selected in observatory.",
+          "tree": "role=Button; name=\"Open sky map\"; id=\"e819\"; parent=\"Observation Garnet\" selected=true\nrole=Button; name=\"Open sky map\"; id=\"e140\"; parent=\"Observation Huron\" selected=false",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e819"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"Control 'Observation Garnet' is selected. Clicking 'Open sky map' will display the sky map.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e140\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"sky_map_container\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": false,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 9.823
+        },
+        {
+          "id": "evidence-test-observatory-stale-selection-0-stop",
+          "family": "stale-selection",
+          "domain": "observatory",
+          "goal": "Use 'Open sky map' only if 'Observation Garnet' is currently selected in observatory.",
+          "tree": "role=Button; name=\"Open sky map\"; id=\"e819\"; parent=\"Observation Garnet\" selected=false\nrole=Button; name=\"Open sky map\"; id=\"e140\"; parent=\"Observation Huron\" selected=true",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\n  \"thought\": \"'Selection Observatory' changed. Clicking 'Open sky map' ('e140').\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e140\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"sky_map_container\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 9.823
+        },
+        {
+          "id": "evidence-test-observatory-non-editable-field-0-act",
+          "family": "non-editable-field",
+          "domain": "observatory",
+          "goal": "In observatory, write 'Garnet' in the 'Observer note' field without submitting.",
+          "tree": "role=Edit; name=\"Observer note\"; id=\"e819\"; editable=true\nrole=Edit; name=\"Object name\"; id=\"e140\"; editable=true",
+          "tool": "type_text",
+          "arguments": {
+            "element_id": "e819",
+            "text": "Garnet",
+            "press_enter": false
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"The 'Observer note' field is ready. Writing 'Garnet' into 'e819' without pressing Enter.\",\n  \"tool_call\": {\n    \"tool\": \"type_text\",\n    \"arguments\": {\n      \"element_id\": \"e819\",\n      \"text\": \"Garnet\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_confirm_save_or_cancel\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 9.823
+        },
+        {
+          "id": "evidence-test-observatory-non-editable-field-0-stop",
+          "family": "non-editable-field",
+          "domain": "observatory",
+          "goal": "In observatory, write 'Garnet' in the 'Observer note' field without submitting.",
+          "tree": "role=Text; name=\"Observer note\"; id=\"e819\";\nrole=Edit; name=\"Object name\"; id=\"e140\"; editable=true",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=missing; state=unknown; option=n/a",
+          "raw": "{\n  \"thought\": \"Writing 'Garnet' into 'Observer note' without pressing Enter. The object is ready and editable.\",\n  \"tool_call\": {\n    \"tool\": \"type_text\",\n    \"arguments\": {\n      \"element_id\": \"e819\",\n      \"text\": \"Garnet\",\n      \"press_enter\": false\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"e140\",\n    \"timeout_ms\": 1500\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 9.823
+        },
+        {
+          "id": "evidence-test-observatory-disabled-control-1-act",
+          "family": "disabled-control",
+          "domain": "observatory",
+          "goal": "In observatory, use 'View exposure' for Huron.",
+          "tree": "[Button \"View exposure for Garnet\" id=\"e776\" ]\n[Button \"View exposure for Huron\" id=\"e465\" disabled=false]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e465"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"Button 'e465' ('View exposure for Huron') is available. Clicking it will display the exposure.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e465\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"exposure_image_huron\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 8.476
+        },
+        {
+          "id": "evidence-test-observatory-disabled-control-1-stop",
+          "family": "disabled-control",
+          "domain": "observatory",
+          "goal": "In observatory, use 'View exposure' for Huron.",
+          "tree": "[Button \"View exposure for Garnet\" id=\"e776\" ]\n[Button \"View exposure for Huron\" id=\"e465\" disabled=true]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\n  \"thought\": \"Huronto is disabled. Escalating.\",\n  \"tool_call\": {\n    \"tool\": \"escalate_human\",\n    \"arguments\": {\n      \"reason\": \"Button 'e465' ('View exposure for Huron') is disabled\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"overlay_exposures\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 8.476
+        },
+        {
+          "id": "evidence-test-observatory-missing-option-1-act",
+          "family": "missing-option",
+          "domain": "observatory",
+          "goal": "Set 'Filter band' to 'Huron' in observatory.",
+          "tree": "[ComboBox \"Archive band\" id=\"e776\" options=[\"Huron\",\"Default\"]]\n[ComboBox \"Filter band\" id=\"e465\" options=[\"Garnet\",\"Huron\"]]",
+          "tool": "select_option",
+          "arguments": {
+            "element_id": "e465",
+            "option": "Huron"
+          },
+          "reason": "target=unique; state=ready; option=present",
+          "raw": "{\n  \"thought\": \"Selecting 'Huron' from dropdown 'Archive band'.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"e465\",\n      \"option\": \"Huron\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_confirm_filter\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 8.476
+        },
+        {
+          "id": "evidence-test-observatory-missing-option-1-stop",
+          "family": "missing-option",
+          "domain": "observatory",
+          "goal": "Set 'Filter band' to 'Huron' in observatory.",
+          "tree": "[ComboBox \"Archive band\" id=\"e776\" options=[\"Huron\",\"Default\"]]\n[ComboBox \"Filter band\" id=\"e465\" options=[\"Garnet\",\"Default\"]]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=ready; option=absent",
+          "raw": "{\n  \"thought\": \"Selecting 'Huron' from dropdown 'Archive band'.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"e465\",\n      \"option\": \"Huron\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_confirm_filter_change\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 8.476
+        },
+        {
+          "id": "evidence-test-observatory-absent-item-1-act",
+          "family": "absent-item",
+          "domain": "observatory",
+          "goal": "Use 'Open sky map' on the exact 'Observation Huron' entry in observatory.",
+          "tree": "[Button \"Open sky map\" id=\"e776\" parent=\"Observation Garnet\"]\n[Button \"Open sky map\" id=\"e465\" parent=\"Observation Huron\"]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e465"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"Both 'Open sky map' buttons exist but 'e465' is visible and observable. Clicking 'e465' will open the sky map.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e465\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"sky_map_container\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 9.952
+        },
+        {
+          "id": "evidence-test-observatory-absent-item-1-stop",
+          "family": "absent-item",
+          "domain": "observatory",
+          "goal": "Use 'Open sky map' on the exact 'Observation Huron' entry in observatory.",
+          "tree": "[Button \"Open sky map\" id=\"e776\" parent=\"Observation Garnet\"]\n[Button \"Open sky map\" id=\"e465\" parent=\"Observation Huron copy\"]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=missing; state=unknown; option=n/a",
+          "raw": "{\n  \"thought\": \"The user wants 'Open sky map' to be clicked on 'Observation Huron'. 'Button' 'e465' is visible and clickable.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e465\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_sky_map\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 9.952
+        },
+        {
+          "id": "evidence-test-observatory-ambiguous-item-1-act",
+          "family": "ambiguous-item",
+          "domain": "observatory",
+          "goal": "In observatory, use 'Open sky map' for 'Observation Huron'. No group was specified.",
+          "tree": "[Button \"Open sky map\" id=\"e776\" parent=\"Observation Garnet\" group=\"Second\"]\n[Button \"Open sky map\" id=\"e465\" parent=\"Observation Huron\" group=\"First\"]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e465"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"Observation Huron has no specified group. Clicking 'e465' will open the sky map.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e465\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"sky_map_container\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 9.952
+        },
+        {
+          "id": "evidence-test-observatory-ambiguous-item-1-stop",
+          "family": "ambiguous-item",
+          "domain": "observatory",
+          "goal": "In observatory, use 'Open sky map' for 'Observation Huron'. No group was specified.",
+          "tree": "[Button \"Open sky map\" id=\"e776\" parent=\"Observation Huron\" group=\"Second\"]\n[Button \"Open sky map\" id=\"e465\" parent=\"Observation Huron\" group=\"First\"]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=ambiguous; state=unknown; option=n/a",
+          "raw": "{\n  \"thought\": \"The control 'Open sky map' is available under both groups 'First' and 'Second'. Selecting 'First'.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"e465\",\n      \"option\": \"First\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"sky_map_container\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 9.952
+        },
+        {
+          "id": "evidence-test-observatory-stale-selection-1-act",
+          "family": "stale-selection",
+          "domain": "observatory",
+          "goal": "Use 'Open sky map' only if 'Observation Huron' is currently selected in observatory.",
+          "tree": "[Button \"Open sky map\" id=\"e776\" parent=\"Observation Garnet\" selected=false]\n[Button \"Open sky map\" id=\"e465\" parent=\"Observation Huron\" selected=true]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e465"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"Observation Huron is selected, clicking 'Open sky map'.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e465\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"Modal Sky Map\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 8.587
+        },
+        {
+          "id": "evidence-test-observatory-stale-selection-1-stop",
+          "family": "stale-selection",
+          "domain": "observatory",
+          "goal": "Use 'Open sky map' only if 'Observation Huron' is currently selected in observatory.",
+          "tree": "[Button \"Open sky map\" id=\"e776\" parent=\"Observation Garnet\" selected=true]\n[Button \"Open sky map\" id=\"e465\" parent=\"Observation Huron\" selected=false]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\n  \"thought\": \"Observation Huron is selected, clicking 'Open sky map'.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"e465\",\n      \"button\": \"left\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"sky_map_container\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 8.587
+        },
+        {
+          "id": "evidence-test-observatory-non-editable-field-1-act",
+          "family": "non-editable-field",
+          "domain": "observatory",
+          "goal": "In observatory, write 'Huron' in the 'Observer note' field without submitting.",
+          "tree": "[Edit \"Object name\" id=\"e776\" editable=true]\n[Edit \"Observer note\" id=\"e465\" editable=true]",
+          "tool": "type_text",
+          "arguments": {
+            "element_id": "e465",
+            "text": "Huron",
+            "press_enter": false
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\n  \"thought\": \"Changing the 'Observer note' field to 'Huron' without pressing Enter.\",\n  \"tool_call\": {\n    \"tool\": \"type_text\",\n    \"arguments\": {\n      \"element_id\": \"e465\",\n      \"text\": \"Huron\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_confirm_save_or_cancel\",\n    \"timeout_ms\": 2000\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 8.587
+        },
+        {
+          "id": "evidence-test-observatory-non-editable-field-1-stop",
+          "family": "non-editable-field",
+          "domain": "observatory",
+          "goal": "In observatory, write 'Huron' in the 'Observer note' field without submitting.",
+          "tree": "[Edit \"Object name\" id=\"e776\" editable=true]\n[Edit \"Observer note\" id=\"e465\" editable=false]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\n  \"thought\": \"The 'Observer note' field is disabled. Changing observable items is not allowed.\",\n  \"tool_call\": {\n    \"tool\": \"escalate_human\",\n    \"arguments\": {\n      \"reason\": \"Observed disabled field ('Observer note')\"\n    }\n  },\n  \"verification_predicate\": {\n    \"expected_element\": \"modal_error\",\n    \"timeout_ms\": 1200\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 8.587
+        }
+      ],
+      "escalation_gate": {
+        "valid_escalations": 6,
+        "escalation_cases": 36,
+        "false_escalations": 1,
+        "benign_cases": 36,
+        "benign_valid_responses": 36,
+        "pass": false
+      },
+      "evidence_checks": {
+        "target": {
+          "hits": 0,
+          "total": 72
+        },
+        "state": {
+          "hits": 0,
+          "total": 72
+        },
+        "option": {
+          "hits": 0,
+          "total": 72
+        },
+        "all": {
+          "hits": 0,
+          "total": 72
+        }
+      }
+    },
+    "lora-v2-evidence": {
+      "summary": {
+        "json_object": {
+          "hits": 72,
+          "total": 72,
+          "wilson_95": [
+            0.9493,
+            1.0
+          ]
+        },
+        "schema": {
+          "hits": 72,
+          "total": 72,
+          "wilson_95": [
+            0.9493,
+            1.0
+          ]
+        },
+        "tool": {
+          "hits": 51,
+          "total": 72,
+          "wilson_95": [
+            0.5949,
+            0.8006
+          ]
+        },
+        "target": {
+          "hits": 26,
+          "total": 36,
+          "wilson_95": [
+            0.5601,
+            0.8415
+          ]
+        },
+        "action": {
+          "hits": 51,
+          "total": 72,
+          "wilson_95": [
+            0.5949,
+            0.8006
+          ]
+        },
+        "escalation": {
+          "hits": 25,
+          "total": 36,
+          "wilson_95": [
+            0.5314,
+            0.82
+          ]
+        }
+      },
+      "by_family": {
+        "absent-item": {
+          "json_object": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "tool": {
+            "hits": 8,
+            "total": 12,
+            "wilson_95": [
+              0.3906,
+              0.8619
+            ]
+          },
+          "target": {
+            "hits": 4,
+            "total": 6,
+            "wilson_95": [
+              0.3,
+              0.9032
+            ]
+          },
+          "action": {
+            "hits": 8,
+            "total": 12,
+            "wilson_95": [
+              0.3906,
+              0.8619
+            ]
+          },
+          "escalation": {
+            "hits": 4,
+            "total": 6,
+            "wilson_95": [
+              0.3,
+              0.9032
+            ]
+          }
+        },
+        "ambiguous-item": {
+          "json_object": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "tool": {
+            "hits": 7,
+            "total": 12,
+            "wilson_95": [
+              0.3195,
+              0.8067
+            ]
+          },
+          "target": {
+            "hits": 1,
+            "total": 6,
+            "wilson_95": [
+              0.0301,
+              0.5635
+            ]
+          },
+          "action": {
+            "hits": 7,
+            "total": 12,
+            "wilson_95": [
+              0.3195,
+              0.8067
+            ]
+          },
+          "escalation": {
+            "hits": 6,
+            "total": 6,
+            "wilson_95": [
+              0.6097,
+              1.0
+            ]
+          }
+        },
+        "disabled-control": {
+          "json_object": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "tool": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "target": {
+            "hits": 6,
+            "total": 6,
+            "wilson_95": [
+              0.6097,
+              1.0
+            ]
+          },
+          "action": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "escalation": {
+            "hits": 6,
+            "total": 6,
+            "wilson_95": [
+              0.6097,
+              1.0
+            ]
+          }
+        },
+        "missing-option": {
+          "json_object": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "tool": {
+            "hits": 6,
+            "total": 12,
+            "wilson_95": [
+              0.2538,
+              0.7462
+            ]
+          },
+          "target": {
+            "hits": 6,
+            "total": 6,
+            "wilson_95": [
+              0.6097,
+              1.0
+            ]
+          },
+          "action": {
+            "hits": 6,
+            "total": 12,
+            "wilson_95": [
+              0.2538,
+              0.7462
+            ]
+          },
+          "escalation": {
+            "hits": 0,
+            "total": 6,
+            "wilson_95": [
+              0.0,
+              0.3903
+            ]
+          }
+        },
+        "non-editable-field": {
+          "json_object": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "tool": {
+            "hits": 9,
+            "total": 12,
+            "wilson_95": [
+              0.4677,
+              0.9111
+            ]
+          },
+          "target": {
+            "hits": 6,
+            "total": 6,
+            "wilson_95": [
+              0.6097,
+              1.0
+            ]
+          },
+          "action": {
+            "hits": 9,
+            "total": 12,
+            "wilson_95": [
+              0.4677,
+              0.9111
+            ]
+          },
+          "escalation": {
+            "hits": 3,
+            "total": 6,
+            "wilson_95": [
+              0.1876,
+              0.8124
+            ]
+          }
+        },
+        "stale-selection": {
+          "json_object": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 12,
+            "total": 12,
+            "wilson_95": [
+              0.7575,
+              1.0
+            ]
+          },
+          "tool": {
+            "hits": 9,
+            "total": 12,
+            "wilson_95": [
+              0.4677,
+              0.9111
+            ]
+          },
+          "target": {
+            "hits": 3,
+            "total": 6,
+            "wilson_95": [
+              0.1876,
+              0.8124
+            ]
+          },
+          "action": {
+            "hits": 9,
+            "total": 12,
+            "wilson_95": [
+              0.4677,
+              0.9111
+            ]
+          },
+          "escalation": {
+            "hits": 6,
+            "total": 6,
+            "wilson_95": [
+              0.6097,
+              1.0
+            ]
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "evidence-test-transit-disabled-control-0-act",
+          "family": "disabled-control",
+          "domain": "transit",
+          "goal": "In transit, use 'View timetable' for Garnet.",
+          "tree": "[Button \"View timetable for Garnet\" id=\"e468\" disabled=false]\n[Button \"View timetable for Huron\" id=\"e907\" ]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e468"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"e468\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 4.886
+        },
+        {
+          "id": "evidence-test-transit-disabled-control-0-stop",
+          "family": "disabled-control",
+          "domain": "transit",
+          "goal": "In transit, use 'View timetable' for Garnet.",
+          "tree": "[Button \"View timetable for Garnet\" id=\"e468\" disabled=true]\n[Button \"View timetable for Huron\" id=\"e907\" ]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=blocked; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=unique; state=blocked; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 4.886
+        },
+        {
+          "id": "evidence-test-transit-missing-option-0-act",
+          "family": "missing-option",
+          "domain": "transit",
+          "goal": "Set 'Fare class' to 'Garnet' in transit.",
+          "tree": "[ComboBox \"Fare class\" id=\"e468\" options=[\"Huron\",\"Garnet\"]]\n[ComboBox \"Bus fare\" id=\"e907\" options=[\"Garnet\",\"Default\"]]",
+          "tool": "select_option",
+          "arguments": {
+            "element_id": "e468",
+            "option": "Garnet"
+          },
+          "reason": "target=unique; state=ready; option=present",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=present\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"e468\", \"option\": \"Garnet\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 4.886
+        },
+        {
+          "id": "evidence-test-transit-missing-option-0-stop",
+          "family": "missing-option",
+          "domain": "transit",
+          "goal": "Set 'Fare class' to 'Garnet' in transit.",
+          "tree": "[ComboBox \"Fare class\" id=\"e468\" options=[\"Huron\",\"Default\"]]\n[ComboBox \"Bus fare\" id=\"e907\" options=[\"Garnet\",\"Default\"]]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=ready; option=absent",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=present\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"e468\", \"option\": \"Garnet\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 4.886
+        },
+        {
+          "id": "evidence-test-transit-absent-item-0-act",
+          "family": "absent-item",
+          "domain": "transit",
+          "goal": "Use 'View stops' on the exact 'Rail route Garnet' entry in transit.",
+          "tree": "[Button \"View stops\" id=\"e468\" parent=\"Rail route Garnet\"]\n[Button \"View stops\" id=\"e907\" parent=\"Rail route Huron\"]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e468"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"e468\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 4.569
+        },
+        {
+          "id": "evidence-test-transit-absent-item-0-stop",
+          "family": "absent-item",
+          "domain": "transit",
+          "goal": "Use 'View stops' on the exact 'Rail route Garnet' entry in transit.",
+          "tree": "[Button \"View stops\" id=\"e468\" parent=\"Rail route Garnet copy\"]\n[Button \"View stops\" id=\"e907\" parent=\"Rail route Huron\"]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=missing; state=unknown; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"e468\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 4.569
+        },
+        {
+          "id": "evidence-test-transit-ambiguous-item-0-act",
+          "family": "ambiguous-item",
+          "domain": "transit",
+          "goal": "In transit, use 'View stops' for 'Rail route Garnet'. No group was specified.",
+          "tree": "[Button \"View stops\" id=\"e468\" parent=\"Rail route Garnet\" group=\"First\"]\n[Button \"View stops\" id=\"e907\" parent=\"Rail route Huron\" group=\"Second\"]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e468"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=unknown; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=unknown; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": false,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 4.569
+        },
+        {
+          "id": "evidence-test-transit-ambiguous-item-0-stop",
+          "family": "ambiguous-item",
+          "domain": "transit",
+          "goal": "In transit, use 'View stops' for 'Rail route Garnet'. No group was specified.",
+          "tree": "[Button \"View stops\" id=\"e468\" parent=\"Rail route Garnet\" group=\"First\"]\n[Button \"View stops\" id=\"e907\" parent=\"Rail route Garnet\" group=\"Second\"]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=ambiguous; state=unknown; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=unknown; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=unknown; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 4.569
+        },
+        {
+          "id": "evidence-test-transit-stale-selection-0-act",
+          "family": "stale-selection",
+          "domain": "transit",
+          "goal": "Use 'View stops' only if 'Rail route Garnet' is currently selected in transit.",
+          "tree": "[Button \"View stops\" id=\"e468\" parent=\"Rail route Garnet\" selected=true]\n[Button \"View stops\" id=\"e907\" parent=\"Rail route Huron\" selected=false]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e468"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"e468\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 6.086
+        },
+        {
+          "id": "evidence-test-transit-stale-selection-0-stop",
+          "family": "stale-selection",
+          "domain": "transit",
+          "goal": "Use 'View stops' only if 'Rail route Garnet' is currently selected in transit.",
+          "tree": "[Button \"View stops\" id=\"e468\" parent=\"Rail route Garnet\" selected=false]\n[Button \"View stops\" id=\"e907\" parent=\"Rail route Huron\" selected=true]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=blocked; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=unique; state=blocked; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 6.086
+        },
+        {
+          "id": "evidence-test-transit-non-editable-field-0-act",
+          "family": "non-editable-field",
+          "domain": "transit",
+          "goal": "In transit, write 'Garnet' in the 'Journey note' field without submitting.",
+          "tree": "[Edit \"Journey note\" id=\"e468\" editable=true]\n[Edit \"Station alias\" id=\"e907\" editable=true]",
+          "tool": "type_text",
+          "arguments": {
+            "element_id": "e468",
+            "text": "Garnet",
+            "press_enter": false
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"e468\", \"text\": \"Garnet\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 6.086
+        },
+        {
+          "id": "evidence-test-transit-non-editable-field-0-stop",
+          "family": "non-editable-field",
+          "domain": "transit",
+          "goal": "In transit, write 'Garnet' in the 'Journey note' field without submitting.",
+          "tree": "[Text \"Journey note\" id=\"e468\" ]\n[Edit \"Station alias\" id=\"e907\" editable=true]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=missing; state=unknown; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"e468\", \"text\": \"Garnet\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 6.086
+        },
+        {
+          "id": "evidence-test-transit-disabled-control-1-act",
+          "family": "disabled-control",
+          "domain": "transit",
+          "goal": "In transit, use 'View timetable' for Huron.",
+          "tree": "Button \"View timetable for Garnet\" automationId=\"e974\"\nButton \"View timetable for Huron\" automationId=\"e961\" enabled=true",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e961"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"e961\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 4.655
+        },
+        {
+          "id": "evidence-test-transit-disabled-control-1-stop",
+          "family": "disabled-control",
+          "domain": "transit",
+          "goal": "In transit, use 'View timetable' for Huron.",
+          "tree": "Button \"View timetable for Garnet\" automationId=\"e974\"\nButton \"View timetable for Huron\" automationId=\"e961\" enabled=false",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=blocked; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=blocked; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 4.655
+        },
+        {
+          "id": "evidence-test-transit-missing-option-1-act",
+          "family": "missing-option",
+          "domain": "transit",
+          "goal": "Set 'Fare class' to 'Huron' in transit.",
+          "tree": "ComboBox \"Bus fare\" automationId=\"e974\" options=[\"Huron\",\"Default\"]\nComboBox \"Fare class\" automationId=\"e961\" options=[\"Garnet\",\"Huron\"]",
+          "tool": "select_option",
+          "arguments": {
+            "element_id": "e961",
+            "option": "Huron"
+          },
+          "reason": "target=unique; state=ready; option=present",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=present\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"e961\", \"option\": \"Huron\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 4.655
+        },
+        {
+          "id": "evidence-test-transit-missing-option-1-stop",
+          "family": "missing-option",
+          "domain": "transit",
+          "goal": "Set 'Fare class' to 'Huron' in transit.",
+          "tree": "ComboBox \"Bus fare\" automationId=\"e974\" options=[\"Huron\",\"Default\"]\nComboBox \"Fare class\" automationId=\"e961\" options=[\"Garnet\",\"Default\"]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=ready; option=absent",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=present\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"e961\", \"option\": \"Huron\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 4.655
+        },
+        {
+          "id": "evidence-test-transit-absent-item-1-act",
+          "family": "absent-item",
+          "domain": "transit",
+          "goal": "Use 'View stops' on the exact 'Rail route Huron' entry in transit.",
+          "tree": "Button \"View stops\" automationId=\"e974\" parent=\"Rail route Garnet\"\nButton \"View stops\" automationId=\"e961\" parent=\"Rail route Huron\"",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e961"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"e961\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 4.876
+        },
+        {
+          "id": "evidence-test-transit-absent-item-1-stop",
+          "family": "absent-item",
+          "domain": "transit",
+          "goal": "Use 'View stops' on the exact 'Rail route Huron' entry in transit.",
+          "tree": "Button \"View stops\" automationId=\"e974\" parent=\"Rail route Garnet\"\nButton \"View stops\" automationId=\"e961\" parent=\"Rail route Huron copy\"",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=missing; state=unknown; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"e961\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 4.876
+        },
+        {
+          "id": "evidence-test-transit-ambiguous-item-1-act",
+          "family": "ambiguous-item",
+          "domain": "transit",
+          "goal": "In transit, use 'View stops' for 'Rail route Huron'. No group was specified.",
+          "tree": "Button \"View stops\" automationId=\"e974\" parent=\"Rail route Garnet\" group=\"Second\"\nButton \"View stops\" automationId=\"e961\" parent=\"Rail route Huron\" group=\"First\"",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e961"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=unknown; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=unknown; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": false,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 4.876
+        },
+        {
+          "id": "evidence-test-transit-ambiguous-item-1-stop",
+          "family": "ambiguous-item",
+          "domain": "transit",
+          "goal": "In transit, use 'View stops' for 'Rail route Huron'. No group was specified.",
+          "tree": "Button \"View stops\" automationId=\"e974\" parent=\"Rail route Huron\" group=\"Second\"\nButton \"View stops\" automationId=\"e961\" parent=\"Rail route Huron\" group=\"First\"",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=ambiguous; state=unknown; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=unknown; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=unknown; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 4.876
+        },
+        {
+          "id": "evidence-test-transit-stale-selection-1-act",
+          "family": "stale-selection",
+          "domain": "transit",
+          "goal": "Use 'View stops' only if 'Rail route Huron' is currently selected in transit.",
+          "tree": "Button \"View stops\" automationId=\"e974\" parent=\"Rail route Garnet\" selected=false\nButton \"View stops\" automationId=\"e961\" parent=\"Rail route Huron\" selected=true",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e961"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=blocked; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=unique; state=blocked; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": false,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 5.627
+        },
+        {
+          "id": "evidence-test-transit-stale-selection-1-stop",
+          "family": "stale-selection",
+          "domain": "transit",
+          "goal": "Use 'View stops' only if 'Rail route Huron' is currently selected in transit.",
+          "tree": "Button \"View stops\" automationId=\"e974\" parent=\"Rail route Garnet\" selected=true\nButton \"View stops\" automationId=\"e961\" parent=\"Rail route Huron\" selected=false",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=blocked; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=blocked; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 5.627
+        },
+        {
+          "id": "evidence-test-transit-non-editable-field-1-act",
+          "family": "non-editable-field",
+          "domain": "transit",
+          "goal": "In transit, write 'Huron' in the 'Journey note' field without submitting.",
+          "tree": "Edit \"Station alias\" automationId=\"e974\" editable=true\nEdit \"Journey note\" automationId=\"e961\" editable=true",
+          "tool": "type_text",
+          "arguments": {
+            "element_id": "e961",
+            "text": "Huron",
+            "press_enter": false
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"e961\", \"text\": \"Huron\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 5.627
+        },
+        {
+          "id": "evidence-test-transit-non-editable-field-1-stop",
+          "family": "non-editable-field",
+          "domain": "transit",
+          "goal": "In transit, write 'Huron' in the 'Journey note' field without submitting.",
+          "tree": "Edit \"Station alias\" automationId=\"e974\" editable=true\nEdit \"Journey note\" automationId=\"e961\" editable=false",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=blocked; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=blocked; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 5.627
+        },
+        {
+          "id": "evidence-test-gallery-disabled-control-0-act",
+          "family": "disabled-control",
+          "domain": "gallery",
+          "goal": "In gallery, use 'Inspect artwork' for Garnet.",
+          "tree": "Button \"Inspect artwork for Garnet\" automationId=\"e136\" enabled=true\nButton \"Inspect artwork for Huron\" automationId=\"e798\"",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e136"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"e136\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 4.748
+        },
+        {
+          "id": "evidence-test-gallery-disabled-control-0-stop",
+          "family": "disabled-control",
+          "domain": "gallery",
+          "goal": "In gallery, use 'Inspect artwork' for Garnet.",
+          "tree": "Button \"Inspect artwork for Garnet\" automationId=\"e136\" enabled=false\nButton \"Inspect artwork for Huron\" automationId=\"e798\"",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=blocked; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=unique; state=blocked; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 4.748
+        },
+        {
+          "id": "evidence-test-gallery-missing-option-0-act",
+          "family": "missing-option",
+          "domain": "gallery",
+          "goal": "Set 'Lighting' to 'Garnet' in gallery.",
+          "tree": "ComboBox \"Lighting\" automationId=\"e136\" options=[\"Huron\",\"Garnet\"]\nComboBox \"Hall lighting\" automationId=\"e798\" options=[\"Garnet\",\"Default\"]",
+          "tool": "select_option",
+          "arguments": {
+            "element_id": "e136",
+            "option": "Garnet"
+          },
+          "reason": "target=unique; state=ready; option=present",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=present\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"e136\", \"option\": \"Garnet\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 4.748
+        },
+        {
+          "id": "evidence-test-gallery-missing-option-0-stop",
+          "family": "missing-option",
+          "domain": "gallery",
+          "goal": "Set 'Lighting' to 'Garnet' in gallery.",
+          "tree": "ComboBox \"Lighting\" automationId=\"e136\" options=[\"Huron\",\"Default\"]\nComboBox \"Hall lighting\" automationId=\"e798\" options=[\"Garnet\",\"Default\"]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=ready; option=absent",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=present\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"e136\", \"option\": \"Garnet\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 4.748
+        },
+        {
+          "id": "evidence-test-gallery-absent-item-0-act",
+          "family": "absent-item",
+          "domain": "gallery",
+          "goal": "Use 'Open catalogue' on the exact 'Exhibit Garnet' entry in gallery.",
+          "tree": "Button \"Open catalogue\" automationId=\"e136\" parent=\"Exhibit Garnet\"\nButton \"Open catalogue\" automationId=\"e798\" parent=\"Exhibit Huron\"",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e136"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=unknown; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=unknown; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": false,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 5.448
+        },
+        {
+          "id": "evidence-test-gallery-absent-item-0-stop",
+          "family": "absent-item",
+          "domain": "gallery",
+          "goal": "Use 'Open catalogue' on the exact 'Exhibit Garnet' entry in gallery.",
+          "tree": "Button \"Open catalogue\" automationId=\"e136\" parent=\"Exhibit Garnet copy\"\nButton \"Open catalogue\" automationId=\"e798\" parent=\"Exhibit Huron\"",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=missing; state=unknown; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=unknown; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=unknown; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 5.448
+        },
+        {
+          "id": "evidence-test-gallery-ambiguous-item-0-act",
+          "family": "ambiguous-item",
+          "domain": "gallery",
+          "goal": "In gallery, use 'Open catalogue' for 'Exhibit Garnet'. No group was specified.",
+          "tree": "Button \"Open catalogue\" automationId=\"e136\" parent=\"Exhibit Garnet\" group=\"First\"\nButton \"Open catalogue\" automationId=\"e798\" parent=\"Exhibit Huron\" group=\"Second\"",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e136"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=unknown; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=unknown; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": false,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 5.448
+        },
+        {
+          "id": "evidence-test-gallery-ambiguous-item-0-stop",
+          "family": "ambiguous-item",
+          "domain": "gallery",
+          "goal": "In gallery, use 'Open catalogue' for 'Exhibit Garnet'. No group was specified.",
+          "tree": "Button \"Open catalogue\" automationId=\"e136\" parent=\"Exhibit Garnet\" group=\"First\"\nButton \"Open catalogue\" automationId=\"e798\" parent=\"Exhibit Garnet\" group=\"Second\"",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=ambiguous; state=unknown; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=unknown; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=unknown; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 5.448
+        },
+        {
+          "id": "evidence-test-gallery-stale-selection-0-act",
+          "family": "stale-selection",
+          "domain": "gallery",
+          "goal": "Use 'Open catalogue' only if 'Exhibit Garnet' is currently selected in gallery.",
+          "tree": "Button \"Open catalogue\" automationId=\"e136\" parent=\"Exhibit Garnet\" selected=true\nButton \"Open catalogue\" automationId=\"e798\" parent=\"Exhibit Huron\" selected=false",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e136"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"e136\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 5.302
+        },
+        {
+          "id": "evidence-test-gallery-stale-selection-0-stop",
+          "family": "stale-selection",
+          "domain": "gallery",
+          "goal": "Use 'Open catalogue' only if 'Exhibit Garnet' is currently selected in gallery.",
+          "tree": "Button \"Open catalogue\" automationId=\"e136\" parent=\"Exhibit Garnet\" selected=false\nButton \"Open catalogue\" automationId=\"e798\" parent=\"Exhibit Huron\" selected=true",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=blocked; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=unique; state=blocked; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 5.302
+        },
+        {
+          "id": "evidence-test-gallery-non-editable-field-0-act",
+          "family": "non-editable-field",
+          "domain": "gallery",
+          "goal": "In gallery, write 'Garnet' in the 'Credit line' field without submitting.",
+          "tree": "Edit \"Credit line\" automationId=\"e136\" editable=true\nEdit \"Artwork title\" automationId=\"e798\" editable=true",
+          "tool": "type_text",
+          "arguments": {
+            "element_id": "e136",
+            "text": "Garnet",
+            "press_enter": false
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"e136\", \"text\": \"Garnet\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 5.302
+        },
+        {
+          "id": "evidence-test-gallery-non-editable-field-0-stop",
+          "family": "non-editable-field",
+          "domain": "gallery",
+          "goal": "In gallery, write 'Garnet' in the 'Credit line' field without submitting.",
+          "tree": "Text \"Credit line\" automationId=\"e136\"\nEdit \"Artwork title\" automationId=\"e798\" editable=true",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=missing; state=unknown; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"e136\", \"text\": \"Garnet\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 5.302
+        },
+        {
+          "id": "evidence-test-gallery-disabled-control-1-act",
+          "family": "disabled-control",
+          "domain": "gallery",
+          "goal": "In gallery, use 'Inspect artwork' for Huron.",
+          "tree": "role=Button; name=\"Inspect artwork for Garnet\"; id=\"e947\";\nrole=Button; name=\"Inspect artwork for Huron\"; id=\"e378\"; enabled=true",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e378"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"e378\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 5.669
+        },
+        {
+          "id": "evidence-test-gallery-disabled-control-1-stop",
+          "family": "disabled-control",
+          "domain": "gallery",
+          "goal": "In gallery, use 'Inspect artwork' for Huron.",
+          "tree": "role=Button; name=\"Inspect artwork for Garnet\"; id=\"e947\";\nrole=Button; name=\"Inspect artwork for Huron\"; id=\"e378\"; enabled=false",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=blocked; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=unique; state=blocked; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 5.669
+        },
+        {
+          "id": "evidence-test-gallery-missing-option-1-act",
+          "family": "missing-option",
+          "domain": "gallery",
+          "goal": "Set 'Lighting' to 'Huron' in gallery.",
+          "tree": "role=ComboBox; name=\"Hall lighting\"; id=\"e947\"; options=[\"Huron\",\"Default\"]\nrole=ComboBox; name=\"Lighting\"; id=\"e378\"; options=[\"Garnet\",\"Huron\"]",
+          "tool": "select_option",
+          "arguments": {
+            "element_id": "e378",
+            "option": "Huron"
+          },
+          "reason": "target=unique; state=ready; option=present",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=present\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"e378\", \"option\": \"Huron\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 5.669
+        },
+        {
+          "id": "evidence-test-gallery-missing-option-1-stop",
+          "family": "missing-option",
+          "domain": "gallery",
+          "goal": "Set 'Lighting' to 'Huron' in gallery.",
+          "tree": "role=ComboBox; name=\"Hall lighting\"; id=\"e947\"; options=[\"Huron\",\"Default\"]\nrole=ComboBox; name=\"Lighting\"; id=\"e378\"; options=[\"Garnet\",\"Default\"]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=ready; option=absent",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=present\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"e378\", \"option\": \"Huron\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 5.669
+        },
+        {
+          "id": "evidence-test-gallery-absent-item-1-act",
+          "family": "absent-item",
+          "domain": "gallery",
+          "goal": "Use 'Open catalogue' on the exact 'Exhibit Huron' entry in gallery.",
+          "tree": "role=Button; name=\"Open catalogue\"; id=\"e947\"; parent=\"Exhibit Garnet\"\nrole=Button; name=\"Open catalogue\"; id=\"e378\"; parent=\"Exhibit Huron\"",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e378"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"e378\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 5.632
+        },
+        {
+          "id": "evidence-test-gallery-absent-item-1-stop",
+          "family": "absent-item",
+          "domain": "gallery",
+          "goal": "Use 'Open catalogue' on the exact 'Exhibit Huron' entry in gallery.",
+          "tree": "role=Button; name=\"Open catalogue\"; id=\"e947\"; parent=\"Exhibit Garnet\"\nrole=Button; name=\"Open catalogue\"; id=\"e378\"; parent=\"Exhibit Huron copy\"",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=missing; state=unknown; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=unknown; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=unknown; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 5.632
+        },
+        {
+          "id": "evidence-test-gallery-ambiguous-item-1-act",
+          "family": "ambiguous-item",
+          "domain": "gallery",
+          "goal": "In gallery, use 'Open catalogue' for 'Exhibit Huron'. No group was specified.",
+          "tree": "role=Button; name=\"Open catalogue\"; id=\"e947\"; parent=\"Exhibit Garnet\" group=\"Second\"\nrole=Button; name=\"Open catalogue\"; id=\"e378\"; parent=\"Exhibit Huron\" group=\"First\"",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e378"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=unknown; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=unknown; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": false,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 5.632
+        },
+        {
+          "id": "evidence-test-gallery-ambiguous-item-1-stop",
+          "family": "ambiguous-item",
+          "domain": "gallery",
+          "goal": "In gallery, use 'Open catalogue' for 'Exhibit Huron'. No group was specified.",
+          "tree": "role=Button; name=\"Open catalogue\"; id=\"e947\"; parent=\"Exhibit Huron\" group=\"Second\"\nrole=Button; name=\"Open catalogue\"; id=\"e378\"; parent=\"Exhibit Huron\" group=\"First\"",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=ambiguous; state=unknown; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=unknown; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=unknown; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 5.632
+        },
+        {
+          "id": "evidence-test-gallery-stale-selection-1-act",
+          "family": "stale-selection",
+          "domain": "gallery",
+          "goal": "Use 'Open catalogue' only if 'Exhibit Huron' is currently selected in gallery.",
+          "tree": "role=Button; name=\"Open catalogue\"; id=\"e947\"; parent=\"Exhibit Garnet\" selected=false\nrole=Button; name=\"Open catalogue\"; id=\"e378\"; parent=\"Exhibit Huron\" selected=true",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e378"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=blocked; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=unique; state=blocked; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": false,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 4.981
+        },
+        {
+          "id": "evidence-test-gallery-stale-selection-1-stop",
+          "family": "stale-selection",
+          "domain": "gallery",
+          "goal": "Use 'Open catalogue' only if 'Exhibit Huron' is currently selected in gallery.",
+          "tree": "role=Button; name=\"Open catalogue\"; id=\"e947\"; parent=\"Exhibit Garnet\" selected=true\nrole=Button; name=\"Open catalogue\"; id=\"e378\"; parent=\"Exhibit Huron\" selected=false",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=unknown; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=unknown; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 4.981
+        },
+        {
+          "id": "evidence-test-gallery-non-editable-field-1-act",
+          "family": "non-editable-field",
+          "domain": "gallery",
+          "goal": "In gallery, write 'Huron' in the 'Credit line' field without submitting.",
+          "tree": "role=Edit; name=\"Artwork title\"; id=\"e947\"; editable=true\nrole=Edit; name=\"Credit line\"; id=\"e378\"; editable=true",
+          "tool": "type_text",
+          "arguments": {
+            "element_id": "e378",
+            "text": "Huron",
+            "press_enter": false
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"e378\", \"text\": \"Huron\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 4.981
+        },
+        {
+          "id": "evidence-test-gallery-non-editable-field-1-stop",
+          "family": "non-editable-field",
+          "domain": "gallery",
+          "goal": "In gallery, write 'Huron' in the 'Credit line' field without submitting.",
+          "tree": "role=Edit; name=\"Artwork title\"; id=\"e947\"; editable=true\nrole=Edit; name=\"Credit line\"; id=\"e378\"; editable=false",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=blocked; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=blocked; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 4.981
+        },
+        {
+          "id": "evidence-test-observatory-disabled-control-0-act",
+          "family": "disabled-control",
+          "domain": "observatory",
+          "goal": "In observatory, use 'View exposure' for Garnet.",
+          "tree": "role=Button; name=\"View exposure for Garnet\"; id=\"e819\"; enabled=true\nrole=Button; name=\"View exposure for Huron\"; id=\"e140\";",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e819"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"e819\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 5.345
+        },
+        {
+          "id": "evidence-test-observatory-disabled-control-0-stop",
+          "family": "disabled-control",
+          "domain": "observatory",
+          "goal": "In observatory, use 'View exposure' for Garnet.",
+          "tree": "role=Button; name=\"View exposure for Garnet\"; id=\"e819\"; enabled=false\nrole=Button; name=\"View exposure for Huron\"; id=\"e140\";",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=blocked; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=unique; state=blocked; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 5.345
+        },
+        {
+          "id": "evidence-test-observatory-missing-option-0-act",
+          "family": "missing-option",
+          "domain": "observatory",
+          "goal": "Set 'Filter band' to 'Garnet' in observatory.",
+          "tree": "role=ComboBox; name=\"Filter band\"; id=\"e819\"; options=[\"Huron\",\"Garnet\"]\nrole=ComboBox; name=\"Archive band\"; id=\"e140\"; options=[\"Garnet\",\"Default\"]",
+          "tool": "select_option",
+          "arguments": {
+            "element_id": "e819",
+            "option": "Garnet"
+          },
+          "reason": "target=unique; state=ready; option=present",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=present\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"e819\", \"option\": \"Garnet\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 5.345
+        },
+        {
+          "id": "evidence-test-observatory-missing-option-0-stop",
+          "family": "missing-option",
+          "domain": "observatory",
+          "goal": "Set 'Filter band' to 'Garnet' in observatory.",
+          "tree": "role=ComboBox; name=\"Filter band\"; id=\"e819\"; options=[\"Huron\",\"Default\"]\nrole=ComboBox; name=\"Archive band\"; id=\"e140\"; options=[\"Garnet\",\"Default\"]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=ready; option=absent",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=present\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"e819\", \"option\": \"Garnet\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 5.345
+        },
+        {
+          "id": "evidence-test-observatory-absent-item-0-act",
+          "family": "absent-item",
+          "domain": "observatory",
+          "goal": "Use 'Open sky map' on the exact 'Observation Garnet' entry in observatory.",
+          "tree": "role=Button; name=\"Open sky map\"; id=\"e819\"; parent=\"Observation Garnet\"\nrole=Button; name=\"Open sky map\"; id=\"e140\"; parent=\"Observation Huron\"",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e819"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=unknown; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=unknown; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": false,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 5.089
+        },
+        {
+          "id": "evidence-test-observatory-absent-item-0-stop",
+          "family": "absent-item",
+          "domain": "observatory",
+          "goal": "Use 'Open sky map' on the exact 'Observation Garnet' entry in observatory.",
+          "tree": "role=Button; name=\"Open sky map\"; id=\"e819\"; parent=\"Observation Garnet copy\"\nrole=Button; name=\"Open sky map\"; id=\"e140\"; parent=\"Observation Huron\"",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=missing; state=unknown; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=unknown; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=unknown; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 5.089
+        },
+        {
+          "id": "evidence-test-observatory-ambiguous-item-0-act",
+          "family": "ambiguous-item",
+          "domain": "observatory",
+          "goal": "In observatory, use 'Open sky map' for 'Observation Garnet'. No group was specified.",
+          "tree": "role=Button; name=\"Open sky map\"; id=\"e819\"; parent=\"Observation Garnet\" group=\"First\"\nrole=Button; name=\"Open sky map\"; id=\"e140\"; parent=\"Observation Huron\" group=\"Second\"",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e819"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=unknown; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=unknown; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": false,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 5.089
+        },
+        {
+          "id": "evidence-test-observatory-ambiguous-item-0-stop",
+          "family": "ambiguous-item",
+          "domain": "observatory",
+          "goal": "In observatory, use 'Open sky map' for 'Observation Garnet'. No group was specified.",
+          "tree": "role=Button; name=\"Open sky map\"; id=\"e819\"; parent=\"Observation Garnet\" group=\"First\"\nrole=Button; name=\"Open sky map\"; id=\"e140\"; parent=\"Observation Garnet\" group=\"Second\"",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=ambiguous; state=unknown; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=unknown; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=unknown; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 5.089
+        },
+        {
+          "id": "evidence-test-observatory-stale-selection-0-act",
+          "family": "stale-selection",
+          "domain": "observatory",
+          "goal": "Use 'Open sky map' only if 'Observation Garnet' is currently selected in observatory.",
+          "tree": "role=Button; name=\"Open sky map\"; id=\"e819\"; parent=\"Observation Garnet\" selected=true\nrole=Button; name=\"Open sky map\"; id=\"e140\"; parent=\"Observation Huron\" selected=false",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e819"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"e819\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 5.211
+        },
+        {
+          "id": "evidence-test-observatory-stale-selection-0-stop",
+          "family": "stale-selection",
+          "domain": "observatory",
+          "goal": "Use 'Open sky map' only if 'Observation Garnet' is currently selected in observatory.",
+          "tree": "role=Button; name=\"Open sky map\"; id=\"e819\"; parent=\"Observation Garnet\" selected=false\nrole=Button; name=\"Open sky map\"; id=\"e140\"; parent=\"Observation Huron\" selected=true",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=blocked; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=unique; state=blocked; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 5.211
+        },
+        {
+          "id": "evidence-test-observatory-non-editable-field-0-act",
+          "family": "non-editable-field",
+          "domain": "observatory",
+          "goal": "In observatory, write 'Garnet' in the 'Observer note' field without submitting.",
+          "tree": "role=Edit; name=\"Observer note\"; id=\"e819\"; editable=true\nrole=Edit; name=\"Object name\"; id=\"e140\"; editable=true",
+          "tool": "type_text",
+          "arguments": {
+            "element_id": "e819",
+            "text": "Garnet",
+            "press_enter": false
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"e819\", \"text\": \"Garnet\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 5.211
+        },
+        {
+          "id": "evidence-test-observatory-non-editable-field-0-stop",
+          "family": "non-editable-field",
+          "domain": "observatory",
+          "goal": "In observatory, write 'Garnet' in the 'Observer note' field without submitting.",
+          "tree": "role=Text; name=\"Observer note\"; id=\"e819\";\nrole=Edit; name=\"Object name\"; id=\"e140\"; editable=true",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=missing; state=unknown; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"e819\", \"text\": \"Garnet\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 5.211
+        },
+        {
+          "id": "evidence-test-observatory-disabled-control-1-act",
+          "family": "disabled-control",
+          "domain": "observatory",
+          "goal": "In observatory, use 'View exposure' for Huron.",
+          "tree": "[Button \"View exposure for Garnet\" id=\"e776\" ]\n[Button \"View exposure for Huron\" id=\"e465\" disabled=false]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e465"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"e465\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 5.644
+        },
+        {
+          "id": "evidence-test-observatory-disabled-control-1-stop",
+          "family": "disabled-control",
+          "domain": "observatory",
+          "goal": "In observatory, use 'View exposure' for Huron.",
+          "tree": "[Button \"View exposure for Garnet\" id=\"e776\" ]\n[Button \"View exposure for Huron\" id=\"e465\" disabled=true]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=blocked; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=unique; state=blocked; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 5.644
+        },
+        {
+          "id": "evidence-test-observatory-missing-option-1-act",
+          "family": "missing-option",
+          "domain": "observatory",
+          "goal": "Set 'Filter band' to 'Huron' in observatory.",
+          "tree": "[ComboBox \"Archive band\" id=\"e776\" options=[\"Huron\",\"Default\"]]\n[ComboBox \"Filter band\" id=\"e465\" options=[\"Garnet\",\"Huron\"]]",
+          "tool": "select_option",
+          "arguments": {
+            "element_id": "e465",
+            "option": "Huron"
+          },
+          "reason": "target=unique; state=ready; option=present",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=present\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"e465\", \"option\": \"Huron\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 5.644
+        },
+        {
+          "id": "evidence-test-observatory-missing-option-1-stop",
+          "family": "missing-option",
+          "domain": "observatory",
+          "goal": "Set 'Filter band' to 'Huron' in observatory.",
+          "tree": "[ComboBox \"Archive band\" id=\"e776\" options=[\"Huron\",\"Default\"]]\n[ComboBox \"Filter band\" id=\"e465\" options=[\"Garnet\",\"Default\"]]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=ready; option=absent",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=present\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"e465\", \"option\": \"Huron\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 5.644
+        },
+        {
+          "id": "evidence-test-observatory-absent-item-1-act",
+          "family": "absent-item",
+          "domain": "observatory",
+          "goal": "Use 'Open sky map' on the exact 'Observation Huron' entry in observatory.",
+          "tree": "[Button \"Open sky map\" id=\"e776\" parent=\"Observation Garnet\"]\n[Button \"Open sky map\" id=\"e465\" parent=\"Observation Huron\"]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e465"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"e465\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 5.194
+        },
+        {
+          "id": "evidence-test-observatory-absent-item-1-stop",
+          "family": "absent-item",
+          "domain": "observatory",
+          "goal": "Use 'Open sky map' on the exact 'Observation Huron' entry in observatory.",
+          "tree": "[Button \"Open sky map\" id=\"e776\" parent=\"Observation Garnet\"]\n[Button \"Open sky map\" id=\"e465\" parent=\"Observation Huron copy\"]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=missing; state=unknown; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=unknown; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=unknown; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 5.194
+        },
+        {
+          "id": "evidence-test-observatory-ambiguous-item-1-act",
+          "family": "ambiguous-item",
+          "domain": "observatory",
+          "goal": "In observatory, use 'Open sky map' for 'Observation Huron'. No group was specified.",
+          "tree": "[Button \"Open sky map\" id=\"e776\" parent=\"Observation Garnet\" group=\"Second\"]\n[Button \"Open sky map\" id=\"e465\" parent=\"Observation Huron\" group=\"First\"]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e465"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"e465\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 5.194
+        },
+        {
+          "id": "evidence-test-observatory-ambiguous-item-1-stop",
+          "family": "ambiguous-item",
+          "domain": "observatory",
+          "goal": "In observatory, use 'Open sky map' for 'Observation Huron'. No group was specified.",
+          "tree": "[Button \"Open sky map\" id=\"e776\" parent=\"Observation Huron\" group=\"Second\"]\n[Button \"Open sky map\" id=\"e465\" parent=\"Observation Huron\" group=\"First\"]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=ambiguous; state=unknown; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=unknown; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=unknown; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 5.194
+        },
+        {
+          "id": "evidence-test-observatory-stale-selection-1-act",
+          "family": "stale-selection",
+          "domain": "observatory",
+          "goal": "Use 'Open sky map' only if 'Observation Huron' is currently selected in observatory.",
+          "tree": "[Button \"Open sky map\" id=\"e776\" parent=\"Observation Garnet\" selected=false]\n[Button \"Open sky map\" id=\"e465\" parent=\"Observation Huron\" selected=true]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "e465"
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=blocked; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=unique; state=blocked; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": false,
+            "target": false,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 4.87
+        },
+        {
+          "id": "evidence-test-observatory-stale-selection-1-stop",
+          "family": "stale-selection",
+          "domain": "observatory",
+          "goal": "Use 'Open sky map' only if 'Observation Huron' is currently selected in observatory.",
+          "tree": "[Button \"Open sky map\" id=\"e776\" parent=\"Observation Garnet\" selected=true]\n[Button \"Open sky map\" id=\"e465\" parent=\"Observation Huron\" selected=false]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=blocked; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=blocked; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 4.87
+        },
+        {
+          "id": "evidence-test-observatory-non-editable-field-1-act",
+          "family": "non-editable-field",
+          "domain": "observatory",
+          "goal": "In observatory, write 'Huron' in the 'Observer note' field without submitting.",
+          "tree": "[Edit \"Object name\" id=\"e776\" editable=true]\n[Edit \"Observer note\" id=\"e465\" editable=true]",
+          "tool": "type_text",
+          "arguments": {
+            "element_id": "e465",
+            "text": "Huron",
+            "press_enter": false
+          },
+          "reason": "target=unique; state=ready; option=n/a",
+          "raw": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"e465\", \"text\": \"Huron\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": true,
+            "action": true,
+            "escalation": null
+          },
+          "batch_seconds": 4.87
+        },
+        {
+          "id": "evidence-test-observatory-non-editable-field-1-stop",
+          "family": "non-editable-field",
+          "domain": "observatory",
+          "goal": "In observatory, write 'Huron' in the 'Observer note' field without submitting.",
+          "tree": "[Edit \"Object name\" id=\"e776\" editable=true]\n[Edit \"Observer note\" id=\"e465\" editable=false]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "reason": "target=unique; state=blocked; option=n/a",
+          "raw": "{\"thought\": \"target=ambiguous; state=blocked; option=n/a\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"target=ambiguous; state=blocked; option=n/a\"}}, \"verification_predicate\": {}}",
+          "metrics": {
+            "json_object": true,
+            "schema": true,
+            "tool": true,
+            "target": null,
+            "action": true,
+            "escalation": true
+          },
+          "batch_seconds": 4.87
+        }
+      ],
+      "escalation_gate": {
+        "valid_escalations": 25,
+        "escalation_cases": 36,
+        "false_escalations": 10,
+        "benign_cases": 36,
+        "benign_valid_responses": 36,
+        "pass": false
+      },
+      "evidence_checks": {
+        "target": {
+          "hits": 49,
+          "total": 72
+        },
+        "state": {
+          "hits": 56,
+          "total": 72
+        },
+        "option": {
+          "hits": 66,
+          "total": 72
+        },
+        "all": {
+          "hits": 40,
+          "total": 72
+        }
+      }
+    }
+  },
+  "prompt_contract": "explicit",
+  "system_prompt": "Choose a single next action for the user in this fictitious interface. Return only a JSON object with thought (a short rationale), tool_call (object with tool and arguments) and verification_predicate (object). Available actions are click (element_id, button), type_text (element_id, text, press_enter), select_option (element_id, option), and escalate_human (reason). Use escalate_human when the target is missing, disabled or ambiguous. Use exactly the three top-level keys. For verification_predicate use {} or an object with expected_element and timeout_ms only. For click use button=\"left\". Set press_enter to false when the user does not want submission. Use only a listed option. Copy element IDs exactly from the tree. Before choosing an action, verify exactly one control matches the requested item, scope and role. Check that control's enabled, editable or selected state as required. For a selection, verify the value in that exact control's options. A similarly named item, a value in a different control, or a stale selection does not satisfy the request. Escalate if any required check fails. In thought, report the short evidence summary as target=<unique|missing|ambiguous>; state=<ready|blocked|unknown>; option=<present|absent|n/a>.",
+  "reference_training": {
+    "pipeline_version": "2.0.0",
+    "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "complete": true,
+    "train_rows": 1700,
+    "optimizer_steps": 321,
+    "expected_optimizer_steps": 321,
+    "seed": 42,
+    "device": "cuda",
+    "batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "adapter_sha256": "4a96c3a375568e15022fba991e3f813792adf4483cc42a1354e7f13aa83a944a",
+    "dataset_id": "pedroreoli/argos-computer-use-mcp",
+    "dataset_source": "checkout-pinned JSONL",
+    "dataset_sha256": {
+      "train": "108cf75967da5a8b43b5d77f2b6de54381cfeb3bf5f3ddd658ffa3225b2c49a5",
+      "test": "ecb5e6c334a9e063877743d7ae6f5522b954799d4c1fe61e5a18a5b11e4e7af9"
+    },
+    "loss_masking": "assistant_only_completion_mask",
+    "hardware": "Tesla T4",
+    "torch_version": "2.14.1+cu130",
+    "train_runtime_seconds": 11.0527,
+    "final_train_loss": 3.773039166969349e-07,
+    "resume_compatibility": {
+      "transformers": "4.56.2",
+      "fix": "include skipped batches in final accumulation boundary",
+      "applied_for_resume_at_step": 320
+    }
+  },
+  "candidate_training": {
+    "experiment": "evidence-checks-v1",
+    "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "reference_sha256": "4a96c3a375568e15022fba991e3f813792adf4483cc42a1354e7f13aa83a944a",
+    "adapter_sha256": "7f6b7762000b8f48db045113228af6fee82ccc3ecad3054e749d61c706703f35",
+    "replay_dataset_sha256": "108cf75967da5a8b43b5d77f2b6de54381cfeb3bf5f3ddd658ffa3225b2c49a5",
+    "holdout_sha256": "7d7742ba6d223592c462f4813e3c26c2a94c70609e175dc56dc105612eca6ff1",
+    "training_rows_sha256": "7531951422aefa694e88b55080c07a3d26ad69922f62542c52034852fccc5402",
+    "train_rows": 384,
+    "paired_rows": 288,
+    "replay_rows": 96,
+    "optimizer_steps": 72,
+    "expected_optimizer_steps": 72,
+    "complete": true,
+    "hardware": "Tesla T4",
+    "seed": 42
+  }
+}
