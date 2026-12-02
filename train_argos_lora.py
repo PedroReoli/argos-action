@@ -13,22 +13,20 @@ Key v2.0 Engineering & Methodological Improvements:
    - Loss and token metrics reflect ONLY the assistant's JSON action decision, preventing prompt
      tokens from artificially inflating token accuracy.
 2. Hardware & Dataset Cryptographic Provenance:
-   - Logs exact GPU model (torch.cuda.get_device_name), CUDA version, and SHA-256 dataset hashes
-     at training time alongside native Trainer state.
+   - Records device, checkpoint revision, dataset hashes and adapter hash alongside Trainer state.
 3. Precision Stability on NVIDIA T4 (Turing sm_75):
    - 4-bit NF4 base quantization (float16 compute) + float32 trainable LoRA weights with
      fp16=False, bf16=False to avoid PyTorch GradScaler BFloat16 unscale errors.
-4. Built-in Post-Training Held-Out Generation Benchmark:
-   - Automatically evaluates model.generate() on the 300 held-out test samples after training,
-     measuring strict schema rate, per-tool accuracy, escalation recall, and Defense-in-Depth
-     with ArgosMCPBridge.
+4. Evaluation Separation:
+   - Saves the adapter locally. Use `benchmark_argos.py --independent` to compare it on the
+     separate holdout before publication.
 """
 
+import argparse
 import hashlib
 import json
 import os
 import time
-from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List
@@ -36,16 +34,15 @@ from typing import Any, Dict, List
 import torch
 from datasets import load_dataset
 from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
-from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, Trainer, TrainingArguments
+from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, Trainer, TrainerCallback, TrainingArguments, set_seed
+from benchmark_argos import BASE_REV
 
 BASE_MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
 DATASET_ID = "pedroreoli/argos-computer-use-mcp"
+ROOT_DIR = Path(__file__).resolve().parent
+DATA_DIR = ROOT_DIR / "data"
 OUTPUT_DIR = "./argos-action-1.5b-lora-v2"
-HUB_MODEL_ID = "pedroreoli/argos-action-1.5b"
 MAX_SEQ_LENGTH = 1536
-ASSISTANT_HEADER = "<|im_start|>assistant\n"
-
-
 def tokenize_with_assistant_mask(example: Dict[str, Any], tokenizer: AutoTokenizer) -> Dict[str, Any]:
     """
     Tokenizes a ChatML conversation and masks all prompt tokens (system + user + assistant header)
@@ -69,7 +66,9 @@ def tokenize_with_assistant_mask(example: Dict[str, Any], tokenizer: AutoTokeniz
         add_special_tokens=False,
     )["input_ids"]
 
-    prompt_len = min(len(prompt_ids), len(full_ids))
+    prompt_len = len(prompt_ids)
+    if prompt_len >= len(full_ids) or full_ids[:prompt_len] != prompt_ids:
+        raise ValueError("The assistant response is missing or its token boundary changed")
     labels = [-100] * prompt_len + full_ids[prompt_len:]
 
     return {
@@ -100,12 +99,88 @@ class AssistantMaskCollator:
         }
 
 
+class TimeBudget(TrainerCallback):
+    def __init__(self, minutes):
+        self.deadline = time.monotonic() + 60 * minutes
+
+    def on_step_end(self, args, state, control, **kwargs):
+        if time.monotonic() >= self.deadline:
+            control.should_training_stop = True
+            control.should_save = True
+        return control
+
+
 def main():
-    print(f"[ARGOS v2.0] Loading dataset: {DATASET_ID}...")
-    dataset = load_dataset(DATASET_ID)
+    parser = argparse.ArgumentParser(description="Train a local v2 LoRA candidate")
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
+    parser.add_argument("--output", default=OUTPUT_DIR)
+    parser.add_argument("--threads", type=int, default=2)
+    parser.add_argument("--max-minutes", type=float, help="stop after an optimizer step; CPU defaults to 15 minutes")
+    parser.add_argument("--max-steps", type=int, default=-1, help="positive values are smoke runs")
+    parser.add_argument("--grad-accum", type=int, default=16)
+    parser.add_argument("--resume", help="resume from a Trainer checkpoint in the same output directory")
+    options = parser.parse_args()
+    if options.threads < 1 or options.grad_accum < 1 or options.max_steps == 0 or options.max_steps < -1:
+        parser.error("invalid training limits")
+    if options.max_minutes is not None and options.max_minutes <= 0:
+        parser.error("time budget must be positive")
+    output = Path(options.output)
+    if output.exists() and any(output.iterdir()) and not options.resume:
+        parser.error("choose a new output directory or pass --resume")
+    use_cpu = options.device == "cpu"
+    minutes = options.max_minutes if options.max_minutes is not None else (15 if use_cpu else None)
+    if use_cpu:
+        import psutil
+
+        process = psutil.Process()
+        if os.name == "nt":
+            process.nice(psutil.BELOW_NORMAL_PRIORITY_CLASS)
+            process.cpu_affinity(process.cpu_affinity()[:options.threads])
+        torch.set_num_threads(options.threads)
+        torch.set_num_interop_threads(1)
+    elif not torch.cuda.is_available():
+        parser.error("CUDA is unavailable in this environment")
+    set_seed(42)
+
+    hashes = json.loads((DATA_DIR / "metadata" / "hashes.json").read_text(encoding="utf-8"))
+    for split in ("train", "test"):
+        actual_sha = hashlib.sha256((DATA_DIR / f"{split}.jsonl").read_bytes()).hexdigest()
+        expected_sha = hashes[split]["sha256"]
+        if actual_sha != expected_sha:
+            raise RuntimeError(f"Dataset integrity check failed for {split}.jsonl")
+
+    run_config = {
+        "base_revision": BASE_REV,
+        "dataset_sha256": hashes["train"]["sha256"],
+        "device": options.device,
+        "gradient_accumulation_steps": options.grad_accum if use_cpu else 4,
+        "max_steps": options.max_steps,
+        "seed": 42,
+    }
+    config_path = output / "run_config.json"
+    if options.resume:
+        checkpoint = Path(options.resume).resolve()
+        if checkpoint.parent != output.resolve() or not checkpoint.name.startswith("checkpoint-"):
+            parser.error("--resume must name a checkpoint within --output")
+        if not (checkpoint / "trainer_state.json").is_file() or not config_path.is_file():
+            parser.error("resume requires Trainer state and the original run_config.json")
+        if json.loads(config_path.read_text(encoding="utf-8")) != run_config:
+            parser.error("resume must use the original dataset, device and optimization settings")
+    else:
+        output.mkdir(parents=True, exist_ok=True)
+        config_path.write_text(json.dumps(run_config, indent=2) + "\n", encoding="utf-8")
+
+    print(f"[ARGOS v2.0] Loading checkout-pinned dataset from {DATA_DIR}...")
+    dataset = load_dataset(
+        "json",
+        data_files={
+            "train": str(DATA_DIR / "train.jsonl"),
+            "test": str(DATA_DIR / "test.jsonl"),
+        },
+    )
 
     print(f"[ARGOS v2.0] Loading tokenizer: {BASE_MODEL}...")
-    tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
+    tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, revision=BASE_REV)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
@@ -114,27 +189,22 @@ def main():
         lambda ex: tokenize_with_assistant_mask(ex, tokenizer),
         remove_columns=dataset["train"].column_names,
     )
-    tokenized_eval = dataset["test"].map(
-        lambda ex: tokenize_with_assistant_mask(ex, tokenizer),
-        remove_columns=dataset["test"].column_names,
-    )
-
-    print("[ARGOS v2.0] Configuring QLoRA 4-bit NF4 base quantization...")
-    bnb_config = BitsAndBytesConfig(
-        load_in_4bit=True,
-        bnb_4bit_quant_type="nf4",
-        bnb_4bit_compute_dtype=torch.float16,
-        bnb_4bit_use_double_quant=True,
-    )
-
-    model = AutoModelForCausalLM.from_pretrained(
-        BASE_MODEL,
-        quantization_config=bnb_config,
-        torch_dtype=torch.float16,
-        device_map="auto",
-        trust_remote_code=True,
-    )
-    model = prepare_model_for_kbit_training(model)
+    model_args = {"revision": BASE_REV, "use_safetensors": True}
+    if use_cpu:
+        model_args["torch_dtype"] = torch.float32
+    else:
+        model_args.update(
+            quantization_config=BitsAndBytesConfig(
+                load_in_4bit=True, bnb_4bit_quant_type="nf4",
+                bnb_4bit_compute_dtype=torch.float16, bnb_4bit_use_double_quant=True,
+            ),
+            torch_dtype=torch.float16,
+            device_map={"": 0},
+        )
+    model = AutoModelForCausalLM.from_pretrained(BASE_MODEL, **model_args)
+    if not use_cpu:
+        model = prepare_model_for_kbit_training(model)
+    model.config.use_cache = False
 
     peft_config = LoraConfig(
         r=16,
@@ -154,56 +224,69 @@ def main():
     model.print_trainable_parameters()
 
     training_args = TrainingArguments(
-        output_dir=OUTPUT_DIR,
-        per_device_train_batch_size=4,
-        gradient_accumulation_steps=4,
+        output_dir=str(output),
+        per_device_train_batch_size=1 if use_cpu else 4,
+        gradient_accumulation_steps=options.grad_accum if use_cpu else 4,
         learning_rate=2e-4,
         lr_scheduler_type="cosine",
         warmup_steps=15,
         num_train_epochs=3,
         logging_steps=10,
-        save_strategy="epoch",
-        eval_strategy="epoch",
+        save_strategy="steps",
+        save_steps=10,
+        save_total_limit=2,
+        eval_strategy="no",
+        max_steps=options.max_steps,
         fp16=False,
         bf16=False,
-        optim="paged_adamw_8bit",
+        optim="adamw_torch" if use_cpu else "paged_adamw_8bit",
         report_to="none",
-        push_to_hub=True,
-        hub_model_id=HUB_MODEL_ID,
+        use_cpu=use_cpu,
     )
 
     trainer = Trainer(
         model=model,
         args=training_args,
         train_dataset=tokenized_train,
-        eval_dataset=tokenized_eval,
         data_collator=AssistantMaskCollator(pad_token_id=tokenizer.pad_token_id),
+        callbacks=[TimeBudget(minutes)] if minutes else [],
     )
 
-    gpu_name = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU"
-    print(f"[ARGOS v2.0] Starting LoRA training on {gpu_name}...")
-    train_result = trainer.train()
+    hardware = (os.environ.get("PROCESSOR_IDENTIFIER") or "CPU") if use_cpu else torch.cuda.get_device_name(0)
+    print(f"[ARGOS v2.0] Starting LoRA training on {hardware}...")
+    train_result = trainer.train(resume_from_checkpoint=options.resume)
 
     trainer.save_metrics("train", train_result.metrics)
     trainer.save_state()
+    trainer.save_model()
+    tokenizer.save_pretrained(output)
 
     provenance = {
         "pipeline_version": "2.0.0",
         "base_model": BASE_MODEL,
+        "base_revision": BASE_REV,
+        "complete": options.max_steps == -1 and trainer.state.global_step >= trainer.state.max_steps,
+        "train_rows": len(tokenized_train),
+        "optimizer_steps": trainer.state.global_step,
+        "expected_optimizer_steps": trainer.state.max_steps,
+        "seed": training_args.seed,
+        "device": options.device,
+        "batch_size": training_args.per_device_train_batch_size,
+        "gradient_accumulation_steps": training_args.gradient_accumulation_steps,
+        "adapter_sha256": hashlib.sha256((output / "adapter_model.safetensors").read_bytes()).hexdigest(),
         "dataset_id": DATASET_ID,
+        "dataset_source": "checkout-pinned JSONL",
+        "dataset_sha256": {split: hashes[split]["sha256"] for split in ("train", "test")},
         "loss_masking": "assistant_only_completion_mask",
-        "hardware": gpu_name,
+        "hardware": hardware,
         "torch_version": torch.__version__,
         "train_runtime_seconds": train_result.metrics.get("train_runtime"),
         "final_train_loss": train_result.metrics.get("train_loss"),
     }
-    Path(OUTPUT_DIR).mkdir(parents=True, exist_ok=True)
-    (Path(OUTPUT_DIR) / "training_provenance.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
-
-    print("[ARGOS v2.0] Pushing LoRA adapter and native trainer_state.json to Hugging Face Hub...")
-    trainer.push_to_hub(commit_message="feat(model): publish Argos-Action-1.5B v2.0 LoRA with assistant-only loss & 6-tool coverage")
-    tokenizer.push_to_hub(HUB_MODEL_ID)
-    print(f"\n[OK] Model published to: https://huggingface.co/{HUB_MODEL_ID}")
+    (output / "training_provenance.json").write_text(
+        json.dumps(provenance, indent=2) + "\n", encoding="utf-8",
+    )
+    print(f"Local adapter saved to {output}. Full run complete: {provenance['complete']}")
 
 
 if __name__ == "__main__":

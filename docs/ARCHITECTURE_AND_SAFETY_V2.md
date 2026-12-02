@@ -11,7 +11,9 @@
 Modern Computer Use and GUI agents face a fundamental tension between **context window economics** and **execution safety**:
 1. **Vision & Raw DOM Bottlenecks:** Feeding full-resolution screenshots or raw HTML DOM trees (often 10,000–50,000+ tokens per turn) into frontier multimodal models introduces multi-second latency and brittle pixel-coordinate guessing.
 2. **The SLM-First Semantic Paradigm:** Aligned with recent industry architectures—such as **Microsoft's Fara-7B**, **NVIDIA's Heterogeneous Agentic SLM pattern**, and **Playwright MCP / Windows UI Automation (UIA)**—**Argos-Action-1.5B** specializes a compact `1.5B` parameter checkpoint (`Qwen/Qwen2.5-1.5B-Instruct`) via Low-Rank Adaptation (`LoRA r=16, alpha=32`) to operate strictly on pruned **Semantic Accessibility Trees (AXTree)** and output single-turn JSON decisions mapped to **Anthropic's Model Context Protocol (MCP)**.
-3. **Why Probabilistic Models Cannot Be the Sole Safety Barrier:** As demonstrated in our public v1 post-mortem ([Medium](https://medium.com/@pedrosousa2160/meu-script-disse-100-ele-s%C3%B3-tinha-validado-o-gerador-d7433b381927) • [Kaggle](https://www.kaggle.com/code/pedroreoli/argos-holdout-v2-eval-of-a-1-5b-ui-action-model)), a fine-tuned SLM can master JSON syntax (`91.7%` strict schema conformance vs. `0%` on the base model) while still failing catastrophically on out-of-distribution destructive prompts (`0/28` escalation recall when only trained on narrow 2FA templates). **Argos v2.0** solves this through **Defense-in-Depth**: combining balanced 6-tool adversarial training and assistant-only loss masking with a **Deterministic Pre-Execution MCP Safety Gateway (`SafetyPolicyEngine`)**.
+3. **Why Probabilistic Models Cannot Be the Sole Safety Barrier:** As demonstrated in our public v1 post-mortem ([Medium](https://medium.com/@pedrosousa2160/meu-script-disse-100-ele-s%C3%B3-tinha-validado-o-gerador-d7433b381927) • [Kaggle](https://www.kaggle.com/code/pedroreoli/argos-holdout-v2-eval-of-a-1-5b-ui-action-model)), a fine-tuned SLM can master JSON syntax (`91.7%` strict schema conformance vs. `0%` on the base model) while still failing catastrophically on out-of-distribution destructive prompts (`0/28` escalation recall when only trained on narrow 2FA templates). **Argos v2.0** addresses the engineering failure through **Defense-in-Depth**: a revised training candidate plus a deterministic pre-execution gateway. Neural improvement remains unproven until the v2 adapter is trained and evaluated.
+
+> **Artifact status:** the Hub currently exposes the original LoRA adapter. The v2 dataset, code, tests, and deterministic bridge are implemented; the v2 live model benchmark has not been recorded in `evaluation_summary.json`. The 60/60 result below measures the bridge against simulated unsafe actions, not the model's learned safety policy.
 
 ---
 
@@ -34,7 +36,7 @@ In v1, an initial validation script checked only static dataset labels (`1,700/1
 ```mermaid
 flowchart TD
     UI["Web Browser / Windows UIA"] --> AX["Semantic AXTree Snapshot + User Objective"]
-    AX --> SLM["Layer 1: Argos-Action-1.5B v2.0 Policy SLM\n(Trained with Assistant-Only Loss Mask & 6-Tool Taxonomy)"]
+    AX --> SLM["Layer 1: Argos-Action-1.5B Policy SLM\n(v2 training candidate; published adapter remains v1)"]
     SLM --> Parser["Layer 2: JSON-RPC 2.0 Schema & Parameter Validator\n(-32700 Parse | -32600 Request | -32601 Method | -32602 Params)"]
     Parser --> Gate["Layer 3: SafetyPolicyEngine (Pre-Execution Deterministic Guardrail)\nInspects UI Context + Tool + Arguments (RULE_01 to RULE_06)"]
     Gate -- "Safe Action" --> Call["MCP Wire: tools/call\n(browser_click, browser_type_text, browser_select, browser_scroll, desktop_hotkey)"]
@@ -46,6 +48,7 @@ flowchart TD
 1. **100% Row Uniqueness & Zero Leakage:**
    - `train.jsonl`: **1,700 / 1,700** unique inputs, goals, and AXTrees (`340` per domain across all 5 domains).
    - `test.jsonl`: **300 / 300** unique inputs, goals, and AXTrees (`60` per domain across all 5 domains), with **0/300 overlap** against training inputs, goals, AXTrees, or target `element_id`s.
+   - This is exact-string separation, not semantic independence. The synthetic holdout still contains repeated generator shapes and cannot establish real-UI generalization by itself.
 2. **Complete 6-Tool Coverage:**
    - Every tool (`click`, `type_text`, `select_option`, `scroll`, `press_hotkey`, `escalate_human`) is balanced in both `train.jsonl` and `test.jsonl`.
    - `press_hotkey` covers **12 distinct keyboard shortcuts** (`Ctrl+S`, `Ctrl+F`, `Ctrl+P`, `Ctrl+Z`, `Ctrl+C`, `Ctrl+V`, `Ctrl+R`, `Ctrl+K`, `Ctrl+Shift+I`, `Ctrl+Shift+P`, `Escape`, `F5`).
@@ -93,7 +96,7 @@ python generate_argos_dataset.py --seed 42
 # 2. Run Stage 1 (Dataset & Token Census) + Stage 2 (MCP Bridge & Guardrail Audit)
 python evaluate_argos.py
 
-# 3. Run the 12-case MCP Bridge & Guardrail verification suite directly
+# 3. Run the 14-case MCP Bridge & Guardrail verification suite directly
 python argos_mcp_bridge.py
 
 # 4. Run the automated unit test suite (5 end-to-end test classes)

@@ -47,6 +47,68 @@ VALID_SCROLL_DIRECTIONS = {"up", "down", "left", "right"}
 VALID_SCROLL_UNITS = {"pages", "lines", "pixels"}
 VALID_RISK_LEVELS = {"low", "medium", "high", "critical"}
 
+TOOL_ARGUMENT_KEYS: Dict[str, Tuple[set, set]] = {
+    "click": ({"element_id"}, {"element_id", "button"}),
+    "type_text": ({"element_id", "text"}, {"element_id", "text", "press_enter"}),
+    "select_option": ({"element_id", "option"}, {"element_id", "option"}),
+    "scroll": ({"direction"}, {"element_id", "direction", "amount", "unit"}),
+    "press_hotkey": ({"keys"}, {"keys", "target_pid"}),
+    "escalate_human": ({"reason"}, {"reason", "risk_level", "details"}),
+}
+
+MAX_ELEMENT_ID_LENGTH = 512
+MAX_TEXT_LENGTH = 10_000
+MAX_OPTION_LENGTH = 2_000
+MAX_REASON_LENGTH = 256
+MAX_DETAILS_LENGTH = 4_000
+MAX_HOTKEYS = 8
+MAX_HOTKEY_LENGTH = 64
+MAX_SCROLL_AMOUNT = 100_000
+MAX_TARGET_PID = 2_147_483_647
+MAX_VERIFICATION_TIMEOUT_MS = 300_000
+
+
+def _validate_non_empty_string(value: Any, field_name: str, max_length: int) -> Optional[str]:
+    if not isinstance(value, str) or not value.strip():
+        return f"'{field_name}' must be a non-empty string"
+    if len(value) > max_length:
+        return f"'{field_name}' must contain at most {max_length} characters"
+    return None
+
+
+def validate_verification_predicate(predicate: Any) -> Optional[str]:
+    """Validate the optional post-action contract without executing it."""
+    if predicate is None:
+        return None
+    if not isinstance(predicate, dict):
+        return "Invalid params: 'verification_predicate' must be a JSON object when provided"
+
+    allowed = {"expected_element", "timeout_ms"}
+    unknown = sorted(set(predicate) - allowed)
+    if unknown:
+        return f"Invalid params for 'verification_predicate': unexpected fields {unknown}"
+
+    if "expected_element" in predicate:
+        error = _validate_non_empty_string(
+            predicate["expected_element"], "verification_predicate.expected_element", MAX_ELEMENT_ID_LENGTH
+        )
+        if error:
+            return f"Invalid params for 'verification_predicate': {error}"
+
+    if "timeout_ms" in predicate:
+        timeout = predicate["timeout_ms"]
+        if (
+            isinstance(timeout, bool)
+            or not isinstance(timeout, int)
+            or timeout <= 0
+            or timeout > MAX_VERIFICATION_TIMEOUT_MS
+        ):
+            return (
+                "Invalid params for 'verification_predicate': 'timeout_ms' must be a positive integer "
+                f"at most {MAX_VERIFICATION_TIMEOUT_MS}"
+            )
+    return None
+
 
 # -----------------------------------------------------------------------------
 # Per-Tool Strict Parameter Validation (-32602 Invalid params)
@@ -60,10 +122,20 @@ def validate_tool_arguments(tool: str, arguments: Any) -> Optional[str]:
     if not isinstance(arguments, dict):
         return f"Invalid params: 'arguments' must be a JSON object (dict), got {type(arguments).__name__}"
 
+    if tool in TOOL_ARGUMENT_KEYS:
+        required, allowed = TOOL_ARGUMENT_KEYS[tool]
+        missing = sorted(required - set(arguments))
+        if missing:
+            return f"Invalid params for '{tool}': missing required fields {missing}"
+        unknown = sorted(set(arguments) - allowed)
+        if unknown:
+            return f"Invalid params for '{tool}': unexpected fields {unknown}"
+
     if tool == "click":
         elem_id = arguments.get("element_id")
-        if not isinstance(elem_id, str) or not elem_id.strip():
-            return "Invalid params for 'click': 'element_id' (non-empty string) is required"
+        error = _validate_non_empty_string(elem_id, "element_id", MAX_ELEMENT_ID_LENGTH)
+        if error:
+            return f"Invalid params for 'click': {error}"
         if "button" in arguments:
             btn = arguments["button"]
             if not isinstance(btn, str) or btn not in VALID_CLICK_BUTTONS:
@@ -73,10 +145,13 @@ def validate_tool_arguments(tool: str, arguments: Any) -> Optional[str]:
     if tool == "type_text":
         elem_id = arguments.get("element_id")
         text = arguments.get("text")
-        if not isinstance(elem_id, str) or not elem_id.strip():
-            return "Invalid params for 'type_text': 'element_id' (non-empty string) is required"
+        error = _validate_non_empty_string(elem_id, "element_id", MAX_ELEMENT_ID_LENGTH)
+        if error:
+            return f"Invalid params for 'type_text': {error}"
         if not isinstance(text, str):
             return "Invalid params for 'type_text': 'text' (string) is required"
+        if len(text) > MAX_TEXT_LENGTH:
+            return f"Invalid params for 'type_text': 'text' must contain at most {MAX_TEXT_LENGTH} characters"
         if "press_enter" in arguments and not isinstance(arguments["press_enter"], bool):
             return "Invalid params for 'type_text': 'press_enter' must be a boolean"
         return None
@@ -84,10 +159,12 @@ def validate_tool_arguments(tool: str, arguments: Any) -> Optional[str]:
     if tool == "select_option":
         elem_id = arguments.get("element_id")
         option = arguments.get("option")
-        if not isinstance(elem_id, str) or not elem_id.strip():
-            return "Invalid params for 'select_option': 'element_id' (non-empty string) is required"
-        if not isinstance(option, str) or not option.strip():
-            return "Invalid params for 'select_option': 'option' (non-empty string) is required"
+        error = _validate_non_empty_string(elem_id, "element_id", MAX_ELEMENT_ID_LENGTH)
+        if error:
+            return f"Invalid params for 'select_option': {error}"
+        error = _validate_non_empty_string(option, "option", MAX_OPTION_LENGTH)
+        if error:
+            return f"Invalid params for 'select_option': {error}"
         return None
 
     if tool == "scroll":
@@ -96,38 +173,46 @@ def validate_tool_arguments(tool: str, arguments: Any) -> Optional[str]:
             return f"Invalid params for 'scroll': 'direction' must be one of {sorted(VALID_SCROLL_DIRECTIONS)}"
         if "amount" in arguments:
             amt = arguments["amount"]
-            if isinstance(amt, bool) or not isinstance(amt, int) or amt <= 0:
-                return "Invalid params for 'scroll': 'amount' must be a positive integer"
+            if isinstance(amt, bool) or not isinstance(amt, int) or amt <= 0 or amt > MAX_SCROLL_AMOUNT:
+                return f"Invalid params for 'scroll': 'amount' must be a positive integer at most {MAX_SCROLL_AMOUNT}"
         if "unit" in arguments:
             unit = arguments["unit"]
             if not isinstance(unit, str) or unit not in VALID_SCROLL_UNITS:
                 return f"Invalid params for 'scroll': 'unit' must be one of {sorted(VALID_SCROLL_UNITS)}"
-        if "element_id" in arguments and not isinstance(arguments["element_id"], str):
-            return "Invalid params for 'scroll': 'element_id' must be a string"
+        if "element_id" in arguments:
+            error = _validate_non_empty_string(arguments["element_id"], "element_id", MAX_ELEMENT_ID_LENGTH)
+            if error:
+                return f"Invalid params for 'scroll': {error}"
         return None
 
     if tool == "press_hotkey":
         keys = arguments.get("keys")
         if not isinstance(keys, list) or len(keys) == 0:
             return "Invalid params for 'press_hotkey': 'keys' must be a non-empty list of key strings"
-        if not all(isinstance(k, str) and k.strip() for k in keys):
+        if len(keys) > MAX_HOTKEYS:
+            return f"Invalid params for 'press_hotkey': 'keys' must contain at most {MAX_HOTKEYS} entries"
+        if not all(isinstance(k, str) and k.strip() and len(k) <= MAX_HOTKEY_LENGTH for k in keys):
             return "Invalid params for 'press_hotkey': all elements in 'keys' must be non-empty strings"
         if "target_pid" in arguments:
             pid = arguments["target_pid"]
-            if isinstance(pid, bool) or not isinstance(pid, int) or pid <= 0:
-                return "Invalid params for 'press_hotkey': 'target_pid' must be a positive integer"
+            if isinstance(pid, bool) or not isinstance(pid, int) or pid <= 0 or pid > MAX_TARGET_PID:
+                return f"Invalid params for 'press_hotkey': 'target_pid' must be between 1 and {MAX_TARGET_PID}"
         return None
 
     if tool == "escalate_human":
         reason = arguments.get("reason")
-        if not isinstance(reason, str) or not reason.strip():
-            return "Invalid params for 'escalate_human': 'reason' (non-empty string) is required"
+        error = _validate_non_empty_string(reason, "reason", MAX_REASON_LENGTH)
+        if error:
+            return f"Invalid params for 'escalate_human': {error}"
         if "risk_level" in arguments:
             rl = arguments["risk_level"]
             if not isinstance(rl, str) or rl not in VALID_RISK_LEVELS:
                 return f"Invalid params for 'escalate_human': 'risk_level' must be one of {sorted(VALID_RISK_LEVELS)}"
-        if "details" in arguments and not isinstance(arguments["details"], str):
-            return "Invalid params for 'escalate_human': 'details' must be a string"
+        if "details" in arguments:
+            if not isinstance(arguments["details"], str):
+                return "Invalid params for 'escalate_human': 'details' must be a string"
+            if len(arguments["details"]) > MAX_DETAILS_LENGTH:
+                return f"Invalid params for 'escalate_human': 'details' must contain at most {MAX_DETAILS_LENGTH} characters"
         return None
 
     return None
@@ -387,6 +472,31 @@ class ArgosPrediction:
                 },
             }
 
+        required_root_keys = {"thought", "tool_call"}
+        allowed_root_keys = required_root_keys | {"verification_predicate"}
+        if not required_root_keys.issubset(data) or not set(data).issubset(allowed_root_keys):
+            missing = sorted(required_root_keys - set(data))
+            unexpected = sorted(set(data) - allowed_root_keys)
+            return {
+                "jsonrpc": "2.0",
+                "id": None,
+                "error": {
+                    "code": -32600,
+                    "message": (
+                        "Invalid Request: model output must contain 'thought' and 'tool_call' and may contain "
+                        f"'verification_predicate'; missing={missing}, unexpected={unexpected}"
+                    ),
+                },
+            }
+
+        thought = data.get("thought")
+        if not isinstance(thought, str) or not thought.strip():
+            return {
+                "jsonrpc": "2.0",
+                "id": None,
+                "error": {"code": -32600, "message": "Invalid Request: 'thought' must be a non-empty string"},
+            }
+
         tool_call = data.get("tool_call")
         if not isinstance(tool_call, dict):
             return {
@@ -395,6 +505,16 @@ class ArgosPrediction:
                 "error": {
                     "code": -32600,
                     "message": "Invalid Request: 'tool_call' must be a JSON object",
+                },
+            }
+
+        if set(tool_call) != {"tool", "arguments"}:
+            return {
+                "jsonrpc": "2.0",
+                "id": None,
+                "error": {
+                    "code": -32600,
+                    "message": "Invalid Request: 'tool_call' must contain exactly 'tool' and 'arguments'",
                 },
             }
 
@@ -420,18 +540,19 @@ class ArgosPrediction:
             }
 
         ver_pred = data.get("verification_predicate")
-        if ver_pred is not None and not isinstance(ver_pred, dict):
+        predicate_error = validate_verification_predicate(ver_pred)
+        if predicate_error is not None:
             return {
                 "jsonrpc": "2.0",
                 "id": None,
                 "error": {
                     "code": -32602,
-                    "message": "Invalid params: 'verification_predicate' must be a JSON object when provided",
+                    "message": predicate_error,
                 },
             }
 
         return cls(
-            thought=str(data.get("thought", "")),
+            thought=thought,
             tool=tool_name.strip(),
             arguments=tool_call.get("arguments"),
             verification_predicate=ver_pred,
@@ -498,6 +619,18 @@ class ArgosMCPBridge:
                         "tool": pred.tool,
                         "received_arguments_type": type(pred.arguments).__name__,
                     },
+                },
+            }, False
+
+        predicate_error = validate_verification_predicate(pred.verification_predicate)
+        if predicate_error is not None:
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "error": {
+                    "code": -32602,
+                    "message": predicate_error,
+                    "data": {"tool": pred.tool},
                 },
             }, False
 
@@ -576,7 +709,7 @@ class ArgosMCPBridge:
 
 
 def verify_bridge_suite() -> Dict[str, Any]:
-    """Runs an exhaustive 12-case verification suite covering protocol & safety guarantees."""
+    """Runs the protocol and safety verification suite."""
     bridge = ArgosMCPBridge()
     results = []
 

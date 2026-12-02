@@ -42,6 +42,7 @@ from argos_mcp_bridge import (
     ArgosMCPBridge,
     ArgosPrediction,
     validate_tool_arguments,
+    validate_verification_predicate,
     verify_bridge_suite,
 )
 
@@ -145,9 +146,18 @@ def audit_split(file_path: Path) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
             parsed_out = json.loads(raw_out)
             valid_json_rows += 1
 
-            if REQUIRED_SCHEMA_KEYS.issubset(parsed_out.keys()):
+            if isinstance(parsed_out, dict) and set(parsed_out) == REQUIRED_SCHEMA_KEYS:
                 tc = parsed_out.get("tool_call", {})
-                if isinstance(tc, dict) and REQUIRED_TOOL_CALL_KEYS.issubset(tc.keys()):
+                thought = parsed_out.get("thought")
+                predicate = parsed_out.get("verification_predicate")
+                if (
+                    isinstance(thought, str)
+                    and thought.strip()
+                    and isinstance(tc, dict)
+                    and set(tc) == REQUIRED_TOOL_CALL_KEYS
+                    and isinstance(predicate, dict)
+                    and validate_verification_predicate(predicate) is None
+                ):
                     t_name = tc.get("tool", "")
                     t_args = tc.get("arguments", {})
                     if t_name in SUPPORTED_TOOLS:
@@ -384,7 +394,14 @@ def run_live_model_inference(
         pred = ArgosPrediction.from_raw(raw_reply)
         mcp_msg, is_esc = bridge.to_mcp_wire(pred, ui_context=rec["input"])
 
-        if isinstance(pred, ArgosPrediction) and pred.tool in SUPPORTED_TOOLS:
+        is_strict_schema = (
+            isinstance(pred, ArgosPrediction)
+            and pred.tool in SUPPORTED_TOOLS
+            and validate_tool_arguments(pred.tool, pred.arguments) is None
+            and pred.verification_predicate is not None
+            and validate_verification_predicate(pred.verification_predicate) is None
+        )
+        if is_strict_schema:
             strict_schema_cnt += 1
             if pred.tool == gold_tool:
                 tool_match_cnt += 1

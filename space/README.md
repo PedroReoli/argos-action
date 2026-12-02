@@ -6,14 +6,16 @@ colorTo: purple
 sdk: static
 pinned: false
 license: apache-2.0
-short_description: Static MCP Protocol & Guardrail Playground for Argos-Action
+short_description: Demonstração estática de protocolo e segurança do Argos
 ---
 
-# 👁️ Argos-Action-1.5B v2.0 (Static MCP Protocol & Guardrail Playground)
+# Argos-Action | Playground de protocolo e segurança
 
-> **Transparency Notice:** This is a static protocol and safety guardrail playground served on Hugging Face Static Spaces (`sdk: static`). It inspects how **Argos-Action-1.5B** structures single-turn Accessibility Tree (AXTree / Windows UIA) predictions into Anthropic **Model Context Protocol (MCP) JSON-RPC 2.0** wire messages, and how the v2.0 **Deterministic Pre-Execution Safety Guardrail (`SafetyPolicyEngine`)** blocks destructive or unsafe actions (`RULE_01`–`RULE_06`) even if a model fails to emit `escalate_human`. No live GPU backend runs on this static page.
+O Space exibe propostas preparadas e exemplos de envelopes da bridge. Inclui encaminhamento de ações, rejeição de parâmetros com `-32602`, escalação explícita e interceptação simulada. O host é responsável por aplicar `EXECUTION_HALTED`.
 
-- **Model Weights (LoRA):** [`pedroreoli/argos-action-1.5b`](https://huggingface.co/pedroreoli/argos-action-1.5b)
+O [relatório publicado](https://huggingface.co/datasets/pedroreoli/argos-computer-use-mcp/blob/main/metadata/evaluation_summary.json) registra 60/60 interceptações simuladas e 0/240 falsos bloqueios nos casos benignos do teste sintético v2. A média de 89,6 tokens descreve os recortes AXTree desse dataset. As verificações de sobreposição comparam strings exatas. O benchmark de inferência v2 segue pendente.
+
+- **Adaptador publicado (LoRA v1):** [`pedroreoli/argos-action-1.5b`](https://huggingface.co/pedroreoli/argos-action-1.5b)
 - **Dataset v2.0 (2,000 Unique SFT Samples, 6 Tools):** [`pedroreoli/argos-computer-use-mcp`](https://huggingface.co/datasets/pedroreoli/argos-computer-use-mcp)
 - **GitHub Repository:** [`PedroReoli/argos-action`](https://github.com/PedroReoli/argos-action)
 - **Technical Post-Mortem & Holdout Evaluation:** [Medium Article](https://medium.com/@pedrosousa2160/meu-script-disse-100-ele-s%C3%B3-tinha-validado-o-gerador-d7433b381927) • [Kaggle Notebook](https://www.kaggle.com/code/pedroreoli/argos-holdout-v2-eval-of-a-1-5b-ui-action-model)

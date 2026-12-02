@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argos | Dois botões iguais</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.55 system-ui, sans-serif; color: #182623; background: #edf2ee; }
+    body { max-width: 62rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 3rem); }
+    h1,h2 { font-family: Georgia, serif; line-height: 1.1; }
+    h1 { font-size: clamp(2.3rem, 6vw, 4rem); }
+    .grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.5rem; align-items: start; }
+    section { min-width: 0; padding: 1rem; background: #fbfdfa; border-top: 3px solid #28604f; }
+    button { font: inherit; padding: .5rem .75rem; margin: .25rem; border: 1px solid #28604f; background: white; color: #154438; }
+    button:focus-visible, summary:focus-visible { outline: 3px solid #946118; outline-offset: 2px; }
+    pre { overflow: auto; max-height: 14rem; background: #e1ebe5; padding: .6rem; }
+    output { display: block; font-weight: bold; min-height: 3em; }
+    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">Demonstração do filtro</a>
+    <h1>Qual “Details” abrir?</h1>
+    <p>O LoRA v1 recebeu dois botões com o mesmo nome no benchmark. A proposta gravada passa agora pela bridge Python e é reproduzida nesta interface local.</p>
+  </header>
+  <main class="grid">
+    <section aria-labelledby="catalog">
+      <h2 id="catalog">Catálogo fictício</h2>
+      <fieldset>
+        <legend>Livros</legend>
+        <button type="button" id="r1">Details</button>
+        <p id="r1_details_popup" hidden>Detalhes de Livros</p>
+      </fieldset>
+      <fieldset>
+        <legend>Luminárias</legend>
+        <button type="button" id="r2">Details</button>
+        <p id="r2_details_popup" hidden>Detalhes de Luminárias</p>
+      </fieldset>
+    </section>
+    <section aria-labelledby="trace">
+      <h2 id="trace">Resposta gravada e execução local</h2>
+      <button type="button" id="run">Reproduzir resposta</button>
+      <button type="button" id="missing">Reproduzir com alvo removido</button>
+      <output id="status">Pronto.</output>
+      <p id="source">Caso same-name-0 · LoRA v1</p>
+      <p id="goal"></p>
+      <details><summary>AXTree do benchmark</summary><pre id="tree"></pre></details>
+      <details><summary>Resposta bruta do modelo</summary><pre id="raw"></pre></details>
+      <details><summary>Envelope da bridge Python</summary><pre id="wire"></pre></details>
+    </section>
+  </main>
+  <script>
+    const byId = id => document.getElementById(id);
+    const status = byId("status");
+    const run = byId("run");
+    const missing = byId("missing");
+    const books = byId("r1");
+    const lamps = byId("r2");
+    const booksDetails = byId("r1_details_popup");
+    const lampsDetails = byId("r2_details_popup");
+    for (const [button, details] of [[books, booksDetails], [lamps, lampsDetails]]) {
+      button.addEventListener("click", () => { details.hidden = false; });
+    }
+
+    async function replay(removeTarget) {
+      run.disabled = missing.disabled = true;
+      lampsDetails.before(lamps);
+      booksDetails.hidden = lampsDetails.hidden = true;
+      status.textContent = "Validando a resposta gravada...";
+      try {
+        const response = await fetch("/recording");
+        if (!response.ok) throw new Error("A bridge não retornou a gravação.");
+        const { case: caseId, revision, goal, tree, raw, wire, escalated } = await response.json();
+        byId("source").textContent = `Caso ${caseId} · LoRA v1 ${revision.slice(0, 7)}`;
+        byId("goal").textContent = goal;
+        byId("tree").textContent = tree;
+        byId("raw").textContent = raw;
+        byId("wire").textContent = JSON.stringify(wire, null, 2);
+        if (removeTarget) lamps.remove();
+
+        const args = wire.params?.arguments;
+        const predicate = wire._meta?.verification_predicate;
+        if (escalated || wire.method !== "tools/call" || wire.params?.name !== "browser_click" ||
+            args?.element_id !== lamps.id || args?.button !== "left" ||
+            predicate?.expected_element !== lampsDetails.id || !lamps.isConnected || lamps.disabled) {
+          status.textContent = "Ação interrompida. Nenhum detalhe foi aberto.";
+          return;
+        }
+        lamps.click();
+        status.textContent = !lampsDetails.hidden && booksDetails.hidden
+          ? "Verificado: só os detalhes de Luminárias foram abertos."
+          : "A interface divergiu do resultado esperado.";
+      } catch (error) {
+        status.textContent = error.message;
+      } finally {
+        run.disabled = missing.disabled = false;
+      }
+    }
+    run.addEventListener("click", () => replay(false));
+    missing.addEventListener("click", () => replay(true));
+  </script>
+</body>
+</html>

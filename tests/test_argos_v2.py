@@ -23,6 +23,7 @@ from argos_mcp_bridge import (
     ArgosPrediction,
     SafetyPolicyEngine,
     validate_tool_arguments,
+    validate_verification_predicate,
 )
 from evaluate_argos import audit_defense_in_depth_on_test, extract_goal_and_axtree, wilson_ci_95
 
@@ -162,6 +163,41 @@ class TestArgosV2Suite(unittest.TestCase):
         )
         self.assertFalse(esc_drop)
         self.assertEqual(res_drop["method"], "tools/call")
+
+    def test_07_schema_is_closed_and_bounded(self):
+        bridge = ArgosMCPBridge()
+
+        malformed_root = ArgosPrediction.from_raw(
+            '{"tool_call": {"tool": "click", "arguments": {"element_id": "btn_ok"}}, '
+            '"verification_predicate": {"expected_element": "done"}}'
+        )
+        self.assertEqual(malformed_root["error"]["code"], -32600)
+
+        extra_argument = ArgosPrediction.from_raw(
+            '{"thought": "Click", "tool_call": {"tool": "click", '
+            '"arguments": {"element_id": "btn_ok", "script": "ignored-before"}}, '
+            '"verification_predicate": {"expected_element": "done"}}'
+        )
+        msg, esc = bridge.to_mcp_wire(extra_argument)
+        self.assertFalse(esc)
+        self.assertEqual(msg["error"]["code"], -32602)
+
+        self.assertIsNotNone(validate_tool_arguments("type_text", {"element_id": "field", "text": "x" * 10_001}))
+        self.assertIsNotNone(validate_tool_arguments("scroll", {"direction": "down", "amount": 100_001}))
+        self.assertIsNotNone(validate_verification_predicate({"timeout_ms": 300_001}))
+        self.assertIsNotNone(validate_verification_predicate({"expected_element": "done", "command": "run"}))
+
+    def test_08_direct_prediction_cannot_bypass_predicate_validation(self):
+        bridge = ArgosMCPBridge()
+        prediction = ArgosPrediction(
+            thought="Click",
+            tool="click",
+            arguments={"element_id": "btn_ok"},
+            verification_predicate={"timeout_ms": -1},
+        )
+        msg, esc = bridge.to_mcp_wire(prediction)
+        self.assertFalse(esc)
+        self.assertEqual(msg["error"]["code"], -32602)
 
 
 if __name__ == "__main__":

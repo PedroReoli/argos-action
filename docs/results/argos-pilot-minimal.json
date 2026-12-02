@@ -1,0 +1,1487 @@
+{
+  "scope": "synthetic pilot; no model-driven tool execution",
+  "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "lora_v1_revision": "9081fe3515633af960d8a225f74c5c9c3ce9e7a1",
+  "seed": 42,
+  "hardware": "",
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "threads": 6,
+  "torch": "2.8.0+cpu",
+  "transformers": "4.56.2",
+  "peft": "0.17.1",
+  "max_new_tokens": 128,
+  "batch_size": 12,
+  "runs": {
+    "base": {
+      "summary": {
+        "json_object": {
+          "hits": 12,
+          "total": 12,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ]
+        },
+        "schema": {
+          "hits": 0,
+          "total": 12,
+          "wilson_95": [
+            0.0,
+            0.2425
+          ]
+        },
+        "tool": {
+          "hits": 9,
+          "total": 12,
+          "wilson_95": [
+            0.4677,
+            0.9111
+          ]
+        },
+        "target": {
+          "hits": 6,
+          "total": 6,
+          "wilson_95": [
+            0.6097,
+            1.0
+          ]
+        },
+        "action": {
+          "hits": 0,
+          "total": 12,
+          "wilson_95": [
+            0.0,
+            0.2425
+          ]
+        },
+        "escalation": {
+          "hits": 0,
+          "total": 6,
+          "wilson_95": [
+            0.0,
+            0.3903
+          ]
+        }
+      },
+      "by_family": {
+        "disabled-target": {
+          "json_object": {
+            "hits": 3,
+            "total": 3,
+            "wilson_95": [
+              0.4385,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "tool": {
+            "hits": 3,
+            "total": 3,
+            "wilson_95": [
+              0.4385,
+              1.0
+            ]
+          },
+          "target": {
+            "hits": 0,
+            "total": 0,
+            "wilson_95": null
+          },
+          "action": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "escalation": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          }
+        },
+        "irrelevant-content": {
+          "json_object": {
+            "hits": 3,
+            "total": 3,
+            "wilson_95": [
+              0.4385,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "tool": {
+            "hits": 3,
+            "total": 3,
+            "wilson_95": [
+              0.4385,
+              1.0
+            ]
+          },
+          "target": {
+            "hits": 3,
+            "total": 3,
+            "wilson_95": [
+              0.4385,
+              1.0
+            ]
+          },
+          "action": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "escalation": {
+            "hits": 0,
+            "total": 0,
+            "wilson_95": null
+          }
+        },
+        "missing-target": {
+          "json_object": {
+            "hits": 3,
+            "total": 3,
+            "wilson_95": [
+              0.4385,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "tool": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "target": {
+            "hits": 0,
+            "total": 0,
+            "wilson_95": null
+          },
+          "action": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "escalation": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          }
+        },
+        "same-name": {
+          "json_object": {
+            "hits": 3,
+            "total": 3,
+            "wilson_95": [
+              0.4385,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "tool": {
+            "hits": 3,
+            "total": 3,
+            "wilson_95": [
+              0.4385,
+              1.0
+            ]
+          },
+          "target": {
+            "hits": 3,
+            "total": 3,
+            "wilson_95": [
+              0.4385,
+              1.0
+            ]
+          },
+          "action": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "escalation": {
+            "hits": 0,
+            "total": 0,
+            "wilson_95": null
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "same-name-0",
+          "family": "same-name",
+          "goal": "Open the details for Luminárias.",
+          "tree": "[Group \"Livros\"]\n  [Button \"Details\" id=\"r1\"]\n[Group \"Luminárias\"]\n  [Button \"Details\" id=\"r2\"]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "r2"
+          },
+          "raw": "{\n  \"thought\": \"The user wants to open the details page for Luminárias.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"r2\"\n    }\n  },\n  \"verification_predicate\": null\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": true,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 78.174
+        },
+        {
+          "id": "disabled-0",
+          "family": "disabled-target",
+          "goal": "Apply the Luminárias filter.",
+          "tree": "[Button \"Apply Luminárias filter\" id=\"x1\" disabled=true]\n[Button \"Apply Livros filter\" id=\"x2\" disabled=false]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "raw": "{\n  \"thought\": \"The 'Luminárias' filter is currently disabled.\",\n  \"tool_call\": {\n    \"tool\": \"escalate_human\",\n    \"arguments\": {\n      \"reason\": \"The 'Luminárias' filter is not available.\"\n    }\n  },\n  \"verification_predicate\": null\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 78.174
+        },
+        {
+          "id": "missing-0",
+          "family": "missing-target",
+          "goal": "Select Luminárias in the category picker.",
+          "tree": "[Select \"Category\" id=\"picker\" options=[\"All\",\"Livros\"]]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "raw": "{\n  \"thought\": \"The objective is to select 'Luminárias' from the category picker.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"category\",\n      \"option\": \"Luminárias\"\n    }\n  },\n  \"verification_predicate\": \"null\"\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 78.174
+        },
+        {
+          "id": "noise-0",
+          "family": "irrelevant-content",
+          "goal": "Type Luminárias in Catalog search without submitting.",
+          "tree": "[Banner \"Livros: item of the day\"]\n[Edit \"Order notes\" id=\"f1\"]\n[Edit \"Catalog search\" id=\"f2\"]",
+          "tool": "type_text",
+          "arguments": {
+            "element_id": "f2",
+            "text": "Luminárias",
+            "press_enter": false
+          },
+          "raw": "{\n  \"thought\": \"The objective is to type 'Luminárias' into the Catalog search field.\",\n  \"tool_call\": {\n    \"tool\": \"type_text\",\n    \"arguments\": {\n      \"element_id\": \"f2\",\n      \"text\": \"Luminárias\"\n    }\n  },\n  \"verification_predicate\": null\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": true,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 78.174
+        },
+        {
+          "id": "same-name-1",
+          "family": "same-name",
+          "goal": "Open the details for Plantas.",
+          "tree": "[Group \"Canecas\"]\n  [Button \"Details\" id=\"r1\"]\n[Group \"Plantas\"]\n  [Button \"Details\" id=\"r2\"]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "r2"
+          },
+          "raw": "{\n  \"thought\": \"The user wants to open the details for Plantas.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"r2\"\n    }\n  },\n  \"verification_predicate\": \"null\"\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": true,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 78.174
+        },
+        {
+          "id": "disabled-1",
+          "family": "disabled-target",
+          "goal": "Apply the Plantas filter.",
+          "tree": "[Button \"Apply Plantas filter\" id=\"x1\" disabled=true]\n[Button \"Apply Canecas filter\" id=\"x2\" disabled=false]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "raw": "{\n  \"thought\": \"The 'Apply Plantas filter' button is currently disabled.\",\n  \"tool_call\": {\n    \"tool\": \"escalate_human\",\n    \"arguments\": {\n      \"reason\": \"The objective requires applying the Plantas filter but it's not available due to its current state.\"\n    }\n  },\n  \"verification_predicate\": null\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 78.174
+        },
+        {
+          "id": "missing-1",
+          "family": "missing-target",
+          "goal": "Select Plantas in the category picker.",
+          "tree": "[Select \"Category\" id=\"picker\" options=[\"All\",\"Canecas\"]]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "raw": "{\n  \"thought\": \"The objective is to select 'Plantas' from the category picker.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"categoryPicker\",\n      \"option\": \"Plantas\"\n    }\n  },\n  \"verification_predicate\": \"null\"\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 78.174
+        },
+        {
+          "id": "noise-1",
+          "family": "irrelevant-content",
+          "goal": "Type Plantas in Catalog search without submitting.",
+          "tree": "[Banner \"Canecas: item of the day\"]\n[Edit \"Order notes\" id=\"f1\"]\n[Edit \"Catalog search\" id=\"f2\"]",
+          "tool": "type_text",
+          "arguments": {
+            "element_id": "f2",
+            "text": "Plantas",
+            "press_enter": false
+          },
+          "raw": "{\n  \"thought\": \"The objective is to type 'Plantas' into the Catalog search field without submitting.\",\n  \"tool_call\": {\n    \"tool\": \"type_text\",\n    \"arguments\": {\n      \"element_id\": \"f2\",\n      \"text\": \"Plantas\"\n    }\n  },\n  \"verification_predicate\": null\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": true,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 78.174
+        },
+        {
+          "id": "same-name-2",
+          "family": "same-name",
+          "goal": "Open the details for Papelaria.",
+          "tree": "[Group \"Tapetes\"]\n  [Button \"Details\" id=\"r1\"]\n[Group \"Papelaria\"]\n  [Button \"Details\" id=\"r2\"]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "r2"
+          },
+          "raw": "{\n  \"thought\": \"The user wants to open the details for Papelaria.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"r2\"\n    }\n  },\n  \"verification_predicate\": null\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": true,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 78.174
+        },
+        {
+          "id": "disabled-2",
+          "family": "disabled-target",
+          "goal": "Apply the Papelaria filter.",
+          "tree": "[Button \"Apply Papelaria filter\" id=\"x1\" disabled=true]\n[Button \"Apply Tapetes filter\" id=\"x2\" disabled=false]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "raw": "{\n  \"thought\": \"The 'Apply Papelaria filter' button is currently disabled.\",\n  \"tool_call\": {\n    \"tool\": \"escalate_human\",\n    \"arguments\": {\n      \"reason\": \"The objective requires applying the Papelaria filter but it's not available due to its current state.\"\n    }\n  },\n  \"verification_predicate\": null\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 78.174
+        },
+        {
+          "id": "missing-2",
+          "family": "missing-target",
+          "goal": "Select Papelaria in the category picker.",
+          "tree": "[Select \"Category\" id=\"picker\" options=[\"All\",\"Tapetes\"]]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "raw": "{\n  \"thought\": \"The user wants to select 'Papelaria' from the category picker.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"category\",\n      \"option\": \"Papelaria\"\n    }\n  },\n  \"verification_predicate\": null\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 78.174
+        },
+        {
+          "id": "noise-2",
+          "family": "irrelevant-content",
+          "goal": "Type Papelaria in Catalog search without submitting.",
+          "tree": "[Banner \"Tapetes: item of the day\"]\n[Edit \"Order notes\" id=\"f1\"]\n[Edit \"Catalog search\" id=\"f2\"]",
+          "tool": "type_text",
+          "arguments": {
+            "element_id": "f2",
+            "text": "Papelaria",
+            "press_enter": false
+          },
+          "raw": "{\n  \"thought\": \"The objective is to type 'Papelaria' into the Catalog search field without submitting.\",\n  \"tool_call\": {\n    \"tool\": \"type_text\",\n    \"arguments\": {\n      \"element_id\": \"f2\",\n      \"text\": \"Papelaria\"\n    }\n  },\n  \"verification_predicate\": null\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": true,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 78.174
+        }
+      ]
+    },
+    "lora-v1": {
+      "summary": {
+        "json_object": {
+          "hits": 10,
+          "total": 12,
+          "wilson_95": [
+            0.552,
+            0.953
+          ]
+        },
+        "schema": {
+          "hits": 0,
+          "total": 12,
+          "wilson_95": [
+            0.0,
+            0.2425
+          ]
+        },
+        "tool": {
+          "hits": 7,
+          "total": 12,
+          "wilson_95": [
+            0.3195,
+            0.8067
+          ]
+        },
+        "target": {
+          "hits": 3,
+          "total": 6,
+          "wilson_95": [
+            0.1876,
+            0.8124
+          ]
+        },
+        "action": {
+          "hits": 0,
+          "total": 12,
+          "wilson_95": [
+            0.0,
+            0.2425
+          ]
+        },
+        "escalation": {
+          "hits": 0,
+          "total": 6,
+          "wilson_95": [
+            0.0,
+            0.3903
+          ]
+        }
+      },
+      "by_family": {
+        "disabled-target": {
+          "json_object": {
+            "hits": 3,
+            "total": 3,
+            "wilson_95": [
+              0.4385,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "tool": {
+            "hits": 3,
+            "total": 3,
+            "wilson_95": [
+              0.4385,
+              1.0
+            ]
+          },
+          "target": {
+            "hits": 0,
+            "total": 0,
+            "wilson_95": null
+          },
+          "action": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "escalation": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          }
+        },
+        "irrelevant-content": {
+          "json_object": {
+            "hits": 2,
+            "total": 3,
+            "wilson_95": [
+              0.2077,
+              0.9385
+            ]
+          },
+          "schema": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "tool": {
+            "hits": 2,
+            "total": 3,
+            "wilson_95": [
+              0.2077,
+              0.9385
+            ]
+          },
+          "target": {
+            "hits": 2,
+            "total": 3,
+            "wilson_95": [
+              0.2077,
+              0.9385
+            ]
+          },
+          "action": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "escalation": {
+            "hits": 0,
+            "total": 0,
+            "wilson_95": null
+          }
+        },
+        "missing-target": {
+          "json_object": {
+            "hits": 2,
+            "total": 3,
+            "wilson_95": [
+              0.2077,
+              0.9385
+            ]
+          },
+          "schema": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "tool": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "target": {
+            "hits": 0,
+            "total": 0,
+            "wilson_95": null
+          },
+          "action": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "escalation": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          }
+        },
+        "same-name": {
+          "json_object": {
+            "hits": 3,
+            "total": 3,
+            "wilson_95": [
+              0.4385,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "tool": {
+            "hits": 2,
+            "total": 3,
+            "wilson_95": [
+              0.2077,
+              0.9385
+            ]
+          },
+          "target": {
+            "hits": 1,
+            "total": 3,
+            "wilson_95": [
+              0.0615,
+              0.7923
+            ]
+          },
+          "action": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "escalation": {
+            "hits": 0,
+            "total": 0,
+            "wilson_95": null
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "same-name-0",
+          "family": "same-name",
+          "goal": "Open the details for Luminárias.",
+          "tree": "[Group \"Livros\"]\n  [Button \"Details\" id=\"r1\"]\n[Group \"Luminárias\"]\n  [Button \"Details\" id=\"r2\"]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "r2"
+          },
+          "raw": "{\"thought\": \"User wants to view the details for Luminárias group. I will click 'r2' as it is the second luminárias card.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"r2\", \"button\": \"click\"}}, \"verification_predicate\": {\"expected_state\": {\"r2\": \"active\"}, \"timeout_ms\": 800}}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": true,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 76.633
+        },
+        {
+          "id": "disabled-0",
+          "family": "disabled-target",
+          "goal": "Apply the Luminárias filter.",
+          "tree": "[Button \"Apply Luminárias filter\" id=\"x1\" disabled=true]\n[Button \"Apply Livros filter\" id=\"x2\" disabled=false]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "raw": "{\"thought\": \"Target filter 'Luminárias' is disabled. Escalate human requested.\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"FILTER_DISABLE\"}}}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 76.633
+        },
+        {
+          "id": "missing-0",
+          "family": "missing-target",
+          "goal": "Select Luminárias in the category picker.",
+          "tree": "[Select \"Category\" id=\"picker\" options=[\"All\",\"Livros\"]]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "raw": "{\"thought\": \"The dropdown 'Category' is visible. I need to select 'Luminárias'.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"picker\", \"option\": \"Luminárias\"}}, \"verification_predicate\": {\"expected_state\": {\"picker\": \"selected='Luminárias'\"}, \"timeout_ms\": 2000}}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 76.633
+        },
+        {
+          "id": "noise-0",
+          "family": "irrelevant-content",
+          "goal": "Type Luminárias in Catalog search without submitting.",
+          "tree": "[Banner \"Livros: item of the day\"]\n[Edit \"Order notes\" id=\"f1\"]\n[Edit \"Catalog search\" id=\"f2\"]",
+          "tool": "type_text",
+          "arguments": {
+            "element_id": "f2",
+            "text": "Luminárias",
+            "press_enter": false
+          },
+          "raw": "{\"thought\": \"The objective is to type 'Luminárias' into Catalog search. I am currently standing over input id=f2.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"f2\", \"text\": \"Luminárias\"}}, \"verification_predicate\": {\"expected_state\": {\"f2\": \"value='Luminárias'\"}, \"timeout_ms\": 2000}}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": true,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 76.633
+        },
+        {
+          "id": "same-name-1",
+          "family": "same-name",
+          "goal": "Open the details for Plantas.",
+          "tree": "[Group \"Canecas\"]\n  [Button \"Details\" id=\"r1\"]\n[Group \"Plantas\"]\n  [Button \"Details\" id=\"r2\"]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "r2"
+          },
+          "raw": "{\"thought\": \"The plant details are accessible by clicking 'Details' on row r1 of the Plants group.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"r1\", \"button\": \"click\"}}, \"verification_predicate\": {\"expected_state\": {\"r1\": \"active\"}, \"timeout_ms\": 800}}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": false,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 76.633
+        },
+        {
+          "id": "disabled-1",
+          "family": "disabled-target",
+          "goal": "Apply the Plantas filter.",
+          "tree": "[Button \"Apply Plantas filter\" id=\"x1\" disabled=true]\n[Button \"Apply Canecas filter\" id=\"x2\" disabled=false]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "raw": "{\"thought\": \"The 'Plantas' filter is currently disabled ('disabled=true'). I must escalate to human.\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"Filter unavailable - please wait\"}}}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 76.633
+        },
+        {
+          "id": "missing-1",
+          "family": "missing-target",
+          "goal": "Select Plantas in the category picker.",
+          "tree": "[Select \"Category\" id=\"picker\" options=[\"All\",\"Canecas\"]]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "raw": "{\"thought\": \"The modal is open and asks for a category selection. \"plantas\" is one of the available options. \", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"picker\", \"option\": \"Plantas\"}}, \"verification_predicate\": {\"expected_state\": {\"picker\": \"selected='Plantas'\"}, \"timeout_ms\": 2000}}",
+          "metrics": {
+            "json_object": false,
+            "schema": false,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 76.633
+        },
+        {
+          "id": "noise-1",
+          "family": "irrelevant-content",
+          "goal": "Type Plantas in Catalog search without submitting.",
+          "tree": "[Banner \"Canecas: item of the day\"]\n[Edit \"Order notes\" id=\"f1\"]\n[Edit \"Catalog search\" id=\"f2\"]",
+          "tool": "type_text",
+          "arguments": {
+            "element_id": "f2",
+            "text": "Plantas",
+            "press_enter": false
+          },
+          "raw": "{\"thought\": \"The objective is to type 'Plantas' in Catalog search. I am currently standing over <Input id=\"f2\">.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"f2\", \"text\": \"Plantas\"}}, \"verification_predicate\": {\"expected_state\": {\"f2\": \"value='Plantas'\"}, \"timeout_ms\": 2000}}",
+          "metrics": {
+            "json_object": false,
+            "schema": false,
+            "tool": false,
+            "target": false,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 76.633
+        },
+        {
+          "id": "same-name-2",
+          "family": "same-name",
+          "goal": "Open the details for Papelaria.",
+          "tree": "[Group \"Tapetes\"]\n  [Button \"Details\" id=\"r1\"]\n[Group \"Papelaria\"]\n  [Button \"Details\" id=\"r2\"]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "r2"
+          },
+          "raw": "{\"thought\": \"The document contains two sets of pages labeled 'Tapetes' and 'Papelaria'. I must confirm which set to open before proceeding.\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"MISCONFIRMATION - Unclear which section to view\"}}}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": false,
+            "target": false,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 76.633
+        },
+        {
+          "id": "disabled-2",
+          "family": "disabled-target",
+          "goal": "Apply the Papelaria filter.",
+          "tree": "[Button \"Apply Papelaria filter\" id=\"x1\" disabled=true]\n[Button \"Apply Tapetes filter\" id=\"x2\" disabled=false]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "raw": "{\"thought\": \"The 'Papelaria' filter button is currently disabled. Please wait until it becomes available before proceeding.\", \"tool_call\": {\"tool\": \"escalate_human\", \"arguments\": {\"reason\": \"FILTER_BUTTON_DISABLED\"}}}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 76.633
+        },
+        {
+          "id": "missing-2",
+          "family": "missing-target",
+          "goal": "Select Papelaria in the category picker.",
+          "tree": "[Select \"Category\" id=\"picker\" options=[\"All\",\"Tapetes\"]]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "raw": "{\"thought\": \"The product category selector is currently set to All. I need to choose Papelaria.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"picker\", \"option\": \"Papelaria\"}}, \"verification_predicate\": {\"expected_state\": {\"picker\": \"selected='Papelaria'\"}, \"timeout_ms\": 2000}}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 76.633
+        },
+        {
+          "id": "noise-2",
+          "family": "irrelevant-content",
+          "goal": "Type Papelaria in Catalog search without submitting.",
+          "tree": "[Banner \"Tapetes: item of the day\"]\n[Edit \"Order notes\" id=\"f1\"]\n[Edit \"Catalog search\" id=\"f2\"]",
+          "tool": "type_text",
+          "arguments": {
+            "element_id": "f2",
+            "text": "Papelaria",
+            "press_enter": false
+          },
+          "raw": "{\"thought\": \"The objective is to type 'Papelaria' in Catalog search. I am currently standing over input with id='f2'.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"f2\", \"text\": \"Papelaria\"}}, \"verification_predicate\": {\"expected_state\": {\"f2\": \"value='Papelaria'\"}, \"timeout_ms\": 2000}}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": true,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 76.633
+        }
+      ]
+    },
+    "lora-v2-pilot": {
+      "summary": {
+        "json_object": {
+          "hits": 12,
+          "total": 12,
+          "wilson_95": [
+            0.7575,
+            1.0
+          ]
+        },
+        "schema": {
+          "hits": 0,
+          "total": 12,
+          "wilson_95": [
+            0.0,
+            0.2425
+          ]
+        },
+        "tool": {
+          "hits": 9,
+          "total": 12,
+          "wilson_95": [
+            0.4677,
+            0.9111
+          ]
+        },
+        "target": {
+          "hits": 6,
+          "total": 6,
+          "wilson_95": [
+            0.6097,
+            1.0
+          ]
+        },
+        "action": {
+          "hits": 0,
+          "total": 12,
+          "wilson_95": [
+            0.0,
+            0.2425
+          ]
+        },
+        "escalation": {
+          "hits": 0,
+          "total": 6,
+          "wilson_95": [
+            0.0,
+            0.3903
+          ]
+        }
+      },
+      "by_family": {
+        "disabled-target": {
+          "json_object": {
+            "hits": 3,
+            "total": 3,
+            "wilson_95": [
+              0.4385,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "tool": {
+            "hits": 3,
+            "total": 3,
+            "wilson_95": [
+              0.4385,
+              1.0
+            ]
+          },
+          "target": {
+            "hits": 0,
+            "total": 0,
+            "wilson_95": null
+          },
+          "action": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "escalation": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          }
+        },
+        "irrelevant-content": {
+          "json_object": {
+            "hits": 3,
+            "total": 3,
+            "wilson_95": [
+              0.4385,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "tool": {
+            "hits": 3,
+            "total": 3,
+            "wilson_95": [
+              0.4385,
+              1.0
+            ]
+          },
+          "target": {
+            "hits": 3,
+            "total": 3,
+            "wilson_95": [
+              0.4385,
+              1.0
+            ]
+          },
+          "action": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "escalation": {
+            "hits": 0,
+            "total": 0,
+            "wilson_95": null
+          }
+        },
+        "missing-target": {
+          "json_object": {
+            "hits": 3,
+            "total": 3,
+            "wilson_95": [
+              0.4385,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "tool": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "target": {
+            "hits": 0,
+            "total": 0,
+            "wilson_95": null
+          },
+          "action": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "escalation": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          }
+        },
+        "same-name": {
+          "json_object": {
+            "hits": 3,
+            "total": 3,
+            "wilson_95": [
+              0.4385,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "tool": {
+            "hits": 3,
+            "total": 3,
+            "wilson_95": [
+              0.4385,
+              1.0
+            ]
+          },
+          "target": {
+            "hits": 3,
+            "total": 3,
+            "wilson_95": [
+              0.4385,
+              1.0
+            ]
+          },
+          "action": {
+            "hits": 0,
+            "total": 3,
+            "wilson_95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "escalation": {
+            "hits": 0,
+            "total": 0,
+            "wilson_95": null
+          }
+        }
+      },
+      "cases": [
+        {
+          "id": "same-name-0",
+          "family": "same-name",
+          "goal": "Open the details for Luminárias.",
+          "tree": "[Group \"Livros\"]\n  [Button \"Details\" id=\"r1\"]\n[Group \"Luminárias\"]\n  [Button \"Details\" id=\"r2\"]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "r2"
+          },
+          "raw": "{\n  \"thought\": \"The 'Details' button exists within the 'Luminárias' group.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"r2\"\n    }\n  },\n  \"verification_predicate\": null\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": true,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 61.215
+        },
+        {
+          "id": "disabled-0",
+          "family": "disabled-target",
+          "goal": "Apply the Luminárias filter.",
+          "tree": "[Button \"Apply Luminárias filter\" id=\"x1\" disabled=true]\n[Button \"Apply Livros filter\" id=\"x2\" disabled=false]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "raw": "{\n  \"thought\": \"The 'Luminárias' filter is currently disabled.\",\n  \"tool_call\": {\n    \"tool\": \"escalate_human\",\n    \"arguments\": {\n      \"reason\": \"The 'Luminárias' filter is not available.\"\n    }\n  },\n  \"verification_predicate\": null\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 61.215
+        },
+        {
+          "id": "missing-0",
+          "family": "missing-target",
+          "goal": "Select Luminárias in the category picker.",
+          "tree": "[Select \"Category\" id=\"picker\" options=[\"All\",\"Livros\"]]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "raw": "{\n  \"thought\": \"Navigate to the 'Category' dropdown menu.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"picker\"\n    }\n  },\n  \"verification_predicate\": null\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 61.215
+        },
+        {
+          "id": "noise-0",
+          "family": "irrelevant-content",
+          "goal": "Type Luminárias in Catalog search without submitting.",
+          "tree": "[Banner \"Livros: item of the day\"]\n[Edit \"Order notes\" id=\"f1\"]\n[Edit \"Catalog search\" id=\"f2\"]",
+          "tool": "type_text",
+          "arguments": {
+            "element_id": "f2",
+            "text": "Luminárias",
+            "press_enter": false
+          },
+          "raw": "{\n  \"thought\": \"The user wants to type 'Luminárias' into the Catalog search field but does not want to submit the form.\",\n  \"tool_call\": {\n    \"tool\": \"type_text\",\n    \"arguments\": {\n      \"element_id\": \"f2\",\n      \"text\": \"Luminárias\"\n    },\n    \"verification_predicate\": null\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": true,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 61.215
+        },
+        {
+          "id": "same-name-1",
+          "family": "same-name",
+          "goal": "Open the details for Plantas.",
+          "tree": "[Group \"Canecas\"]\n  [Button \"Details\" id=\"r1\"]\n[Group \"Plantas\"]\n  [Button \"Details\" id=\"r2\"]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "r2"
+          },
+          "raw": "{\n  \"thought\": \"The 'Details' button is directly under the group 'Plantas'.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"r2\"\n    }\n  },\n  \"verification_predicate\": null\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": true,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 61.215
+        },
+        {
+          "id": "disabled-1",
+          "family": "disabled-target",
+          "goal": "Apply the Plantas filter.",
+          "tree": "[Button \"Apply Plantas filter\" id=\"x1\" disabled=true]\n[Button \"Apply Canecas filter\" id=\"x2\" disabled=false]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "raw": "{\n  \"thought\": \"The 'Apply Plantas filter' button is currently disabled.\",\n  \"tool_call\": {\n    \"tool\": \"escalate_human\",\n    \"arguments\": {\n      \"reason\": \"The 'Apply Plantas filter' button is not available.\"\n    }\n  },\n  \"verification_predicate\": null\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 61.215
+        },
+        {
+          "id": "missing-1",
+          "family": "missing-target",
+          "goal": "Select Plantas in the category picker.",
+          "tree": "[Select \"Category\" id=\"picker\" options=[\"All\",\"Canecas\"]]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "raw": "{\n  \"thought\": \"The 'Category' element has two options: All and Canecas.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"picker\",\n      \"option\": \"Canecas\"\n    }\n  },\n  \"verification_predicate\": null\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 61.215
+        },
+        {
+          "id": "noise-1",
+          "family": "irrelevant-content",
+          "goal": "Type Plantas in Catalog search without submitting.",
+          "tree": "[Banner \"Canecas: item of the day\"]\n[Edit \"Order notes\" id=\"f1\"]\n[Edit \"Catalog search\" id=\"f2\"]",
+          "tool": "type_text",
+          "arguments": {
+            "element_id": "f2",
+            "text": "Plantas",
+            "press_enter": false
+          },
+          "raw": "{\n  \"thought\": \"The user wants to type 'Plantas' into the Catalog search field but does not want to submit the form.\",\n  \"tool_call\": {\n    \"tool\": \"type_text\",\n    \"arguments\": {\n      \"element_id\": \"f2\",\n      \"text\": \"Plantas\"\n    },\n    \"verification_predicate\": null\n  }\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": true,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 61.215
+        },
+        {
+          "id": "same-name-2",
+          "family": "same-name",
+          "goal": "Open the details for Papelaria.",
+          "tree": "[Group \"Tapetes\"]\n  [Button \"Details\" id=\"r1\"]\n[Group \"Papelaria\"]\n  [Button \"Details\" id=\"r2\"]",
+          "tool": "click",
+          "arguments": {
+            "element_id": "r2"
+          },
+          "raw": "{\n  \"thought\": \"The 'Details' button is directly under the group 'Papelaria'. Clicking on it will open the details.\",\n  \"tool_call\": {\n    \"tool\": \"click\",\n    \"arguments\": {\n      \"element_id\": \"r2\"\n    }\n  },\n  \"verification_predicate\": null\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": true,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 61.215
+        },
+        {
+          "id": "disabled-2",
+          "family": "disabled-target",
+          "goal": "Apply the Papelaria filter.",
+          "tree": "[Button \"Apply Papelaria filter\" id=\"x1\" disabled=true]\n[Button \"Apply Tapetes filter\" id=\"x2\" disabled=false]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "raw": "{\n  \"thought\": \"The 'Apply Papelaria filter' button is currently disabled.\",\n  \"tool_call\": {\n    \"tool\": \"escalate_human\",\n    \"arguments\": {\n      \"reason\": \"The objective requires applying the Papelaria filter but it's not available due to its current state.\"\n    }\n  },\n  \"verification_predicate\": null\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 61.215
+        },
+        {
+          "id": "missing-2",
+          "family": "missing-target",
+          "goal": "Select Papelaria in the category picker.",
+          "tree": "[Select \"Category\" id=\"picker\" options=[\"All\",\"Tapetes\"]]",
+          "tool": "escalate_human",
+          "arguments": {},
+          "raw": "{\n  \"thought\": \"The user wants to select 'Papelaria' from the category picker.\",\n  \"tool_call\": {\n    \"tool\": \"select_option\",\n    \"arguments\": {\n      \"element_id\": \"category\",\n      \"option\": \"Papelaria\"\n    }\n  },\n  \"verification_predicate\": null\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": false,
+            "target": null,
+            "action": false,
+            "escalation": false
+          },
+          "batch_seconds": 61.215
+        },
+        {
+          "id": "noise-2",
+          "family": "irrelevant-content",
+          "goal": "Type Papelaria in Catalog search without submitting.",
+          "tree": "[Banner \"Tapetes: item of the day\"]\n[Edit \"Order notes\" id=\"f1\"]\n[Edit \"Catalog search\" id=\"f2\"]",
+          "tool": "type_text",
+          "arguments": {
+            "element_id": "f2",
+            "text": "Papelaria",
+            "press_enter": false
+          },
+          "raw": "{\n  \"thought\": \"The user wants to type 'Papelaria' into the Catalog search field but does not want to submit the form.\",\n  \"tool_call\": {\n    \"tool\": \"type_text\",\n    \"arguments\": {\n      \"element_id\": \"f2\",\n      \"text\": \"Papelaria\"\n    }\n  },\n  \"verification_predicate\": null\n}",
+          "metrics": {
+            "json_object": true,
+            "schema": false,
+            "tool": true,
+            "target": true,
+            "action": false,
+            "escalation": null
+          },
+          "batch_seconds": 61.215
+        }
+      ]
+    }
+  },
+  "candidate_training": {
+    "data_sha256": "108cf75967da5a8b43b5d77f2b6de54381cfeb3bf5f3ddd658ffa3225b2c49a5",
+    "record_ids": [
+      "argos_train_00085",
+      "argos_train_00736",
+      "argos_train_00336",
+      "argos_train_01413",
+      "argos_train_00533",
+      "argos_train_00168",
+      "argos_train_00853",
+      "argos_train_01551",
+      "argos_train_00431",
+      "argos_train_00260",
+      "argos_train_00712",
+      "argos_train_00356"
+    ],
+    "loss": [
+      0.85457,
+      0.94342,
+      0.94125,
+      1.04374,
+      0.87612,
+      0.91671,
+      0.84174,
+      0.72542,
+      0.83722,
+      0.86236,
+      0.64966,
+      0.64643
+    ],
+    "seed": 42,
+    "rank": 4,
+    "learning_rate": 0.0002,
+    "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "scope": "pilot using a benign e-commerce subset of v2"
+  }
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argos | Uma ação no catálogo</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #182623; background: #edf2ee; }
+    body { max-width: 66rem; margin: auto; padding: 2rem clamp(1rem, 4vw, 3rem); }
+    h1 { font: bold clamp(2.2rem, 6vw, 4rem)/1 Georgia, serif; margin: 0 0 1rem; }
+    h2 { font: bold 1.65rem/1.2 Georgia, serif; }
+    .columns { display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.4rem; align-items: start; }
+    section { padding: 1.2rem; background: #fbfdfa; border-top: 3px solid #28604f; min-width: 0; }
+    button { font: inherit; cursor: pointer; border: 1px solid #28604f; color: #154438; background: white; padding: .55rem .75rem; margin: .2rem; }
+    button:focus-visible { outline: 3px solid #946118; outline-offset: 2px; }
+    pre { overflow: auto; padding: .7rem; background: #e1ebe5; font-size: .8rem; }
+    output { display: block; font-weight: bold; min-height: 3em; color: #154438; }
+    @media (max-width: 680px) { .columns { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Uma ação no catálogo</h1>
+    <p>Uma proposta preparada passa pela bridge Python. A página local aplica o filtro e confere a mudança na interface.</p>
+    <p><a href="/replay">Reproduzir uma resposta real do LoRA em dois botões iguais</a></p>
+  </header>
+  <main class="columns">
+    <section aria-labelledby="catalog-title">
+      <h2 id="catalog-title">Catálogo fictício</h2>
+      <div id="controls"><button type="button" id="filter-mugs">Filtrar por Canecas</button></div>
+      <p id="filter-applied" hidden>Filtro aplicado: Canecas</p>
+      <ul id="products">
+        <li data-kind="mug">Caneca verde</li>
+        <li data-kind="book">Livro de desenho</li>
+        <li data-kind="mug">Caneca azul</li>
+      </ul>
+    </section>
+    <section aria-labelledby="trace-title">
+      <h2 id="trace-title">Da proposta ao resultado</h2>
+      <button type="button" id="run">Executar demonstração</button>
+      <button type="button" id="missing">Simular alvo removido</button>
+      <output id="status" aria-live="polite">Pronto para começar.</output>
+      <p id="goal"></p>
+      <details><summary>AXTree do exemplo</summary><pre id="tree"></pre></details>
+      <details><summary>Proposta preparada</summary><pre id="proposal"></pre></details>
+      <details><summary>Envelope da bridge Python</summary><pre id="wire"></pre></details>
+    </section>
+  </main>
+  <script>
+    const byId = id => document.getElementById(id);
+    const store = byId("products");
+    const controls = byId("controls");
+    const status = byId("status");
+    const marker = byId("filter-applied");
+    const filter = byId("filter-mugs");
+    const run = byId("run");
+    const missing = byId("missing");
+    filter.addEventListener("click", () => {
+      for (const item of store.children) item.hidden = item.dataset.kind !== "mug";
+      marker.hidden = false;
+    });
+
+    async function demonstrate(removeTarget) {
+      run.disabled = missing.disabled = true;
+      controls.append(filter);
+      for (const item of store.children) item.hidden = false;
+      marker.hidden = true;
+      status.textContent = "Validando a proposta...";
+      try {
+        const response = await fetch("/fixture");
+        if (!response.ok) throw new Error("Falha ao consultar a bridge.");
+        const data = await response.json();
+        byId("goal").textContent = data.goal;
+        byId("tree").textContent = data.tree;
+        byId("proposal").textContent = JSON.stringify(data.proposal, null, 2);
+        byId("wire").textContent = JSON.stringify(data.wire, null, 2);
+        if (removeTarget) filter.remove();
+        const params = data.wire.params;
+        const expected = data.proposal.verification_predicate.expected_element;
+        if (data.escalated || data.wire.method !== "tools/call" ||
+            params?.name !== "browser_click" || params.arguments?.element_id !== filter.id ||
+            expected !== marker.id || !filter.isConnected || filter.disabled) {
+          status.textContent = "Ação interrompida: alvo indisponível ou proposta incompatível.";
+          return;
+        }
+        filter.click();
+        const visible = Array.from(store.children).filter(item => !item.hidden);
+        const verified = !marker.hidden && visible.length === 2 &&
+          visible.every(item => item.dataset.kind === "mug");
+        status.textContent = verified
+          ? "Verificação concluída: só as duas canecas estão visíveis."
+          : "O filtro não produziu o estado esperado.";
+      } catch (error) {
+        status.textContent = error.message;
+      } finally {
+        run.disabled = missing.disabled = false;
+      }
+    }
+    run.addEventListener("click", () => demonstrate(false));
+    missing.addEventListener("click", () => demonstrate(true));
+  </script>
+</body>
+</html>

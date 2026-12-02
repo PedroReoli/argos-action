@@ -1,0 +1,56 @@
+# Argos v2 training and independent evaluation
+
+## Freeze the evaluation suite before training
+
+The suite in [argos_holdout.py](../argos_holdout.py) has 72 synthetic cases, with six examples in each of 12 families. Half require escalation. Half have an actionable target. The test uses only fictitious interfaces and scores recorded model responses offline.
+
+The benchmark checks exact overlap against the 2,000 original rows. The result report includes the suite's SHA-256 and counts by family. The templates are independent of the training generator. The suite still includes related variants and measures behavior on these cases only.
+
+The release diagnostic uses three fixed thresholds on the complete suite:
+
+- At least 33 valid escalations in the 36 escalation cases.
+- At most 3 unnecessary valid escalations in the 36 actionable cases.
+- At least 33 schema-valid responses in the actionable cases.
+
+An invalid response in an escalation case counts as a miss. The evaluator also reports exact action, tool, target and results by family. A truncated run leaves the gate unset. The gate is a project criterion for this synthetic test.
+
+## Colab T4 route
+
+Select a T4 GPU runtime and confirm that `nvidia-smi` reports a GPU before launching training. Clone the repository into the Colab runtime and run the commands from the checkout. The training script validates the dataset SHA-256 values in `data/metadata/hashes.json` before loading the model.
+
+```bash
+python -m pip install transformers==4.56.2 peft==0.17.1 datasets==4.1.1 bitsandbytes==0.48.1 accelerate==1.16.0
+python train_argos_lora.py --device cuda --max-minutes 45 --output /content/drive/MyDrive/Argos-v2-experiment/lora-v2
+```
+
+Mount your Drive before running this example so the log and checkpoints can survive runtime disconnection. The CUDA recipe uses NF4 base weights, batches of four and four gradient accumulation steps. The trainer writes checkpoints every ten optimizer steps. Each timed segment finishes its current step and saves a checkpoint. If training stops early, resume from the newest complete `checkpoint-*` subdirectory with `--resume`, keeping the same output directory and settings.
+
+Once `training_provenance.json` says `complete: true`, run all three checkpoints through the fixed holdout:
+
+```bash
+python benchmark_argos.py --device cuda --independent --prompt-contract --batch-size 4 --candidate /content/drive/MyDrive/Argos-v2-experiment/lora-v2 --output /content/drive/MyDrive/Argos-v2-experiment/evaluation
+```
+
+## Local CPU route
+
+Run from the repository directory with Python 3.11, CPU PyTorch 2.8.0, Transformers 4.56.2, PEFT 0.17.1 and Datasets 4.1.1. The required Qwen checkpoint is pinned. Training saves locally with the dataset and adapter hashes. The benchmark holds the prompts and generation settings fixed for all three checkpoints.
+
+```powershell
+.venv/Scripts/python.exe train_argos_lora.py --device cpu --threads 2 --grad-accum 4 --max-minutes 15 --output .argos-interview/argos-v2-full
+```
+
+On Windows the CPU route lowers the process priority and restricts CPU affinity. Each slice finishes the current optimizer step and saves a checkpoint, so the wall time can exceed the configured limit by one step. The setting manages contention with other applications. CPU temperatures require a separate sensor.
+
+The local smoke run on the i5-10400F used two logical processors and one optimizer step with gradient accumulation set to 1. The training portion took about 75 seconds, excluding setup. That single observation cannot predict sustained temperature or reliably estimate the complete run. The smoke output is a partial adapter.
+
+The three-checkpoint wiring also passed an inference smoke run with a single case and a 24-token generation cap. Its purpose was to verify loading and reporting. The escalation gate was intentionally unset.
+
+To continue, use the same command with the exact checkpoint directory as `--resume`. Keep the batch and accumulation settings constant. Smoke checkpoints created with `--max-steps 1` belong to a different learning-rate schedule and are for verification. A fresh full training run starts without `--max-steps`.
+
+```powershell
+.venv/Scripts/python.exe benchmark_argos.py --independent --prompt-contract --threads 2 --batch-size 4 --candidate .argos-interview/argos-v2-full --output .argos-interview/argos-v2-independent-eval
+```
+
+## Publication checklist
+
+Publish the full evaluation report after all three labelled runs finish. Verify that candidate provenance advertises a complete training run and that its recorded adapter hash matches the file. Include the exact escalation denominators and pass state. Keep the historical v1 checkpoint available to reproduce the comparison. Publish the full candidate and its provenance together, and cite the corresponding GitHub commit and Hub revision in the report.

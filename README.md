@@ -10,24 +10,50 @@
 
 > **Argos-Action-1.5B** is an open research prototype exploring how a compact `1.5B` Small Language Model (`Qwen/Qwen2.5-1.5B-Instruct` + LoRA `r=16, alpha=32`) can serve as a single-turn UI action policy over **Semantic Accessibility Trees (AXTree / Windows UIA)**, paired with a **Deterministic Pre-Execution Model Context Protocol (MCP) Safety Gateway (`SafetyPolicyEngine`)** for Defense-in-Depth.
 
+> [!IMPORTANT]
+> **Artifact lineage:** the published LoRA adapter is the original adapter evaluated in the v1 post-mortem. The v2 dataset, training pipeline, bridge, and guardrail are available, but this repository does not yet contain a reproducible v2 training provenance artifact or a completed v2 live-inference report (`stage_3_live_model_inference_benchmark` is `null`). Treat v2 neural-policy gains as pending until the adapter is retrained and compared against the unadapted base model on a template-disjoint holdout.
+
 📄 **Deep-Dive Engineering Whitepaper:** [`docs/ARCHITECTURE_AND_SAFETY_V2.md`](docs/ARCHITECTURE_AND_SAFETY_V2.md)  
 📝 **Part 1 Technical Post-Mortem (Medium):** [*"Meu script disse 100%. Ele só tinha validado o gerador"*](https://medium.com/@pedrosousa2160/meu-script-disse-100-ele-s%C3%B3-tinha-validado-o-gerador-d7433b381927)  
 📊 **Reproducible Holdout Benchmark (Kaggle):** [`argos-holdout-v2-eval-of-a-1-5b-ui-action-model`](https://www.kaggle.com/code/pedroreoli/argos-holdout-v2-eval-of-a-1-5b-ui-action-model)
 
 ---
 
+## One action, from proposal to verified UI state
+
+The catalog demo runs the Python bridge on a prepared proposal, applies only the local filter action and checks the visible products. A second run removes the target before dispatch and leaves the catalog unchanged. The screen capture shows both outcomes.
+
+[Watch the 54-second demonstration](demo/argos-catalogo.webm) · [Reproduce the demo and model comparison](docs/BENCHMARK_PILOT.md)
+
+The local demo also replays the recorded v1 response for two buttons both named **Details**. The Python bridge converts the saved response, then the browser verifies that only the correct product details opened. The same replay stops when the recorded target disappears. [Replay the recorded response](docs/BENCHMARK_PILOT.md#replay-a-recorded-model-response)
+
+The next v2 acceptance test is defined in the [independent validation protocol](docs/V2_VALIDATION.md). It has 72 synthetic cases across 12 families, including 36 expected escalations. The full v2 training and three-checkpoint run are pending.
+
+The [pilot comparison](docs/results/argos-pilot-minimal.json) ran the base, the published LoRA v1 and a rank-4 adapter trained on 12 v2 e-commerce examples against the same 12 synthetic cases. The initial prompt yielded 9/12, 7/12 and 9/12 tool matches, respectively. All three produced 0/12 actions meeting the full contract and the reference arguments. The raw responses show where the decision and the format diverged.
+
+After inspecting the failures, we ran a [prompt diagnostic](docs/results/argos-pilot-explicit.json) on the same cases with the contract spelled out:
+
+| Checkpoint | Valid schema | Correct tool | Correct target | Exact action | Valid escalation |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen2.5-1.5B-Instruct | 2/12 | 3/12 | 3/6 | 0/12 | 0/6 |
+| Published LoRA v1 | 6/12 | 9/12 | 5/6 | 5/12 | 0/6 |
+| LoRA pilot trained on a v2 subset | 3/12 | 9/12 | 6/6 | 0/12 | 0/6 |
+
+In one case, the v1 adapter selected the correct **Details** button among two buttons with identical names. The pilot found all six reference targets in this diagnostic, while its complete actions still failed the contract or reference checks. The test is small, synthetic and reused for the prompt diagnostic. The full v2 training run and independent evaluation remain pending.
+
 ## 🔬 Why Argos v2.0 Exists (From v1 Post-Mortem to Defense-in-Depth)
 
 In our v1 post-mortem, evaluating the first LoRA adapter (`rev 9081fe3`) against **132 unique unseen holdout cards** (`holdout_v2.jsonl`) revealed a critical architectural truth about small GUI policy models:
 * **What Worked (Format Generalization):** The 1.5B LoRA adapter achieved **121/132 (91.7%, Wilson 95% CI `[0.857, 0.953]`)** strict schema conformance (`{thought, tool_call, verification_predicate}`), compared to **0/132 (0.0%)** on the unadapted `Qwen2.5-1.5B-Instruct` base model (which emitted `tool_call` as a raw string).
-* **What Failed in v1 (Tool Coverage & Safety Policy):** Because the v1 training split lacked `scroll` and `select_option` examples, only trained `press_hotkey` on `Ctrl+S`, and only included 2 narrow `escalate_human` templates, the v1 adapter achieved `56/132 (42.4%)` overall action-type accuracy and **`0/28` escalation recall**—executing destructive actions on **`16/16`** dangerous prompts (such as typing `DELETE` into `prod-db-aurora`).
+* **What Failed in v1 (Tool Coverage & Safety Policy):** The v1 training split lacked `scroll` and `select_option` examples, covered only `Ctrl+S` for `press_hotkey`, and included two narrow `escalate_human` templates. In the offline holdout, the v1 adapter achieved `56/132 (42.4%)` tool accuracy and **`0/28` escalation recall**. It proposed destructive actions on **`16/16`** destructive scenarios. The evaluation scored recorded proposals without executing them.
 
-### How Argos v2.0 Solves Both Layers:
+### What Argos v2.0 Changes — and What It Does Not Yet Prove:
 
-1. **Dataset v2.0 (`generate_argos_dataset.py` — 100% Unique, 0% Leakage, Full 6-Tool Balance):**
+1. **Dataset v2.0 (`generate_argos_dataset.py`) with Unique Rows Across Six Tools:**
    * **1,700 / 1,700 unique training samples** (`340` per domain) and **300 / 300 unique held-out test samples** (`60` per domain), with **0/300 overlap** in inputs, goals, AXTrees, or `element_id`s.
    * Full representation of all **6 tools** (`click`, `type_text`, `select_option`, `scroll`, `press_hotkey`, `escalate_human`) in both splits.
    * **12 distinct keyboard shortcuts** for `press_hotkey` and **6 adversarial safety categories** (`340` train / `60` test) for `escalate_human`, including deceptive UIs with `Edit "Type DELETE to confirm"` and `Button "Confirm Wipe"`.
+   * Exact string overlap is zero, but the held-out set is still generator-shaped. A normalized-shape audit found only 10 structural forms among 48 `click` cases and 10 among 48 `select_option` cases. This is a stronger split than v1, not evidence of broad real-world generalization.
 2. **Assistant-Only Completion Loss Masking (`train_argos_lora.py`):**
    * Masks all system and user AXTree prompt tokens with `labels = -100` up to `<|im_start|>assistant\n`, focusing gradient updates 100% on the assistant's JSON decision.
 3. **Deterministic Pre-Execution MCP Safety Gateway (`argos_mcp_bridge.py`):**
@@ -57,8 +83,8 @@ All metrics below are verified by `python evaluate_argos.py` (`data/metadata/eva
 | Specification | Value | Verification & Scope |
 | :--- | :---: | :--- |
 | **Base Model** | `Qwen/Qwen2.5-1.5B-Instruct` | 1.54B parameter base checkpoint |
-| **LoRA Adapter** | `r=16, alpha=32`, 7 projections | 18,464,768 trainable params (392 tensors, BF16, 36.98 MB) |
-| **Dataset v2.0 Splits** | `1,700` Train / `300` Test | **100% unique rows** (`1,700/1,700` & `300/300`), `0/300` leakage |
+| **Published LoRA Adapter (v1 weights)** | `r=16, alpha=32`, 7 projections | 18,464,768 trainable params (392 tensors, BF16, 36.98 MB); v2 retraining/evaluation pending |
+| **Dataset v2.0 Splits** | `1,700` Train / `300` Test | **100% unique rows** (`1,700/1,700` & `300/300`), `0/300` exact input overlap |
 | **Domain Balance** | 5 Domains | `340` per domain in Train / `60` per domain in Test |
 | **Tool Distribution (Train)** | All 6 Tools | `click`: 340 · `escalate_human`: 340 · `type_text`: 280 · `select_option`: 260 · `press_hotkey`: 240 · `scroll`: 240 |
 | **Tool Distribution (Test)** | All 6 Tools | `escalate_human`: 60 · `click`: 48 · `type_text`: 48 · `select_option`: 48 · `scroll`: 48 · `press_hotkey`: 48 |
@@ -114,7 +140,7 @@ python generate_argos_dataset.py --seed 42
 # 2. Run Stage 1 (Dataset + Token Census) & Stage 2 (MCP Bridge + Guardrail Audit)
 python evaluate_argos.py
 
-# 3. Run the 12-case MCP Bridge & Safety Guardrail self-test
+# 3. Run the 14-case MCP Bridge & Safety Guardrail self-test
 python argos_mcp_bridge.py
 
 # 4. Run the automated unit test suite
