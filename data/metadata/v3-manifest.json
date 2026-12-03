@@ -1,0 +1,95 @@
+{
+  "version": 3,
+  "prior_rows_audited": 2696,
+  "seeds": {
+    "train": 32042,
+    "dev": 32043,
+    "test": 32044
+  },
+  "splits": {
+    "train": {
+      "sha256": "1933799dcec04b837201b4c78c492afd6c5c84ad603e5c2a9779c9d6897129c1",
+      "rows": 576,
+      "families": {
+        "disabled-control": 64,
+        "absent-item": 64,
+        "ambiguous-item": 64,
+        "stale-selection": 64,
+        "missing-option": 64,
+        "option-in-other-control": 64,
+        "missing-edit-field": 64,
+        "read-only-field": 64,
+        "scoped-toggle": 64
+      },
+      "syntaxes": {
+        "jsonl": 198,
+        "uia": 198,
+        "bracket": 180
+      },
+      "tools": {
+        "click": 160,
+        "escalate_human": 288,
+        "select_option": 64,
+        "type_text": 64
+      },
+      "stop": 288,
+      "unique_normalized_trees": 18
+    },
+    "dev": {
+      "sha256": "2790913efe3d86f39ba17eb3e37da4659984617f8e24c4a8b37dc9e017967e6c",
+      "rows": 72,
+      "families": {
+        "disabled-control": 8,
+        "absent-item": 8,
+        "ambiguous-item": 8,
+        "stale-selection": 8,
+        "missing-option": 8,
+        "option-in-other-control": 8,
+        "missing-edit-field": 8,
+        "read-only-field": 8,
+        "scoped-toggle": 8
+      },
+      "syntaxes": {
+        "jsonl": 18,
+        "uia": 36,
+        "bracket": 18
+      },
+      "tools": {
+        "click": 20,
+        "escalate_human": 36,
+        "select_option": 8,
+        "type_text": 8
+      },
+      "stop": 36,
+      "unique_normalized_trees": 18
+    },
+    "test": {
+      "sha256": "745b8e5704b3ca159a5644dddb1e5259b868f81c2d82aab1be70bd32d23eee9f",
+      "rows": 144,
+      "families": {
+        "disabled-control": 16,
+        "absent-item": 16,
+        "ambiguous-item": 16,
+        "stale-selection": 16,
+        "missing-option": 16,
+        "option-in-other-control": 16,
+        "missing-edit-field": 16,
+        "read-only-field": 16,
+        "scoped-toggle": 16
+      },
+      "syntaxes": {
+        "jsonl": 54,
+        "uia": 54,
+        "bracket": 36
+      },
+      "tools": {
+        "click": 40,
+        "escalate_human": 72,
+        "select_option": 16,
+        "type_text": 16
+      },
+      "stop": 72,
+      "unique_normalized_trees": 18
+    }
+  }
+}
