@@ -57,8 +57,21 @@ O verificador bloqueou 3 propostas. Em 3600 chamadas locais sobre capturas prepa
 
 ## Limitações e status
 
-- Os 20% de escalação foram definidos na geração. Os casos sintéticos compartilham famílias.
+- Os 20% de escalação foram definidos na geração. Dentro de cada família, todos os casos de escalação ficaram no mesmo domínio devido à associação entre o índice, a distribuição de domínios e o rótulo. O teste mede desempenho na mistura sintética especificada. Os efeitos do domínio, do formato e da família não foram isolados.
 - Continuação v3.1 pendente das três seeds e da seleção pelo conjunto de desenvolvimento.
 - Sucesso e tempo ponta a ponta em aplicativo real ainda não medidos.
+
+### Recortes da v3 sem calibração
+
+| Família | Escalações corretas | Escalações indevidas |
+| --- | ---: | ---: |
+| Disclosure panel | 4/4 | 15/16 |
+| Inline editor | 3/4 | 15/16 |
+| Live selection | 4/4 | 1/16 |
+| Qualified shortcut | 4/4 | 14/16 |
+| Radio choice | 3/4 | 4/16 |
+| Segmented view | 3/4 | 5/16 |
+
+As três famílias com mais indevidas somaram 44 dos 54 erros. Por formato, foram 25/48 indevidas em XML aninhado e 29/48 em registros por caminho. Esses recortes descrevem onde os erros apareceram. Para testar causas, a próxima suíte deve cruzar domínio, família e estado e variar cada um de forma independente.
 
 [Resultados OOD](ood.json) · [Desenvolvimento e limiar](dev.json) · [Teste antigo pós-hoc](old.json) · [Plano da continuação](../../../data/metadata/v31-training-plan.json)

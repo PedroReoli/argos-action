@@ -176,6 +176,8 @@ O teste OOD usou 120 casos com duas representações inéditas e 24 escalações
 
 As faixas são intervalos de Wilson de 95%. Nenhum limiar respeitou o teto de 5/72 indevidas no desenvolvimento. A regra alternativa escolheu o ponto **acima de todos os scores**, que não adiciona escalações pelo limiar. No OOD, esse ponto fez 51/96 indevidas, acima do máximo de 7/96. O [relatório](results/v31/REPORT.md) inclui McNemar, a [curva de calibração](results/v31/calibration-dev.png), o [gráfico OOD × congelado](results/v31/ood-vs-frozen.png) e o replay. Sucesso ponta a ponta em aplicativo real segue sem medição.
 
+Dentro de cada família, os casos que exigem escalação ficaram concentrados em um domínio. O teste mede a transferência para essa combinação sintética. Um teste futuro pode cruzar domínio e estado para medir a dificuldade de cada formato separadamente. [Recortes por família e formato](results/v31/REPORT.md#recortes-da-v3-sem-calibração)
+
 ## Índice de evidências
 
 - [Predições congeladas](results/v3/final.json) · [Auditoria e diferenças pareadas](results/v3/audit.json) · [Escada em JSON](results/v3/ladder.json)
