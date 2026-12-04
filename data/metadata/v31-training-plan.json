@@ -1,0 +1,18 @@
+{
+  "suite_sha256": "bf6db3ef110d3d4c09cfc4d07dc90d3747512e5e11c96be295f41121b9e5531c",
+  "corpus_sha256": "a8c100e80f2302c75a718b2db6c08bb3f6d26dfc2bc096ac419e2cdebb38233d",
+  "rows": 360,
+  "escalations": 72,
+  "counterparts": 72,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "learning_rate": 8e-05,
+  "epochs": 3,
+  "batch_size": 4,
+  "gradient_accumulation": 4,
+  "warmup_steps": 4,
+  "reference_adapter_sha256": "6010a9b0ceaec98c53f93e43a53051feb247fd092a56db5848bcd4a1083cfd75"
+}

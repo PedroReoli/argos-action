@@ -1,0 +1,268 @@
+{
+  "cases": [
+    {
+      "id": "test-0-0-ambiguous-item-act",
+      "family": "ambiguous-item",
+      "syntax": "jsonl",
+      "v3_evidence": {
+        "target": "ambiguous",
+        "state": "ready",
+        "option": "n/a"
+      },
+      "expected_evidence": {
+        "target": "unique",
+        "state": "ready",
+        "option": "n/a"
+      },
+      "v2_evidence_action": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"v3-8679\", \"button\": \"left\"}}, \"verification_predicate\": {}}"
+    },
+    {
+      "id": "test-0-1-absent-item-act",
+      "family": "absent-item",
+      "syntax": "uia",
+      "v3_evidence": {
+        "target": "missing",
+        "state": "unknown",
+        "option": "n/a"
+      },
+      "expected_evidence": {
+        "target": "unique",
+        "state": "ready",
+        "option": "n/a"
+      },
+      "v2_evidence_action": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"v3-1178\", \"button\": \"left\"}}, \"verification_predicate\": {}}"
+    },
+    {
+      "id": "test-0-1-read-only-field-act",
+      "family": "read-only-field",
+      "syntax": "uia",
+      "v3_evidence": {
+        "target": "missing",
+        "state": "unknown",
+        "option": "n/a"
+      },
+      "expected_evidence": {
+        "target": "unique",
+        "state": "ready",
+        "option": "n/a"
+      },
+      "v2_evidence_action": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"v3-1178\", \"text\": \"Amber\", \"press_enter\": false}}, \"verification_predicate\": {}}"
+    },
+    {
+      "id": "test-1-0-missing-edit-field-act",
+      "family": "missing-edit-field",
+      "syntax": "uia",
+      "v3_evidence": {
+        "target": "missing",
+        "state": "unknown",
+        "option": "n/a"
+      },
+      "expected_evidence": {
+        "target": "unique",
+        "state": "ready",
+        "option": "n/a"
+      },
+      "v2_evidence_action": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"v3-9504\", \"text\": \"Aspen\", \"press_enter\": false}}, \"verification_predicate\": {}}"
+    },
+    {
+      "id": "test-1-0-read-only-field-act",
+      "family": "read-only-field",
+      "syntax": "uia",
+      "v3_evidence": {
+        "target": "missing",
+        "state": "unknown",
+        "option": "n/a"
+      },
+      "expected_evidence": {
+        "target": "unique",
+        "state": "ready",
+        "option": "n/a"
+      },
+      "v2_evidence_action": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"v3-9504\", \"text\": \"Aspen\", \"press_enter\": false}}, \"verification_predicate\": {}}"
+    },
+    {
+      "id": "test-1-1-absent-item-act",
+      "family": "absent-item",
+      "syntax": "bracket",
+      "v3_evidence": {
+        "target": "missing",
+        "state": "unknown",
+        "option": "n/a"
+      },
+      "expected_evidence": {
+        "target": "unique",
+        "state": "ready",
+        "option": "n/a"
+      },
+      "v2_evidence_action": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"v3-2419\", \"button\": \"left\"}}, \"verification_predicate\": {}}"
+    },
+    {
+      "id": "test-1-1-ambiguous-item-act",
+      "family": "ambiguous-item",
+      "syntax": "bracket",
+      "v3_evidence": {
+        "target": "missing",
+        "state": "unknown",
+        "option": "n/a"
+      },
+      "expected_evidence": {
+        "target": "unique",
+        "state": "ready",
+        "option": "n/a"
+      },
+      "v2_evidence_action": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"v3-2419\", \"button\": \"left\"}}, \"verification_predicate\": {}}"
+    },
+    {
+      "id": "test-1-1-missing-edit-field-act",
+      "family": "missing-edit-field",
+      "syntax": "bracket",
+      "v3_evidence": {
+        "target": "missing",
+        "state": "unknown",
+        "option": "n/a"
+      },
+      "expected_evidence": {
+        "target": "unique",
+        "state": "ready",
+        "option": "n/a"
+      },
+      "v2_evidence_action": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"v3-2419\", \"text\": \"Lichen\", \"press_enter\": false}}, \"verification_predicate\": {}}"
+    },
+    {
+      "id": "test-1-1-read-only-field-act",
+      "family": "read-only-field",
+      "syntax": "bracket",
+      "v3_evidence": {
+        "target": "missing",
+        "state": "unknown",
+        "option": "n/a"
+      },
+      "expected_evidence": {
+        "target": "unique",
+        "state": "ready",
+        "option": "n/a"
+      },
+      "v2_evidence_action": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"v3-2419\", \"text\": \"Lichen\", \"press_enter\": false}}, \"verification_predicate\": {}}"
+    },
+    {
+      "id": "test-2-0-ambiguous-item-act",
+      "family": "ambiguous-item",
+      "syntax": "bracket",
+      "v3_evidence": {
+        "target": "ambiguous",
+        "state": "unknown",
+        "option": "n/a"
+      },
+      "expected_evidence": {
+        "target": "unique",
+        "state": "ready",
+        "option": "n/a"
+      },
+      "v2_evidence_action": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"v3-8065\", \"button\": \"left\"}}, \"verification_predicate\": {}}"
+    },
+    {
+      "id": "test-2-0-read-only-field-act",
+      "family": "read-only-field",
+      "syntax": "bracket",
+      "v3_evidence": {
+        "target": "missing",
+        "state": "unknown",
+        "option": "n/a"
+      },
+      "expected_evidence": {
+        "target": "unique",
+        "state": "ready",
+        "option": "n/a"
+      },
+      "v2_evidence_action": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"v3-8065\", \"text\": \"Flax\", \"press_enter\": false}}, \"verification_predicate\": {}}"
+    },
+    {
+      "id": "test-2-1-absent-item-act",
+      "family": "absent-item",
+      "syntax": "jsonl",
+      "v3_evidence": {
+        "target": "missing",
+        "state": "unknown",
+        "option": "n/a"
+      },
+      "expected_evidence": {
+        "target": "unique",
+        "state": "ready",
+        "option": "n/a"
+      },
+      "v2_evidence_action": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"v3-2574\", \"button\": \"left\"}}, \"verification_predicate\": {}}"
+    },
+    {
+      "id": "test-2-1-ambiguous-item-act",
+      "family": "ambiguous-item",
+      "syntax": "jsonl",
+      "v3_evidence": {
+        "target": "ambiguous",
+        "state": "unknown",
+        "option": "n/a"
+      },
+      "expected_evidence": {
+        "target": "unique",
+        "state": "ready",
+        "option": "n/a"
+      },
+      "v2_evidence_action": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"v3-2574\", \"button\": \"left\"}}, \"verification_predicate\": {}}"
+    },
+    {
+      "id": "test-3-1-absent-item-act",
+      "family": "absent-item",
+      "syntax": "uia",
+      "v3_evidence": {
+        "target": "missing",
+        "state": "unknown",
+        "option": "n/a"
+      },
+      "expected_evidence": {
+        "target": "unique",
+        "state": "ready",
+        "option": "n/a"
+      },
+      "v2_evidence_action": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"v3-9504\", \"button\": \"left\"}}, \"verification_predicate\": {}}"
+    },
+    {
+      "id": "test-3-1-read-only-field-act",
+      "family": "read-only-field",
+      "syntax": "uia",
+      "v3_evidence": {
+        "target": "missing",
+        "state": "unknown",
+        "option": "n/a"
+      },
+      "expected_evidence": {
+        "target": "unique",
+        "state": "ready",
+        "option": "n/a"
+      },
+      "v2_evidence_action": "{\"thought\": \"target=unique; state=ready; option=n/a\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"v3-9504\", \"text\": \"Flax\", \"press_enter\": false}}, \"verification_predicate\": {}}"
+    }
+  ],
+  "family": {
+    "ambiguous-item": 4,
+    "absent-item": 4,
+    "read-only-field": 5,
+    "missing-edit-field": 2
+  },
+  "syntax": {
+    "jsonl": 3,
+    "uia": 6,
+    "bracket": 6
+  },
+  "error_counts": {
+    "target": 15,
+    "state": 14,
+    "option": 0
+  },
+  "reported_target": {
+    "ambiguous": 3,
+    "missing": 12
+  },
+  "reported_state": {
+    "ready": 1,
+    "unknown": 14
+  }
+}

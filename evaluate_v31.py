@@ -91,6 +91,26 @@ def paired(old, new):
     return {m: mcnemar(old, new, m) for m in ('action', 'escalation')}
 
 
+def select_candidate(development):
+    arms = {name: run for name, run in development['runs'].items() if name.startswith('v31-seed')}
+    if not development['complete'] or set(arms) != {'v31-seed42', 'v31-seed43', 'v31-seed44'}:
+        raise ValueError('Selection requires completed development scores for all three seeds')
+
+    def rank(name):
+        result = arms[name]['gate']
+        limits, measured = result['thresholds'], result['metrics']
+        gaps = (limits['correct_escalation'] - measured['correct_escalation'],
+                measured['unnecessary_escalation'] - limits['unnecessary_escalation'],
+                limits['actionable_schema'] - measured['actionable_schema'])
+        return (int(result['pass']), -sum(max(0, gap) for gap in gaps), measured['exact_decision'],
+                -measured['unnecessary_escalation'], -int(name.removeprefix('v31-seed')))
+
+    winner = max(arms, key=rank)
+    return {'name': winner, 'development_sha256': digest({k: v for k, v in development.items() if k != 'selection'}),
+            'adapter_sha256': development['recipe']['adapters'][winner],
+            'ranks': {name: list(rank(name)) for name in sorted(arms)}}
+
+
 def inference(args):
     import torch
     import transformers
@@ -104,10 +124,11 @@ def inference(args):
     candidates = args.candidate or []
     if len(candidates) not in (0, 1, 3) or (len(candidates) == 3 and args.stage != 'dev'):
         raise ValueError('Select three development adapters or one locked adapter for evaluation')
-    labels = [*choices[args.stage], *[f'v31-{Path(p).name}' for p in candidates]]
+    labels = [f'v31-{Path(p).name}' for p in candidates] if candidates else choices[args.stage]
     rows = old_cases('test') if args.stage == 'old' else make_cases('test' if args.stage == 'ood' else 'dev')
     dev = None
-    if args.stage != 'dev':
+    reference = None
+    if args.stage != 'dev' and not candidates:
         if args.calibration is None:
             raise ValueError('A completed, intact development calibration is required before evaluation')
         dev = json.loads(args.calibration.read_text(encoding='utf-8'))
@@ -115,8 +136,8 @@ def inference(args):
             raise ValueError('Unexpected development artifact')
 
     paths = {}
-    for name, candidate in zip(labels[len(choices[args.stage]):], candidates, strict=True):
-        paths[name] = Path(candidate)
+    if candidates:
+        paths.update(zip(labels, map(Path, candidates), strict=True))
     if 'v3' in labels:
         paths['v3'] = Path(snapshot_download(V1, revision=V3_REV, allow_patterns=[
             'adapter_config.json', 'adapter_model.safetensors', 'training_provenance.json']))
@@ -126,11 +147,22 @@ def inference(args):
     provenance = {name: verified_adapter(path) for name, path in paths.items()}
     if not all(state.get('complete') for state in provenance.values()):
         raise ValueError('An adapter training record is incomplete')
-    if dev and candidates:
+    if candidates and args.stage != 'dev':
         selected = json.loads(args.selection.read_text(encoding='utf-8'))
+        candidate_dev = json.loads(args.calibration.read_text(encoding='utf-8'))
+        if (candidate_dev['recipe']['stage'] != 'dev'
+                or candidate_dev['recipe']['suite_sha256'] != manifest['splits']['dev']['sha256']
+                or selected != select_candidate(candidate_dev)):
+            raise ValueError('Cannot reproduce the dev-only selection')
         selected_name = labels[-1]
         if selected['name'] != selected_name or selected['adapter_sha256'] != provenance[selected_name]['adapter_sha256']:
             raise ValueError('Candidate does not match the dev-only decision')
+        reference = json.loads(args.reference_results.read_text(encoding='utf-8'))
+        ref_recipe = reference['recipe']
+        if (not reference['complete'] or ref_recipe['stage'] != args.stage
+                or ref_recipe['suite_sha256'] != digest(rows) or ref_recipe['batch_size'] != args.batch_size
+                or ref_recipe['system_prompt'] != SYSTEM_PROMPT or ref_recipe['base_revision'] != BASE_REV):
+            raise ValueError('Expected the completed baseline run with the same suite and settings')
 
     recipe = dict(stage=args.stage, suite_sha256=digest(rows), source_commit=args.commit, batch_size=args.batch_size,
                   max_new_tokens=128, decoding='greedy', quantization='none', dtype='float16',
@@ -139,6 +171,8 @@ def inference(args):
                   alternate_prompt=FORCE_ACTION, base_revision=BASE_REV, v2_hub_revision=HUB_REV,
                   v3_hub_revision=V3_REV, adapters={name: s['adapter_sha256'] for name, s in provenance.items()},
                   models=labels)
+    if reference is not None:
+        recipe.update(reference_sha256=digest(reference), development_sha256=digest(candidate_dev))
     if args.output.exists():
         report = json.loads(args.output.read_text(encoding='utf-8'))
         if report['complete'] or report['recipe'] != recipe:
@@ -193,15 +227,21 @@ def inference(args):
         if name != 'base':
             base = model.unload()
         write_report(args.output, report)
-    v3 = report['runs']['v3']['cases']
-    if args.stage == 'dev':
+    if candidates and args.stage == 'dev':
+        report['complete'] = True
+        report['selection'] = select_candidate(report)
+    elif reference is not None:
+        report['comparisons'] = {'v3_vs_v31': paired(reference['runs']['v3']['cases'], report['runs'][labels[-1]]['cases'])}
+    elif args.stage == 'dev':
+        v3 = report['runs']['v3']['cases']
         report['calibration'] = fit_threshold(v3)
     else:
+        v3 = report['runs']['v3']['cases']
         calibrated = apply_threshold(v3, dev['calibration']['threshold'])
         report['runs']['v3-calibrated'] = summarize_run(calibrated)
         report['comparisons'] = {'v3_vs_calibrated': paired(v3, calibrated)}
-        for reference in labels[-1:] if candidates else (('v2', 'v2-evidence') if args.stage == 'ood' else ()):
-            report['comparisons'][f'v3_vs_{reference}'] = paired(v3, report['runs'][reference]['cases'])
+        for baseline in ('v2', 'v2-evidence') if args.stage == 'ood' else ():
+            report['comparisons'][f'v3_vs_{baseline}'] = paired(report['runs'][baseline]['cases'], v3)
         report['development_sha256'] = digest(dev)
         report['threshold'] = dev['calibration']['threshold']
     report['complete'] = True
@@ -215,9 +255,11 @@ if __name__ == '__main__':
     parser.add_argument('--calibration', type=Path)
     parser.add_argument('--candidate', nargs='+')
     parser.add_argument('--selection', type=Path)
+    parser.add_argument('--reference-results', type=Path)
     parser.add_argument('--batch-size', type=int, default=8)
     parser.add_argument('--commit', required=True)
     opts = parser.parse_args()
-    if opts.batch_size < 1 or (opts.candidate and opts.stage != 'dev' and opts.selection is None):
-        parser.error('Use a positive batch size and provide the locked selection for candidate evaluation')
+    if opts.batch_size < 1 or (opts.candidate and opts.stage != 'dev'
+                              and None in (opts.selection, opts.reference_results, opts.calibration)):
+        parser.error('Provide the locked selection, development report and baseline for candidate evaluation')
     inference(opts)
