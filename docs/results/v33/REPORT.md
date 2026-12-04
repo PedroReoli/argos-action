@@ -19,7 +19,7 @@ Uma regra recebeu apenas os controles da árvore e previu parada ao encontrar co
 
 ## Coleta
 
-Receita de treino disponível para as seeds 42, 43 e 44. A entrada contém 360 exemplos e 72 escalações. O executor e a seleção de limiar foram exercitados com propostas controladas no desenvolvimento. Ainda faltam os recibos das três seeds e as propostas do modelo no desenvolvimento. O treino foi iniciado pelo MCP em uma Tesla T4.
+Receita de treino disponível para as seeds 42, 43 e 44. A entrada contém 360 exemplos e 72 escalações. O executor e a seleção de limiar foram exercitados com propostas controladas no desenvolvimento. As três seeds concluíram 69 passos cada em uma Tesla T4. Os adaptadores foram gravados no Google Drive e relidos para conferir o SHA-256 de cada recibo. O processo de treino terminou com código 0. [Hashes dos adaptadores](training-backups.json)
 
 | Linha na suíte final | Métricas com Wilson | Critério |
 | --- | --- | --- |

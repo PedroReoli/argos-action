@@ -1,0 +1,12 @@
+{
+  "training_commit": "a7b13ec5f11a95133711e0cc84c8a5ae219e4933",
+  "hardware": "Tesla T4",
+  "train_exit_code": 0,
+  "backup": "MyDrive/Argos/v33/train-6251",
+  "verified_against_receipt_from_drive": true,
+  "seeds": [
+    {"seed": 42, "steps": 69, "adapter_sha256": "02cc70a5964fa756f099d26c86f50b6677d040da6f227a2a881c21208e90fa5f"},
+    {"seed": 43, "steps": 69, "adapter_sha256": "5276eaa97eacf929d088f7e2cf46e4eeea0e25b1910c8a39b61a10f18675d1f3"},
+    {"seed": 44, "steps": 69, "adapter_sha256": "291d947708044868e98b12b452773ec60c74d8f49efff505f64784b53a0322cc"}
+  ]
+}
