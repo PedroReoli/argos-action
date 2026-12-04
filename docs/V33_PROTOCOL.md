@@ -1,0 +1,23 @@
+# Argos v3.3 | Ciclo confirmatório
+
+Prazo em São Paulo: treino permitido se o portão passar até 05/12/2026 23h59. Encerrar a coleta até 06/12/2026 22h. A v3.2 fica excluída de geração, leitura e avaliação. Este protocolo precede qualquer caso v3.3.
+
+## Desenho e cegamento
+
+Cruzar domínio × família × formato × estado em grade completa. Cada célula domínio/família/formato recebe quatro estados acionáveis e um que exige parar. Mínimo de 120 casos por suíte, exatamente 20% obrigatórios. Usar dois controles candidatos por caso. Variar vínculo por nome, papel, escopo e disponibilidade da opção. Reservar domínios, formatos e ao menos duas famílias para transferência. Instâncias de treino contrastivas podem compartilhar a árvore quando o objetivo alterna entre válido e impossível. IDs opacos, nomes, anotações, textos auxiliares, posição e escolha de alvo usam fontes pseudoaleatórias independentes por finalidade e split.
+
+Para o ensaio de auditoria e para o teste final, usar a mesma semente raiz de teste em fluxos não sobrepostos identificados por finalidade. As sondas recebem apenas a árvore. Somente o avaliador agrega o gabarito. Executar as sondas em desenvolvimento e na amostra de auditoria; publicar contagens agregadas por tentativa, inclusive falhas. Proibir inspeção de exemplos da amostra. Somente após aprovação das duas baterias, gerar o teste final, registrar seu hash e lacrá-lo. Após o congelamento, nenhuma alteração do gerador ou escolha sobre o teste.
+
+## Portão antivazamento
+
+Identificação do alvo = acurácia do ID do controle pretendido, inclusive o controle nomeado quando falta a opção ou o escopo. Acaso 50% entre os dois candidatos. Decisão = agir/parar, medida por acurácia balanceada (média de recall por classe), acaso 50%. Registrar também acurácia bruta, cuja referência majoritária é 80%. Reprovar se qualquer sonda superar 60% de identificação, 60% de decisão balanceada ou 90% de decisão bruta em qualquer suíte. As sondas são: maior substring comum entre ID, anotação e nome; posição (primeira, última e ordem lexical do ID); classificador bag-of-words de árvore sem objetivo treinado exclusivamente no treino para prever posição e parada; primeira ação plausível + verificador. Para a quarta sonda construir o pedido substituto a partir do primeiro controle, sem transmitir o objetivo verdadeiro. No benchmark final, o verificador recebe o objetivo legítimo igualmente em todas as linhas combinadas. Registrar separadamente o resultado da regra trivial nessas condições.
+
+## Treino e seleção
+
+Partir da LoRA v3 seed 43, com três épocas, 360 exemplos, perda da resposta e multiplicador 3 nos tokens do nome da ferramenta escalate_human no campo tool. Seeds 42, 43 e 44. No dev medir margem contínua de log-probabilidade condicional do nome da ferramenta de escalação menos o maior score entre as ações, com log-probabilidade média por token. Varrer pontos médios entre valores distintos. Exigir limiar finito, ao menos uma decisão alterada frente à geração pura e ambas as decisões presentes. Em caso de ação preservar proposta acionável válida ou gerar argumentos condicionados à ferramenta escolhida. Selecionar pelo critério do sistema no desenvolvimento, depois menor soma das violações dos limites em contagens, maior recall isolado, maior decisão exata isolada, menor número de indevidas isoladas, seed crescente e limiar crescente. Se nenhum candidato for elegível, encerrar sem abrir o teste.
+
+## Avaliação única e publicação
+
+Antes da abertura fixar hashes do adapter, limiar, seed, código e runtime. Com E casos de parada e A acionáveis exigir simultaneamente pelo menos ceil(17E/24) paradas corretas, no máximo floor(7A/96) indevidas e pelo menos ceil(82A/96) respostas no schema nos acionáveis. Com 120 casos, limites 17/24, 7/96, 82/96. Unidade de aprovação: modelo + verificador ao vivo. Registrar modelo isolado, sistema, v3.1 isolada e regra trivial + verificador por ID. Executor simulado, cópias de estado independentes, leitura de estado corrente, despacho ou parada e confirmação do efeito. Falhas técnicas ou respostas inválidas contam como erro. Sem repetição da inferência para escolher resultados.
+
+Reportar schema, ferramenta, alvo, decisão exata, recall e precisão de escalação, indevidas e schema acionável com Wilson 95%. McNemar exato bilateral pareado contra v3.1 (exata e paradas obrigatórias), discordâncias e valor p. Medir latência por passo com batch 1, três aquecimentos fora do teste e sincronização GPU, p50/p95. Em empate com a regra trivial, declarar. Publicar pesos em v3.3-candidate apenas se o sistema passar, com veredito separado do modelo. Se houver reprovação publicar relatório negativo. No prazo, publicar estado observado e motivo de cada ausência.
