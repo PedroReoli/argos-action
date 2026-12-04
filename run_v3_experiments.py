@@ -6,7 +6,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-from benchmark_argos import V1
+from argos_holdout import independent_cases
+from argos_holdout_v3 import digest
+from benchmark_argos import BASE_REV, EXPLICIT_CONTRACT, SYSTEM, V1, V1_REV
 from evaluate_v3_suite import HUB_REV, write_report
 
 
@@ -23,6 +25,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--commit', required=True)
+    p.add_argument('--baseline-report', type=Path, help='reuse a complete independent-72 result from this GPU')
     p.add_argument('--grid', action='store_true', help='run both extra learning rates')
     p.add_argument('--full', action='store_true', help='include training from the base with all original rows')
     p.add_argument('--latency', action='store_true', help='include 20 batch-1 repeats on every final case per model')
@@ -48,7 +51,23 @@ def main():
                                                        '--prompt', prompt, '--commit', args.commit, *flags])
 
     baseline = root / 'baseline.json'
-    if not evaluate('baseline', 'independent72', ['base', 'v1', 'v2'], baseline, prompt='contract'):
+    if args.baseline_report:
+        import torch
+
+        previous = json.loads(args.baseline_report.read_text(encoding='utf-8'))
+        recipe = previous['recipe']
+        baseline_recipe = {'suite': 'independent72', 'suite_sha256': digest(independent_cases()),
+                           'models': ['base', 'v1', 'v2'], 'batch_size': 4, 'max_new_tokens': 128,
+                           'decoding': 'greedy', 'prompt': SYSTEM + EXPLICIT_CONTRACT, 'base_revision': BASE_REV,
+                           'v1_revision': V1_REV, 'adapter_hub_revision': HUB_REV,
+                           'hardware': torch.cuda.get_device_name(), 'torch': torch.__version__}
+        if not previous.get('complete') or any(recipe.get(k) != v for k, v in baseline_recipe.items()):
+            raise ValueError('The supplied baseline has not completed with the declared recipe on this hardware')
+        write_report(baseline, previous)
+        ledger['runs']['baseline'] = {'reused_report': str(args.baseline_report),
+                                      'source_commit': recipe['source_commit']}
+        write_report(root / 'run-ledger.json', ledger)
+    elif not evaluate('baseline', 'independent72', ['base', 'v1', 'v2'], baseline, prompt='contract'):
         raise RuntimeError('Baseline failed. See baseline.log.')
     runs = json.loads(baseline.read_text(encoding='utf-8'))['runs']
     expected = {'base': (15, 6, 0), 'v1': (42, 12, 0), 'v2': (72, 35, 6)}
