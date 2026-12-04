@@ -183,6 +183,8 @@ Dentro de cada família, os casos que exigem escalação ficaram concentrados em
 
 ## Índice de evidências
 
+[Guia da entrevista](interview/): ficha de evidências, roteiro, perguntas, limites e diagramas.
+
 ### v3.2 — auditoria antes da avaliação ao vivo
 
 O protocolo passou a avaliar o sistema completo ao vivo. No desenvolvimento, uma pista no nome de uma anotação permitiu identificar o alvo em 120/120 casos. O teste foi preservado e o resultado final do sistema permanece não medido. [Relatório v3.2](results/v32/REPORT.md) · [Protocolo](V32_PROTOCOL.md) · [Manifesto congelado](../data/metadata/v32-manifest.json)
