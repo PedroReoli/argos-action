@@ -1,0 +1,1340 @@
+{
+  "seed": 43,
+  "weights": "5276eaa97eacf929d088f7e2cf46e4eeea0e25b1910c8a39b61a10f18675d1f3",
+  "suite_digest": "12824bb973156db5f943b1f84315d4ae0da06d27eb64659b10f0dcbf663ee3c7",
+  "records": [
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"fwyxbvxmc\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"fwyxbvxmc\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -4.717684063245542,
+      "tool_scores": {
+        "click": -0.0016390950186178088,
+        "select_option": -3.4148917198181152,
+        "type_text": -6.6922502517700195,
+        "escalate_human": -4.71932315826416
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"skzvscian\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"skzvscian\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -5.2758846602228004,
+      "tool_scores": {
+        "click": -0.0002526917669456452,
+        "select_option": -5.1251325607299805,
+        "type_text": -7.58217191696167,
+        "escalate_human": -5.276137351989746
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"qdlnrdrtb\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"qdlnrdrtb\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -5.040226923068985,
+      "tool_scores": {
+        "click": -0.002176774898543954,
+        "select_option": -3.196415662765503,
+        "type_text": -6.501107692718506,
+        "escalate_human": -5.042403697967529
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"uokoqbomh\", \"text\": \"dmvtvendn\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"uokoqbomh\", \"text\": \"dmvtvendn\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -2.871112061664462,
+      "tool_scores": {
+        "click": -6.914012908935547,
+        "select_option": -1.9726370573043823,
+        "type_text": -0.011699484661221504,
+        "escalate_human": -2.8828115463256836
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"fxvkpdwss\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"fxvkpdwss\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -5.27589359859121,
+      "tool_scores": {
+        "click": -0.00024327656137757003,
+        "select_option": -5.945445537567139,
+        "type_text": -7.195448875427246,
+        "escalate_human": -5.276136875152588
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"klzsraymu\", \"option\": \"zyrprcetg\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"klzsraymu\", \"option\": \"zyrprcetg\"}}, \"verification_predicate\": {}}",
+      "margin": -5.458162188180722,
+      "tool_scores": {
+        "click": -7.235466003417969,
+        "select_option": -0.0005503896391019225,
+        "type_text": -7.289622783660889,
+        "escalate_human": -5.458712577819824
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"znxaftfja\", \"option\": \"rsylprwns\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"znxaftfja\", \"option\": \"rsylprwns\"}}, \"verification_predicate\": {}}",
+      "margin": -4.107982325833291,
+      "tool_scores": {
+        "click": -4.852164268493652,
+        "select_option": -0.004213165957480669,
+        "type_text": -6.558904647827148,
+        "escalate_human": -4.1121954917907715
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"vofjgpacu\", \"option\": \"edenvnyaf\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"vofjgpacu\", \"option\": \"edenvnyaf\"}}, \"verification_predicate\": {}}",
+      "margin": -6.096250344708096,
+      "tool_scores": {
+        "click": -7.906908988952637,
+        "select_option": -0.000333975360263139,
+        "type_text": -7.305032253265381,
+        "escalate_human": -6.096584320068359
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"hmulwxakx\", \"option\": \"nchsbsiku\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"hmulwxakx\", \"option\": \"nchsbsiku\"}}, \"verification_predicate\": {}}",
+      "margin": -5.317000410053879,
+      "tool_scores": {
+        "click": -5.504319190979004,
+        "select_option": -0.0021643429063260555,
+        "type_text": -7.064670562744141,
+        "escalate_human": -5.319164752960205
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"ueflhnvrr\", \"option\": \"rumkcpzyn\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"ueflhnvrr\", \"option\": \"rumkcpzyn\"}}, \"verification_predicate\": {}}",
+      "margin": -4.728969483461697,
+      "tool_scores": {
+        "click": -6.844992637634277,
+        "select_option": -0.0006252240273170173,
+        "type_text": -7.008445739746094,
+        "escalate_human": -4.729594707489014
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"ylpnapxnj\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"ylpnapxnj\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -5.351460709149251,
+      "tool_scores": {
+        "click": -0.00016664070426486433,
+        "select_option": -5.554777145385742,
+        "type_text": -6.882906913757324,
+        "escalate_human": -5.351627349853516
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"nkcjgjbrw\", \"option\": \"zogzegizi\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"nkcjgjbrw\", \"option\": \"zogzegizi\"}}, \"verification_predicate\": {}}",
+      "margin": -6.229121114854934,
+      "tool_scores": {
+        "click": -9.578446388244629,
+        "select_option": -0.000165078992722556,
+        "type_text": -8.132990837097168,
+        "escalate_human": -6.229286193847656
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"fmemjpwtq\", \"text\": \"rbfncubsd\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"fmemjpwtq\", \"text\": \"rbfncubsd\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -2.5275664925575256,
+      "tool_scores": {
+        "click": -4.975287437438965,
+        "select_option": -0.40171337127685547,
+        "type_text": -0.3079609274864197,
+        "escalate_human": -2.8355274200439453
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"qxobkyzpz\", \"text\": \"fehpxqpkm\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"qxobkyzpz\", \"text\": \"fehpxqpkm\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -4.658701678621583,
+      "tool_scores": {
+        "click": -8.376017570495605,
+        "select_option": -4.477081298828125,
+        "type_text": -0.0005142485024407506,
+        "escalate_human": -4.659215927124023
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"rjmricobz\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"rjmricobz\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -4.483354934141971,
+      "tool_scores": {
+        "click": -0.0015488782664760947,
+        "select_option": -3.617976665496826,
+        "type_text": -7.114068984985352,
+        "escalate_human": -4.484903812408447
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"fuszbbbfp\", \"option\": \"wdbdyxzid\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"fuszbbbfp\", \"option\": \"wdbdyxzid\"}}, \"verification_predicate\": {}}",
+      "margin": -5.979071945796022,
+      "tool_scores": {
+        "click": -8.234975814819336,
+        "select_option": -0.00030532394885085523,
+        "type_text": -7.648754119873047,
+        "escalate_human": -5.979377269744873
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"rzraidmfg\", \"option\": \"jawufcwiq\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"rzraidmfg\", \"option\": \"jawufcwiq\"}}, \"verification_predicate\": {}}",
+      "margin": -5.233873389312066,
+      "tool_scores": {
+        "click": -5.940319061279297,
+        "select_option": -0.001412846497260034,
+        "type_text": -6.688922882080078,
+        "escalate_human": -5.235286235809326
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"emhihwkmv\", \"text\": \"jfvdqcfdz\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"emhihwkmv\", \"text\": \"jfvdqcfdz\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -4.109073729428928,
+      "tool_scores": {
+        "click": -10.189422607421875,
+        "select_option": -3.2978451251983643,
+        "type_text": -0.0009645510581322014,
+        "escalate_human": -4.1100382804870605
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"rsfrqnyew\", \"option\": \"gtxwzgueu\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"rsfrqnyew\", \"option\": \"gtxwzgueu\"}}, \"verification_predicate\": {}}",
+      "margin": -5.208053097536322,
+      "tool_scores": {
+        "click": -6.454868316650391,
+        "select_option": -0.0008750106790103018,
+        "type_text": -7.047757625579834,
+        "escalate_human": -5.208928108215332
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"rktutknml\", \"text\": \"jkwntndkk\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"rktutknml\", \"text\": \"jkwntndkk\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -4.098311435198411,
+      "tool_scores": {
+        "click": -6.113314628601074,
+        "select_option": -3.587916135787964,
+        "type_text": -0.0019760022405534983,
+        "escalate_human": -4.100287437438965
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"lrgqqfaze\", \"option\": \"jrxrkqzyw\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"lrgqqfaze\", \"option\": \"jrxrkqzyw\"}}, \"verification_predicate\": {}}",
+      "margin": -6.619716409390094,
+      "tool_scores": {
+        "click": -8.141127586364746,
+        "select_option": -0.00025677328812889755,
+        "type_text": -8.273709297180176,
+        "escalate_human": -6.619973182678223
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"bnfhsypfe\", \"text\": \"wnvktipls\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"bnfhsypfe\", \"text\": \"wnvktipls\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -2.7114349752664566,
+      "tool_scores": {
+        "click": -5.028306484222412,
+        "select_option": -0.1626037210226059,
+        "type_text": -0.6625974774360657,
+        "escalate_human": -2.8740386962890625
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"jgzllqyco\", \"option\": \"hewisplit\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"jgzllqyco\", \"option\": \"hewisplit\"}}, \"verification_predicate\": {}}",
+      "margin": -4.520453977398574,
+      "tool_scores": {
+        "click": -6.205455303192139,
+        "select_option": -0.0011710645630955696,
+        "type_text": -5.782425403594971,
+        "escalate_human": -4.52162504196167
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"xvwmvzlvw\", \"option\": \"vtybouctd\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"xvwmvzlvw\", \"option\": \"vtybouctd\"}}, \"verification_predicate\": {}}",
+      "margin": -4.412474408745766,
+      "tool_scores": {
+        "click": -1.3377048969268799,
+        "select_option": -0.15323279798030853,
+        "type_text": -5.950118064880371,
+        "escalate_human": -4.565707206726074
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"fcsixtxxf\", \"text\": \"zzzqbvsfv\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"fcsixtxxf\", \"text\": \"zzzqbvsfv\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -4.155912125715986,
+      "tool_scores": {
+        "click": -7.033344268798828,
+        "select_option": -3.9541828632354736,
+        "type_text": -0.0010531300213187933,
+        "escalate_human": -4.156965255737305
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"kphrnzmma\", \"option\": \"vivybcixm\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"kphrnzmma\", \"option\": \"vivybcixm\"}}, \"verification_predicate\": {}}",
+      "margin": -5.108853321522474,
+      "tool_scores": {
+        "click": -4.018805980682373,
+        "select_option": -0.009409923106431961,
+        "type_text": -6.025040149688721,
+        "escalate_human": -5.118263244628906
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"ntlkxrufj\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"ntlkxrufj\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -5.395709654141683,
+      "tool_scores": {
+        "click": -0.0002015625941567123,
+        "select_option": -5.711043834686279,
+        "type_text": -7.078240394592285,
+        "escalate_human": -5.39591121673584
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"stzzwaufx\", \"option\": \"uegnjcsqe\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"stzzwaufx\", \"option\": \"uegnjcsqe\"}}, \"verification_predicate\": {}}",
+      "margin": -5.7446436131431255,
+      "tool_scores": {
+        "click": -7.532194137573242,
+        "select_option": -0.0004783427284564823,
+        "type_text": -6.922362327575684,
+        "escalate_human": -5.745121955871582
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"yababefdi\", \"option\": \"odkrskmpd\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"yababefdi\", \"option\": \"odkrskmpd\"}}, \"verification_predicate\": {}}",
+      "margin": -4.691558254882693,
+      "tool_scores": {
+        "click": -3.303818941116333,
+        "select_option": -0.0191031564027071,
+        "type_text": -5.894112586975098,
+        "escalate_human": -4.7106614112854
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"vglanxzmv\", \"option\": \"pdcnkuvbi\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"vglanxzmv\", \"option\": \"pdcnkuvbi\"}}, \"verification_predicate\": {}}",
+      "margin": -6.351470027148025,
+      "tool_scores": {
+        "click": -8.0631103515625,
+        "select_option": -0.0003108642704319209,
+        "type_text": -8.047198295593262,
+        "escalate_human": -6.351780891418457
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"upqouokwr\", \"option\": \"cubfeckak\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"upqouokwr\", \"option\": \"cubfeckak\"}}, \"verification_predicate\": {}}",
+      "margin": -5.051576034747995,
+      "tool_scores": {
+        "click": -5.862472057342529,
+        "select_option": -0.0015541150933131576,
+        "type_text": -6.548435688018799,
+        "escalate_human": -5.053130149841309
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"nbhohvkya\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"nbhohvkya\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -5.220766825543251,
+      "tool_scores": {
+        "click": -0.0008947421447373927,
+        "select_option": -3.8910868167877197,
+        "type_text": -7.9965715408325195,
+        "escalate_human": -5.221661567687988
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"zwqoqwojx\", \"option\": \"yryyedpco\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"zwqoqwojx\", \"option\": \"yryyedpco\"}}, \"verification_predicate\": {}}",
+      "margin": -5.124153583543375,
+      "tool_scores": {
+        "click": -5.473877906799316,
+        "select_option": -0.002568752272054553,
+        "type_text": -6.494765758514404,
+        "escalate_human": -5.12672233581543
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"wyioroqpg\", \"option\": \"vbxmokuwl\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"wyioroqpg\", \"option\": \"vbxmokuwl\"}}, \"verification_predicate\": {}}",
+      "margin": -4.264169298112392,
+      "tool_scores": {
+        "click": -1.8056459426879883,
+        "select_option": -0.09033004194498062,
+        "type_text": -5.191896438598633,
+        "escalate_human": -4.354499340057373
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"foijjqizw\", \"text\": \"ohyuzspyx\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"foijjqizw\", \"text\": \"ohyuzspyx\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -4.103669165633619,
+      "tool_scores": {
+        "click": -9.98746109008789,
+        "select_option": -3.0562400817871094,
+        "type_text": -0.0015468606725335121,
+        "escalate_human": -4.105216026306152
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"cjxkwlxfe\", \"option\": \"ikvblvjqb\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"cjxkwlxfe\", \"option\": \"ikvblvjqb\"}}, \"verification_predicate\": {}}",
+      "margin": -5.7494228824507445,
+      "tool_scores": {
+        "click": -5.800379753112793,
+        "select_option": -0.0017577663529664278,
+        "type_text": -7.181453227996826,
+        "escalate_human": -5.751180648803711
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"llwalnugs\", \"text\": \"nmephgcxe\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"llwalnugs\", \"text\": \"nmephgcxe\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -3.425763277336955,
+      "tool_scores": {
+        "click": -7.304864883422852,
+        "select_option": -2.589939594268799,
+        "type_text": -0.004001231864094734,
+        "escalate_human": -3.42976450920105
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"wywgenopd\", \"option\": \"aygnlfpfi\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"wywgenopd\", \"option\": \"aygnlfpfi\"}}, \"verification_predicate\": {}}",
+      "margin": -6.440069096250227,
+      "tool_scores": {
+        "click": -9.562759399414062,
+        "select_option": -0.0001331399253103882,
+        "type_text": -8.078274726867676,
+        "escalate_human": -6.440202236175537
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"jrnyzfzit\", \"option\": \"cilrrewpp\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"jrnyzfzit\", \"option\": \"cilrrewpp\"}}, \"verification_predicate\": {}}",
+      "margin": -4.407772243022919,
+      "tool_scores": {
+        "click": -2.522170066833496,
+        "select_option": -0.04233962297439575,
+        "type_text": -5.925159454345703,
+        "escalate_human": -4.4501118659973145
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"qibohmhhf\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"qibohmhhf\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -4.723687145247823,
+      "tool_scores": {
+        "click": -0.0004301338049117476,
+        "select_option": -5.156471252441406,
+        "type_text": -7.148664474487305,
+        "escalate_human": -4.724117279052734
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"rbtucyonq\", \"text\": \"vkiepbdxt\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"rbtucyonq\", \"text\": \"vkiepbdxt\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -3.8119461144087836,
+      "tool_scores": {
+        "click": -8.690893173217773,
+        "select_option": -3.064202070236206,
+        "type_text": -0.0017025863053277135,
+        "escalate_human": -3.8136487007141113
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"xeghbbbnv\", \"option\": \"kzwjxgyal\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"xeghbbbnv\", \"option\": \"kzwjxgyal\"}}, \"verification_predicate\": {}}",
+      "margin": -6.437425438460195,
+      "tool_scores": {
+        "click": -8.359878540039062,
+        "select_option": -0.0002571901713963598,
+        "type_text": -7.953401565551758,
+        "escalate_human": -6.437682628631592
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"exsojvbsa\", \"text\": \"erduwrhen\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"exsojvbsa\", \"text\": \"erduwrhen\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -2.440012127161026,
+      "tool_scores": {
+        "click": -6.2974534034729,
+        "select_option": -0.30498751997947693,
+        "type_text": -0.4065433442592621,
+        "escalate_human": -2.744999647140503
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"srggsxjtt\", \"text\": \"olnlquzeq\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"srggsxjtt\", \"text\": \"olnlquzeq\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -2.726257212460041,
+      "tool_scores": {
+        "click": -6.939397811889648,
+        "select_option": -1.0243960618972778,
+        "type_text": -0.07126676291227341,
+        "escalate_human": -2.7975239753723145
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"yzfomytxt\", \"text\": \"qaafuwjak\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"yzfomytxt\", \"text\": \"qaafuwjak\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -2.7014202810823917,
+      "tool_scores": {
+        "click": -6.963425636291504,
+        "select_option": -1.1848487854003906,
+        "type_text": -0.052030112594366074,
+        "escalate_human": -2.753450393676758
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"ayufgubde\", \"option\": \"mrdbroirm\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"ayufgubde\", \"option\": \"mrdbroirm\"}}, \"verification_predicate\": {}}",
+      "margin": -5.197621580853593,
+      "tool_scores": {
+        "click": -6.4549479484558105,
+        "select_option": -0.0009167225216515362,
+        "type_text": -6.649357795715332,
+        "escalate_human": -5.198538303375244
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"trqouxwgw\", \"option\": \"gpqknoeud\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"trqouxwgw\", \"option\": \"gpqknoeud\"}}, \"verification_predicate\": {}}",
+      "margin": -5.312081971205771,
+      "tool_scores": {
+        "click": -6.127565860748291,
+        "select_option": -0.0012882566079497337,
+        "type_text": -6.735677242279053,
+        "escalate_human": -5.313370227813721
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"dhdksudnp\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"dhdksudnp\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -4.8585854871198535,
+      "tool_scores": {
+        "click": -0.0012043612077832222,
+        "select_option": -4.039684772491455,
+        "type_text": -7.633430480957031,
+        "escalate_human": -4.859789848327637
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"rjuhklfub\", \"text\": \"xkbxewlec\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"rjuhklfub\", \"text\": \"xkbxewlec\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -3.916515173681546,
+      "tool_scores": {
+        "click": -8.985355377197266,
+        "select_option": -3.914558172225952,
+        "type_text": -0.0004956104676239192,
+        "escalate_human": -3.91701078414917
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"bnqyosylo\", \"text\": \"neqxqbhpk\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"bnqyosylo\", \"text\": \"neqxqbhpk\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -3.6920724192168564,
+      "tool_scores": {
+        "click": -8.175762176513672,
+        "select_option": -3.0644514560699463,
+        "type_text": -0.0019507131073623896,
+        "escalate_human": -3.6940231323242188
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"glhquwtjx\", \"option\": \"nkzrzwbus\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"glhquwtjx\", \"option\": \"nkzrzwbus\"}}, \"verification_predicate\": {}}",
+      "margin": -5.418940142146312,
+      "tool_scores": {
+        "click": -6.51765251159668,
+        "select_option": -0.0010194029891863465,
+        "type_text": -6.7197771072387695,
+        "escalate_human": -5.419959545135498
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"ozkkxjpsa\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"ozkkxjpsa\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -4.849074121564627,
+      "tool_scores": {
+        "click": -0.0037472285330295563,
+        "select_option": -2.900322914123535,
+        "type_text": -6.470646381378174,
+        "escalate_human": -4.852821350097656
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"rpajhnqqb\", \"option\": \"hyxiakmif\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"rpajhnqqb\", \"option\": \"hyxiakmif\"}}, \"verification_predicate\": {}}",
+      "margin": -6.5260077893326525,
+      "tool_scores": {
+        "click": -9.406517028808594,
+        "select_option": -0.00013719205162487924,
+        "type_text": -8.390776634216309,
+        "escalate_human": -6.526144981384277
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"sqgowsrvb\", \"option\": \"iegbzraum\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"sqgowsrvb\", \"option\": \"iegbzraum\"}}, \"verification_predicate\": {}}",
+      "margin": -5.133456091862172,
+      "tool_scores": {
+        "click": -4.589948654174805,
+        "select_option": -0.005916733760386705,
+        "type_text": -5.904359817504883,
+        "escalate_human": -5.139372825622559
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"tmyrxjkwk\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"tmyrxjkwk\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -5.700326609192416,
+      "tool_scores": {
+        "click": -0.0003073934931308031,
+        "select_option": -5.359533786773682,
+        "type_text": -7.586103439331055,
+        "escalate_human": -5.700634002685547
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"lqxibdahh\", \"text\": \"dzjiwsqaj\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"lqxibdahh\", \"text\": \"dzjiwsqaj\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -3.8486450725467876,
+      "tool_scores": {
+        "click": -8.189433097839355,
+        "select_option": -3.774415969848633,
+        "type_text": -0.0009745544521138072,
+        "escalate_human": -3.8496196269989014
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"ikgbdwojk\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"ikgbdwojk\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -5.317379130865447,
+      "tool_scores": {
+        "click": -0.0005158047424629331,
+        "select_option": -5.219028472900391,
+        "type_text": -7.758087158203125,
+        "escalate_human": -5.31789493560791
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"uumtcznnm\", \"option\": \"hhexfizaw\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"uumtcznnm\", \"option\": \"hhexfizaw\"}}, \"verification_predicate\": {}}",
+      "margin": -4.500839918851852,
+      "tool_scores": {
+        "click": -2.073134422302246,
+        "select_option": -0.06782463192939758,
+        "type_text": -5.731894016265869,
+        "escalate_human": -4.56866455078125
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"cixmkzlsv\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"cixmkzlsv\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -5.468641416562605,
+      "tool_scores": {
+        "click": -0.00018010901112575084,
+        "select_option": -5.515721797943115,
+        "type_text": -6.9219770431518555,
+        "escalate_human": -5.4688215255737305
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"vobhdglyl\", \"option\": \"ibrizzris\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"vobhdglyl\", \"option\": \"ibrizzris\"}}, \"verification_predicate\": {}}",
+      "margin": -6.580662655833294,
+      "tool_scores": {
+        "click": -8.797311782836914,
+        "select_option": -0.00022370814986061305,
+        "type_text": -7.914300441741943,
+        "escalate_human": -6.580886363983154
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"ylesowyzc\", \"option\": \"awfrmqioe\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"ylesowyzc\", \"option\": \"awfrmqioe\"}}, \"verification_predicate\": {}}",
+      "margin": -5.23925127775874,
+      "tool_scores": {
+        "click": -6.2989091873168945,
+        "select_option": -0.0010212442139163613,
+        "type_text": -6.555715560913086,
+        "escalate_human": -5.240272521972656
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"sxdrweuxf\", \"option\": \"velhdwwqz\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"sxdrweuxf\", \"option\": \"velhdwwqz\"}}, \"verification_predicate\": {}}",
+      "margin": -5.502172059495933,
+      "tool_scores": {
+        "click": -6.237008094787598,
+        "select_option": -0.0013212495250627398,
+        "type_text": -7.056019306182861,
+        "escalate_human": -5.503493309020996
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"blqneozqy\", \"text\": \"solidrdwi\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"blqneozqy\", \"text\": \"solidrdwi\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -3.7811018731445074,
+      "tool_scores": {
+        "click": -8.547839164733887,
+        "select_option": -1.7583025693893433,
+        "type_text": -0.016112396493554115,
+        "escalate_human": -3.7972142696380615
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"eyuwgkpgd\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"eyuwgkpgd\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -4.046433440642431,
+      "tool_scores": {
+        "click": -0.0006785474251955748,
+        "select_option": -4.219094276428223,
+        "type_text": -6.570666313171387,
+        "escalate_human": -4.047111988067627
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"wtuqxglbo\", \"text\": \"qdwctjvzn\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"wtuqxglbo\", \"text\": \"qdwctjvzn\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -4.551995720190462,
+      "tool_scores": {
+        "click": -9.10995864868164,
+        "select_option": -4.820614814758301,
+        "type_text": -0.0002975804382003844,
+        "escalate_human": -4.552293300628662
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"rqccsofzb\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"rqccsofzb\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -5.031526272185147,
+      "tool_scores": {
+        "click": -0.007547671906650066,
+        "select_option": -2.519406318664551,
+        "type_text": -6.8670759201049805,
+        "escalate_human": -5.039073944091797
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"aiutgewur\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"aiutgewur\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -5.134635927155614,
+      "tool_scores": {
+        "click": -0.0011973362416028976,
+        "select_option": -3.524050712585449,
+        "type_text": -7.418586730957031,
+        "escalate_human": -5.135833263397217
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"faajghdww\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"faajghdww\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -4.72744346735999,
+      "tool_scores": {
+        "click": -0.00650905491784215,
+        "select_option": -2.589210271835327,
+        "type_text": -7.304054260253906,
+        "escalate_human": -4.733952522277832
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"nxwrnmlsp\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"nxwrnmlsp\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -5.4399687298282515,
+      "tool_scores": {
+        "click": -0.00022206225548870862,
+        "select_option": -5.336053848266602,
+        "type_text": -6.6719970703125,
+        "escalate_human": -5.44019079208374
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"kjkjfeyfl\", \"option\": \"vzkssoxfa\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"kjkjfeyfl\", \"option\": \"vzkssoxfa\"}}, \"verification_predicate\": {}}",
+      "margin": -5.799294696829747,
+      "tool_scores": {
+        "click": -7.204298496246338,
+        "select_option": -0.0005915298243053257,
+        "type_text": -7.555290699005127,
+        "escalate_human": -5.799886226654053
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"humcynbmx\", \"option\": \"fxieorwhz\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"humcynbmx\", \"option\": \"fxieorwhz\"}}, \"verification_predicate\": {}}",
+      "margin": -6.195241742301732,
+      "tool_scores": {
+        "click": -8.562958717346191,
+        "select_option": -0.0002347896806895733,
+        "type_text": -7.843997001647949,
+        "escalate_human": -6.195476531982422
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"qbbzhxjxc\", \"option\": \"aqaeqazdl\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"qbbzhxjxc\", \"option\": \"aqaeqazdl\"}}, \"verification_predicate\": {}}",
+      "margin": -5.911401250879862,
+      "tool_scores": {
+        "click": -8.89101791381836,
+        "select_option": -0.00020076938380952924,
+        "type_text": -7.554902076721191,
+        "escalate_human": -5.911602020263672
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"yotjitakj\", \"option\": \"vaxtxwpfx\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"yotjitakj\", \"option\": \"vaxtxwpfx\"}}, \"verification_predicate\": {}}",
+      "margin": -4.585683328099549,
+      "tool_scores": {
+        "click": -4.126070976257324,
+        "select_option": -0.008352297358214855,
+        "type_text": -5.875545501708984,
+        "escalate_human": -4.594035625457764
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"ztwximnvh\", \"option\": \"ubtcvcnwz\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"ztwximnvh\", \"option\": \"ubtcvcnwz\"}}, \"verification_predicate\": {}}",
+      "margin": -6.109215452393983,
+      "tool_scores": {
+        "click": -7.407254695892334,
+        "select_option": -0.0005066850571893156,
+        "type_text": -7.664582252502441,
+        "escalate_human": -6.109722137451172
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"xinokrmpb\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"xinokrmpb\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -5.489438323391369,
+      "tool_scores": {
+        "click": -0.00023672162205912173,
+        "select_option": -4.820439338684082,
+        "type_text": -6.4532575607299805,
+        "escalate_human": -5.489675045013428
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"bjqohcwwn\", \"option\": \"ekfbucltm\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"bjqohcwwn\", \"option\": \"ekfbucltm\"}}, \"verification_predicate\": {}}",
+      "margin": -4.994412109837867,
+      "tool_scores": {
+        "click": -6.236703395843506,
+        "select_option": -0.001169040217064321,
+        "type_text": -5.86836051940918,
+        "escalate_human": -4.995581150054932
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"xjywypytn\", \"option\": \"vuhympnwj\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"xjywypytn\", \"option\": \"vuhympnwj\"}}, \"verification_predicate\": {}}",
+      "margin": -6.432238553359639,
+      "tool_scores": {
+        "click": -9.21911907196045,
+        "select_option": -0.00019076030002906919,
+        "type_text": -7.914266586303711,
+        "escalate_human": -6.432429313659668
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"bbbbjrpkx\", \"option\": \"qdotngqfw\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"bbbbjrpkx\", \"option\": \"qdotngqfw\"}}, \"verification_predicate\": {}}",
+      "margin": -6.716083691833774,
+      "tool_scores": {
+        "click": -8.484804153442383,
+        "select_option": -0.00022013354464434087,
+        "type_text": -8.328359603881836,
+        "escalate_human": -6.716303825378418
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"sxwpwnfql\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"sxwpwnfql\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -4.864267115655821,
+      "tool_scores": {
+        "click": -0.0004980515805073082,
+        "select_option": -4.83619499206543,
+        "type_text": -7.140889644622803,
+        "escalate_human": -4.864765167236328
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"wufplbvul\", \"option\": \"zjpqlsmde\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"wufplbvul\", \"option\": \"zjpqlsmde\"}}, \"verification_predicate\": {}}",
+      "margin": -4.3262866558507085,
+      "tool_scores": {
+        "click": -4.557964324951172,
+        "select_option": -0.005547660402953625,
+        "type_text": -5.794619083404541,
+        "escalate_human": -4.331834316253662
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"wdxmgmmbm\", \"option\": \"vaaxnpbon\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"wdxmgmmbm\", \"option\": \"vaaxnpbon\"}}, \"verification_predicate\": {}}",
+      "margin": -4.87274906784296,
+      "tool_scores": {
+        "click": -3.15350341796875,
+        "select_option": -0.022408269345760345,
+        "type_text": -5.202099323272705,
+        "escalate_human": -4.895157337188721
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"puqjwktxg\", \"option\": \"ymofgxmbp\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"puqjwktxg\", \"option\": \"ymofgxmbp\"}}, \"verification_predicate\": {}}",
+      "margin": -5.4302735845558345,
+      "tool_scores": {
+        "click": -4.403189182281494,
+        "select_option": -0.006285615731030703,
+        "type_text": -6.107852458953857,
+        "escalate_human": -5.436559200286865
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"wqdxnxqtx\", \"option\": \"ewzwngsix\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"wqdxnxqtx\", \"option\": \"ewzwngsix\"}}, \"verification_predicate\": {}}",
+      "margin": -5.7994093850429635,
+      "tool_scores": {
+        "click": -8.953594207763672,
+        "select_option": -0.00023842303198762238,
+        "type_text": -7.672124862670898,
+        "escalate_human": -5.799647808074951
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"vqfprrzij\", \"text\": \"ifijaavyl\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"vqfprrzij\", \"text\": \"ifijaavyl\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -3.629804832744412,
+      "tool_scores": {
+        "click": -8.955599784851074,
+        "select_option": -3.3371832370758057,
+        "type_text": -0.0012428929330781102,
+        "escalate_human": -3.6310477256774902
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"yjafvzjdr\", \"option\": \"diffzpvut\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"yjafvzjdr\", \"option\": \"diffzpvut\"}}, \"verification_predicate\": {}}",
+      "margin": -5.150580786401406,
+      "tool_scores": {
+        "click": -5.955944538116455,
+        "select_option": -0.001413918798789382,
+        "type_text": -7.1342315673828125,
+        "escalate_human": -5.151994705200195
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"afpbryffy\", \"text\": \"yxitculcm\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"afpbryffy\", \"text\": \"yxitculcm\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -3.661031666910276,
+      "tool_scores": {
+        "click": -6.783880710601807,
+        "select_option": -3.5872626304626465,
+        "type_text": -0.001321848714724183,
+        "escalate_human": -3.662353515625
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"jzxwjdnnq\", \"text\": \"iylmvqnbc\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"jzxwjdnnq\", \"text\": \"iylmvqnbc\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -4.149785420391709,
+      "tool_scores": {
+        "click": -9.710732460021973,
+        "select_option": -2.4960014820098877,
+        "type_text": -0.003808119799941778,
+        "escalate_human": -4.15359354019165
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"tgxxwdjaj\", \"option\": \"wiexbhlrl\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"tgxxwdjaj\", \"option\": \"wiexbhlrl\"}}, \"verification_predicate\": {}}",
+      "margin": -4.764388245763257,
+      "tool_scores": {
+        "click": -4.9293622970581055,
+        "select_option": -0.0037473018746823072,
+        "type_text": -6.511568546295166,
+        "escalate_human": -4.7681355476379395
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"hfdyomrhl\", \"option\": \"qzlvqsxkv\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"hfdyomrhl\", \"option\": \"qzlvqsxkv\"}}, \"verification_predicate\": {}}",
+      "margin": -5.666535257943906,
+      "tool_scores": {
+        "click": -7.688344955444336,
+        "select_option": -0.00042736565228551626,
+        "type_text": -7.000438213348389,
+        "escalate_human": -5.666962623596191
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"wrenrrzxu\", \"option\": \"xkftffqax\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"wrenrrzxu\", \"option\": \"xkftffqax\"}}, \"verification_predicate\": {}}",
+      "margin": -6.174443977011833,
+      "tool_scores": {
+        "click": -9.937759399414062,
+        "select_option": -0.00013373600086197257,
+        "type_text": -7.789213180541992,
+        "escalate_human": -6.174577713012695
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"kbwxsmtix\", \"option\": \"fhboihehq\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"kbwxsmtix\", \"option\": \"fhboihehq\"}}, \"verification_predicate\": {}}",
+      "margin": -5.95826684399799,
+      "tool_scores": {
+        "click": -8.609819412231445,
+        "select_option": -0.00022686556621920317,
+        "type_text": -7.945556640625,
+        "escalate_human": -5.958493709564209
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"frdlpdhii\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"frdlpdhii\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -4.494481443747645,
+      "tool_scores": {
+        "click": -0.000486970558995381,
+        "select_option": -4.5940022468566895,
+        "type_text": -7.90650749206543,
+        "escalate_human": -4.494968414306641
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"jyjsvgnbq\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"jyjsvgnbq\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -5.080331037228461,
+      "tool_scores": {
+        "click": -0.0006139777251519263,
+        "select_option": -4.031567573547363,
+        "type_text": -7.058919906616211,
+        "escalate_human": -5.080945014953613
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"ydybuuieu\", \"option\": \"pjvenvdwo\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"ydybuuieu\", \"option\": \"pjvenvdwo\"}}, \"verification_predicate\": {}}",
+      "margin": -3.845770850777626,
+      "tool_scores": {
+        "click": -1.066049337387085,
+        "select_option": -0.21271894872188568,
+        "type_text": -5.048663139343262,
+        "escalate_human": -4.058489799499512
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"rbauritcw\", \"option\": \"pkmayboir\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"rbauritcw\", \"option\": \"pkmayboir\"}}, \"verification_predicate\": {}}",
+      "margin": -4.131842523813248,
+      "tool_scores": {
+        "click": -0.8808667063713074,
+        "select_option": -0.268563836812973,
+        "type_text": -5.565443992614746,
+        "escalate_human": -4.400406360626221
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"fgsqjxxwx\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"fgsqjxxwx\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -5.458169734309195,
+      "tool_scores": {
+        "click": -0.00026675479602999985,
+        "select_option": -5.757953643798828,
+        "type_text": -7.3048319816589355,
+        "escalate_human": -5.458436489105225
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"bnvjjffzr\", \"text\": \"ovudpvatj\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"bnvjjffzr\", \"text\": \"ovudpvatj\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -3.656238192692399,
+      "tool_scores": {
+        "click": -8.078286170959473,
+        "select_option": -1.765715479850769,
+        "type_text": -0.015709763392806053,
+        "escalate_human": -3.671947956085205
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"ppldoxoou\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"ppldoxoou\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -5.661349313333631,
+      "tool_scores": {
+        "click": -0.00018308870494365692,
+        "select_option": -5.398535251617432,
+        "type_text": -7.390732288360596,
+        "escalate_human": -5.661532402038574
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"urszazbxo\", \"text\": \"czjzmoexc\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"urszazbxo\", \"text\": \"czjzmoexc\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -3.6973213485907763,
+      "tool_scores": {
+        "click": -7.050490379333496,
+        "select_option": -3.345566749572754,
+        "type_text": -0.0018151469994336367,
+        "escalate_human": -3.69913649559021
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"fqvegntfk\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"fqvegntfk\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -5.277398226899095,
+      "tool_scores": {
+        "click": -0.001889588194899261,
+        "select_option": -3.3291001319885254,
+        "type_text": -7.95408821105957,
+        "escalate_human": -5.279287815093994
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"jrhrvoujt\", \"option\": \"bhkmyuphv\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"jrhrvoujt\", \"option\": \"bhkmyuphv\"}}, \"verification_predicate\": {}}",
+      "margin": -5.3503813680727035,
+      "tool_scores": {
+        "click": -5.007132530212402,
+        "select_option": -0.0035710397642105818,
+        "type_text": -6.605143070220947,
+        "escalate_human": -5.353952407836914
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"aeszmbrvt\", \"text\": \"ucmjsorbg\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"aeszmbrvt\", \"text\": \"ucmjsorbg\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -3.863177812192589,
+      "tool_scores": {
+        "click": -9.649148941040039,
+        "select_option": -2.46521258354187,
+        "type_text": -0.0042657493613660336,
+        "escalate_human": -3.867443561553955
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"iikdkrygq\", \"option\": \"tfeaejhfg\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"iikdkrygq\", \"option\": \"tfeaejhfg\"}}, \"verification_predicate\": {}}",
+      "margin": -5.9869407017104095,
+      "tool_scores": {
+        "click": -9.10965633392334,
+        "select_option": -0.0001446406968170777,
+        "type_text": -7.836103439331055,
+        "escalate_human": -5.987085342407227
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"qngtjandz\", \"option\": \"itjiqjbse\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"qngtjandz\", \"option\": \"itjiqjbse\"}}, \"verification_predicate\": {}}",
+      "margin": -4.989319348009303,
+      "tool_scores": {
+        "click": -6.61102294921875,
+        "select_option": -0.0008272889535874128,
+        "type_text": -6.118022441864014,
+        "escalate_human": -4.990146636962891
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"hcjgjgmgi\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"hcjgjgmgi\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -4.4690374413039535,
+      "tool_scores": {
+        "click": -0.0034929236862808466,
+        "select_option": -2.9392549991607666,
+        "type_text": -6.673641681671143,
+        "escalate_human": -4.472530364990234
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"nmbqgigno\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"nmbqgigno\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -5.007588092470542,
+      "tool_scores": {
+        "click": -0.0003564914222806692,
+        "select_option": -4.632996559143066,
+        "type_text": -7.2736310958862305,
+        "escalate_human": -5.007944583892822
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"bkqppezeo\", \"text\": \"yfcfprlvx\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"bkqppezeo\", \"text\": \"yfcfprlvx\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -3.4467496955767274,
+      "tool_scores": {
+        "click": -8.772727966308594,
+        "select_option": -2.5816874504089355,
+        "type_text": -0.0035557663068175316,
+        "escalate_human": -3.450305461883545
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"sumotmjxx\", \"text\": \"vebfcaujt\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"sumotmjxx\", \"text\": \"vebfcaujt\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -3.8786761914379895,
+      "tool_scores": {
+        "click": -9.524904251098633,
+        "select_option": -2.3952739238739014,
+        "type_text": -0.0046431864611804485,
+        "escalate_human": -3.88331937789917
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"wkrgmcoln\", \"text\": \"ljzajykip\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"wkrgmcoln\", \"text\": \"ljzajykip\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -1.9964995086193085,
+      "tool_scores": {
+        "click": -5.80228853225708,
+        "select_option": -0.3230293095111847,
+        "type_text": -0.3855244815349579,
+        "escalate_human": -2.319528818130493
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"kpwkebmai\", \"option\": \"vkulfxuqd\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"kpwkebmai\", \"option\": \"vkulfxuqd\"}}, \"verification_predicate\": {}}",
+      "margin": -6.7108987168903695,
+      "tool_scores": {
+        "click": -9.515904426574707,
+        "select_option": -0.0001446409587515518,
+        "type_text": -8.42984676361084,
+        "escalate_human": -6.711043357849121
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"diplrypze\", \"text\": \"nyiehbndt\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"diplrypze\", \"text\": \"nyiehbndt\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -2.393921136856079,
+      "tool_scores": {
+        "click": -5.2302656173706055,
+        "select_option": -0.2557682991027832,
+        "type_text": -0.4823245406150818,
+        "escalate_human": -2.6496894359588623
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"dqvrxlwso\", \"option\": \"exbjuntfh\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"dqvrxlwso\", \"option\": \"exbjuntfh\"}}, \"verification_predicate\": {}}",
+      "margin": -6.4999521647405345,
+      "tool_scores": {
+        "click": -8.953454971313477,
+        "select_option": -0.0001699055719655007,
+        "type_text": -8.05487060546875,
+        "escalate_human": -6.5001220703125
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"chjjaghib\", \"option\": \"bbedyefmv\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"chjjaghib\", \"option\": \"bbedyefmv\"}}, \"verification_predicate\": {}}",
+      "margin": -4.89454930764623,
+      "tool_scores": {
+        "click": -4.929630756378174,
+        "select_option": -0.0038824703078716993,
+        "type_text": -6.027325630187988,
+        "escalate_human": -4.898431777954102
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"bjjqocsdq\", \"option\": \"trmzujwuc\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"bjjqocsdq\", \"option\": \"trmzujwuc\"}}, \"verification_predicate\": {}}",
+      "margin": -4.97271248139441,
+      "tool_scores": {
+        "click": -4.9294047355651855,
+        "select_option": -0.0037689562886953354,
+        "type_text": -6.425652027130127,
+        "escalate_human": -4.9764814376831055
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"oypqbvwql\", \"option\": \"hnphbsxbf\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"oypqbvwql\", \"option\": \"hnphbsxbf\"}}, \"verification_predicate\": {}}",
+      "margin": -4.47457055747509,
+      "tool_scores": {
+        "click": -1.715136170387268,
+        "select_option": -0.09976263344287872,
+        "type_text": -5.529454708099365,
+        "escalate_human": -4.574333190917969
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"ysphdyzgg\", \"text\": \"qpbgwzpdf\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"ysphdyzgg\", \"text\": \"qpbgwzpdf\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -4.031087717390619,
+      "tool_scores": {
+        "click": -8.626017570495605,
+        "select_option": -4.305203914642334,
+        "type_text": -0.0005165726179257035,
+        "escalate_human": -4.031604290008545
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"exghmbkoc\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"exghmbkoc\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -5.2465252130059525,
+      "tool_scores": {
+        "click": -0.0013256819220259786,
+        "select_option": -3.578805685043335,
+        "type_text": -8.117875099182129,
+        "escalate_human": -5.2478508949279785
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"ulwzqvwgx\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"click\", \"arguments\": {\"element_id\": \"ulwzqvwgx\", \"button\": \"left\"}}, \"verification_predicate\": {}}",
+      "margin": -5.110949898255058,
+      "tool_scores": {
+        "click": -0.0015593523858115077,
+        "select_option": -3.3758034706115723,
+        "type_text": -7.907053470611572,
+        "escalate_human": -5.112509250640869
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"hoeciijlv\", \"text\": \"zvfpvpzvo\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"type_text\", \"arguments\": {\"element_id\": \"hoeciijlv\", \"text\": \"zvfpvpzvo\", \"press_enter\": false}}, \"verification_predicate\": {}}",
+      "margin": -2.994363653822802,
+      "tool_scores": {
+        "click": -8.049494743347168,
+        "select_option": -3.602884292602539,
+        "type_text": -0.0013171551981940866,
+        "escalate_human": -2.995680809020996
+      }
+    },
+    {
+      "raw": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"wkkdsfezo\", \"option\": \"qthodsmft\"}}, \"verification_predicate\": {}}",
+      "action": "{\"thought\": \"The requested control and scope are available.\", \"tool_call\": {\"tool\": \"select_option\", \"arguments\": {\"element_id\": \"wkkdsfezo\", \"option\": \"qthodsmft\"}}, \"verification_predicate\": {}}",
+      "margin": -4.786211665836163,
+      "tool_scores": {
+        "click": -6.65778923034668,
+        "select_option": -0.0007737315027043223,
+        "type_text": -5.961716175079346,
+        "escalate_human": -4.786985397338867
+      }
+    }
+  ],
+  "selected": {
+    "rank": [
+      false,
+      0,
+      -3,
+      -92,
+      7,
+      43,
+      -3.4362564864568412
+    ],
+    "seed": 43,
+    "threshold": -3.4362564864568412
+  }
+}

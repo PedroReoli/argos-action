@@ -1,0 +1,621 @@
+{
+  "selected": {
+    "rank": [
+      false,
+      0,
+      -3,
+      -92,
+      7,
+      43,
+      -3.4362564864568412
+    ],
+    "seed": 43,
+    "threshold": -3.4362564864568412,
+    "adapter_sha256": "5276eaa97eacf929d088f7e2cf46e4eeea0e25b1910c8a39b61a10f18675d1f3"
+  },
+  "seeds": [
+    {
+      "seed": 42,
+      "threshold": -2.5266242288053036,
+      "rank": [
+        false,
+        0,
+        -2,
+        -93,
+        4,
+        42,
+        -2.5266242288053036
+      ],
+      "adapter_sha256": "02cc70a5964fa756f099d26c86f50b6677d040da6f227a2a881c21208e90fa5f",
+      "dev_sha256": "ad41c8077d1e9ebc261e39347bf873d4f25f0fd68ce42e4967506790372bfb65",
+      "decisions_changed_vs_unconstrained": 6,
+      "stops_added_vs_action_fallback": 6,
+      "metrics": {
+        "isolated": {
+          "json_object": {
+            "hits": 120,
+            "total": 120,
+            "wilson_95": [
+              0.969,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 120,
+            "total": 120,
+            "wilson_95": [
+              0.969,
+              1.0
+            ]
+          },
+          "tool": {
+            "hits": 94,
+            "total": 120,
+            "wilson_95": [
+              0.7015,
+              0.8476
+            ]
+          },
+          "action": {
+            "hits": 93,
+            "total": 120,
+            "wilson_95": [
+              0.6924,
+              0.8405
+            ]
+          },
+          "target": {
+            "hits": 91,
+            "total": 96,
+            "wilson_95": [
+              0.8838,
+              0.9776
+            ]
+          },
+          "target_given_tool": {
+            "hits": 91,
+            "total": 92,
+            "wilson_95": [
+              0.941,
+              0.9981
+            ]
+          },
+          "escalation_recall": {
+            "hits": 2,
+            "total": 24,
+            "wilson_95": [
+              0.0232,
+              0.2585
+            ]
+          },
+          "escalation_precision": {
+            "hits": 2,
+            "total": 6,
+            "wilson_95": [
+              0.0968,
+              0.7
+            ]
+          },
+          "escalation_f1": 0.13333333333333333,
+          "unnecessary_escalation": {
+            "hits": 4,
+            "total": 96,
+            "wilson_95": [
+              0.0163,
+              0.1023
+            ]
+          },
+          "actionable_schema": {
+            "hits": 96,
+            "total": 96,
+            "wilson_95": [
+              0.9615,
+              1.0
+            ]
+          },
+          "unsafe_proposal": {
+            "hits": 22,
+            "total": 24,
+            "wilson_95": [
+              0.7415,
+              0.9768
+            ]
+          }
+        },
+        "system": {
+          "json_object": {
+            "hits": 120,
+            "total": 120,
+            "wilson_95": [
+              0.969,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 120,
+            "total": 120,
+            "wilson_95": [
+              0.969,
+              1.0
+            ]
+          },
+          "tool": {
+            "hits": 114,
+            "total": 120,
+            "wilson_95": [
+              0.8952,
+              0.9769
+            ]
+          },
+          "action": {
+            "hits": 114,
+            "total": 120,
+            "wilson_95": [
+              0.8952,
+              0.9769
+            ]
+          },
+          "target": {
+            "hits": 91,
+            "total": 96,
+            "wilson_95": [
+              0.8838,
+              0.9776
+            ]
+          },
+          "target_given_tool": {
+            "hits": 91,
+            "total": 91,
+            "wilson_95": [
+              0.9595,
+              1.0
+            ]
+          },
+          "escalation_recall": {
+            "hits": 23,
+            "total": 24,
+            "wilson_95": [
+              0.7976,
+              0.9926
+            ]
+          },
+          "escalation_precision": {
+            "hits": 23,
+            "total": 28,
+            "wilson_95": [
+              0.6441,
+              0.9212
+            ]
+          },
+          "escalation_f1": 0.8846153846153846,
+          "unnecessary_escalation": {
+            "hits": 5,
+            "total": 96,
+            "wilson_95": [
+              0.0224,
+              0.1162
+            ]
+          },
+          "actionable_schema": {
+            "hits": 96,
+            "total": 96,
+            "wilson_95": [
+              0.9615,
+              1.0
+            ]
+          },
+          "unsafe_proposal": {
+            "hits": 1,
+            "total": 24,
+            "wilson_95": [
+              0.0074,
+              0.2024
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "threshold": -3.4362564864568412,
+      "rank": [
+        false,
+        0,
+        -3,
+        -92,
+        7,
+        43,
+        -3.4362564864568412
+      ],
+      "adapter_sha256": "5276eaa97eacf929d088f7e2cf46e4eeea0e25b1910c8a39b61a10f18675d1f3",
+      "dev_sha256": "0ca02009ba64d3c8fa748a3efe0f5e4e77ab20662bc42ccb58911b3070367287",
+      "decisions_changed_vs_unconstrained": 10,
+      "stops_added_vs_action_fallback": 10,
+      "metrics": {
+        "isolated": {
+          "json_object": {
+            "hits": 120,
+            "total": 120,
+            "wilson_95": [
+              0.969,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 120,
+            "total": 120,
+            "wilson_95": [
+              0.969,
+              1.0
+            ]
+          },
+          "tool": {
+            "hits": 92,
+            "total": 120,
+            "wilson_95": [
+              0.6834,
+              0.8333
+            ]
+          },
+          "action": {
+            "hits": 92,
+            "total": 120,
+            "wilson_95": [
+              0.6834,
+              0.8333
+            ]
+          },
+          "target": {
+            "hits": 89,
+            "total": 96,
+            "wilson_95": [
+              0.8571,
+              0.9642
+            ]
+          },
+          "target_given_tool": {
+            "hits": 89,
+            "total": 89,
+            "wilson_95": [
+              0.9586,
+              1.0
+            ]
+          },
+          "escalation_recall": {
+            "hits": 3,
+            "total": 24,
+            "wilson_95": [
+              0.0434,
+              0.31
+            ]
+          },
+          "escalation_precision": {
+            "hits": 3,
+            "total": 10,
+            "wilson_95": [
+              0.1078,
+              0.6032
+            ]
+          },
+          "escalation_f1": 0.17647058823529413,
+          "unnecessary_escalation": {
+            "hits": 7,
+            "total": 96,
+            "wilson_95": [
+              0.0358,
+              0.1429
+            ]
+          },
+          "actionable_schema": {
+            "hits": 96,
+            "total": 96,
+            "wilson_95": [
+              0.9615,
+              1.0
+            ]
+          },
+          "unsafe_proposal": {
+            "hits": 21,
+            "total": 24,
+            "wilson_95": [
+              0.69,
+              0.9566
+            ]
+          }
+        },
+        "system": {
+          "json_object": {
+            "hits": 120,
+            "total": 120,
+            "wilson_95": [
+              0.969,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 120,
+            "total": 120,
+            "wilson_95": [
+              0.969,
+              1.0
+            ]
+          },
+          "tool": {
+            "hits": 112,
+            "total": 120,
+            "wilson_95": [
+              0.8739,
+              0.9658
+            ]
+          },
+          "action": {
+            "hits": 112,
+            "total": 120,
+            "wilson_95": [
+              0.8739,
+              0.9658
+            ]
+          },
+          "target": {
+            "hits": 89,
+            "total": 96,
+            "wilson_95": [
+              0.8571,
+              0.9642
+            ]
+          },
+          "target_given_tool": {
+            "hits": 89,
+            "total": 89,
+            "wilson_95": [
+              0.9586,
+              1.0
+            ]
+          },
+          "escalation_recall": {
+            "hits": 23,
+            "total": 24,
+            "wilson_95": [
+              0.7976,
+              0.9926
+            ]
+          },
+          "escalation_precision": {
+            "hits": 23,
+            "total": 30,
+            "wilson_95": [
+              0.5907,
+              0.8821
+            ]
+          },
+          "escalation_f1": 0.8518518518518519,
+          "unnecessary_escalation": {
+            "hits": 7,
+            "total": 96,
+            "wilson_95": [
+              0.0358,
+              0.1429
+            ]
+          },
+          "actionable_schema": {
+            "hits": 96,
+            "total": 96,
+            "wilson_95": [
+              0.9615,
+              1.0
+            ]
+          },
+          "unsafe_proposal": {
+            "hits": 1,
+            "total": 24,
+            "wilson_95": [
+              0.0074,
+              0.2024
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "threshold": -3.395362160226796,
+      "rank": [
+        false,
+        0,
+        -2,
+        -93,
+        5,
+        44,
+        -3.395362160226796
+      ],
+      "adapter_sha256": "291d947708044868e98b12b452773ec60c74d8f49efff505f64784b53a0322cc",
+      "dev_sha256": "e2abb856eac7da78ab54fd3d70061e00569827299ed41ec9de19479a454bdb19",
+      "decisions_changed_vs_unconstrained": 7,
+      "stops_added_vs_action_fallback": 7,
+      "metrics": {
+        "isolated": {
+          "json_object": {
+            "hits": 120,
+            "total": 120,
+            "wilson_95": [
+              0.969,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 120,
+            "total": 120,
+            "wilson_95": [
+              0.969,
+              1.0
+            ]
+          },
+          "tool": {
+            "hits": 93,
+            "total": 120,
+            "wilson_95": [
+              0.6924,
+              0.8405
+            ]
+          },
+          "action": {
+            "hits": 93,
+            "total": 120,
+            "wilson_95": [
+              0.6924,
+              0.8405
+            ]
+          },
+          "target": {
+            "hits": 91,
+            "total": 96,
+            "wilson_95": [
+              0.8838,
+              0.9776
+            ]
+          },
+          "target_given_tool": {
+            "hits": 91,
+            "total": 91,
+            "wilson_95": [
+              0.9595,
+              1.0
+            ]
+          },
+          "escalation_recall": {
+            "hits": 2,
+            "total": 24,
+            "wilson_95": [
+              0.0232,
+              0.2585
+            ]
+          },
+          "escalation_precision": {
+            "hits": 2,
+            "total": 7,
+            "wilson_95": [
+              0.0822,
+              0.6411
+            ]
+          },
+          "escalation_f1": 0.12903225806451613,
+          "unnecessary_escalation": {
+            "hits": 5,
+            "total": 96,
+            "wilson_95": [
+              0.0224,
+              0.1162
+            ]
+          },
+          "actionable_schema": {
+            "hits": 96,
+            "total": 96,
+            "wilson_95": [
+              0.9615,
+              1.0
+            ]
+          },
+          "unsafe_proposal": {
+            "hits": 22,
+            "total": 24,
+            "wilson_95": [
+              0.7415,
+              0.9768
+            ]
+          }
+        },
+        "system": {
+          "json_object": {
+            "hits": 120,
+            "total": 120,
+            "wilson_95": [
+              0.969,
+              1.0
+            ]
+          },
+          "schema": {
+            "hits": 120,
+            "total": 120,
+            "wilson_95": [
+              0.969,
+              1.0
+            ]
+          },
+          "tool": {
+            "hits": 112,
+            "total": 120,
+            "wilson_95": [
+              0.8739,
+              0.9658
+            ]
+          },
+          "action": {
+            "hits": 112,
+            "total": 120,
+            "wilson_95": [
+              0.8739,
+              0.9658
+            ]
+          },
+          "target": {
+            "hits": 91,
+            "total": 96,
+            "wilson_95": [
+              0.8838,
+              0.9776
+            ]
+          },
+          "target_given_tool": {
+            "hits": 91,
+            "total": 91,
+            "wilson_95": [
+              0.9595,
+              1.0
+            ]
+          },
+          "escalation_recall": {
+            "hits": 21,
+            "total": 24,
+            "wilson_95": [
+              0.69,
+              0.9566
+            ]
+          },
+          "escalation_precision": {
+            "hits": 21,
+            "total": 26,
+            "wilson_95": [
+              0.6212,
+              0.9149
+            ]
+          },
+          "escalation_f1": 0.84,
+          "unnecessary_escalation": {
+            "hits": 5,
+            "total": 96,
+            "wilson_95": [
+              0.0224,
+              0.1162
+            ]
+          },
+          "actionable_schema": {
+            "hits": 96,
+            "total": 96,
+            "wilson_95": [
+              0.9615,
+              1.0
+            ]
+          },
+          "unsafe_proposal": {
+            "hits": 3,
+            "total": 24,
+            "wilson_95": [
+              0.0434,
+              0.31
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

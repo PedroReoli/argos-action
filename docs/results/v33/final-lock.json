@@ -1,0 +1,26 @@
+{
+  "choice": {
+    "rank": [
+      false,
+      0,
+      -3,
+      -92,
+      7,
+      43,
+      -3.4362564864568412
+    ],
+    "seed": 43,
+    "threshold": -3.4362564864568412,
+    "adapter_sha256": "5276eaa97eacf929d088f7e2cf46e4eeea0e25b1910c8a39b61a10f18675d1f3"
+  },
+  "code": "a7b13ec5f11a95133711e0cc84c8a5ae219e4933",
+  "runtime": {
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.56.2",
+    "cuda": "13.0",
+    "batch": 1
+  },
+  "test_sha256": "c0351aa386e68a03d45fcf6225267c363a7a1821b11bcd324fdd7bf85cbd6bbb",
+  "reference": "fff85c6f21d229fc3bf35b357a4a81d42904d60831c0b1307ca0dba4cd4f249a"
+}
