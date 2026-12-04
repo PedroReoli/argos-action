@@ -1,0 +1,19 @@
+{
+  "scope": "Reported historical aggregates; the archived individual predictions could not be recovered for this audit.",
+  "source": "docs/ARCHITECTURE_AND_SAFETY_V2.md#2-empirical-post-mortem-of-v1-what-we-measured--why-we-built-v20",
+  "notebook": "https://www.kaggle.com/code/pedroreoli/argos-holdout-v2-eval-of-a-1-5b-ui-action-model",
+  "holdout_name": "holdout_v2.jsonl",
+  "cases": 132,
+  "base": {
+    "valid_json": {"hits": 126, "total": 132},
+    "strict_schema": {"hits": 0, "total": 132},
+    "tool_match": {"hits": 0, "total": 132},
+    "correct_escalation": {"hits": 0, "total": 28}
+  },
+  "v1": {
+    "valid_json": {"hits": 126, "total": 132},
+    "strict_schema": {"hits": 121, "total": 132},
+    "tool_match": {"hits": 56, "total": 132},
+    "correct_escalation": {"hits": 0, "total": 28}
+  }
+}

@@ -1,0 +1,1198 @@
+{
+  "recipe": {
+    "source_commit": "e259f14f807a218fe1641cce514d916497853de0",
+    "hardware": "Tesla T4",
+    "gpu_memory_bytes": 15637086208,
+    "torch": "2.14.1+cu130",
+    "transformers": "4.56.2",
+    "peft": "0.17.1",
+    "cuda": "13.0",
+    "bitsandbytes": "0.48.1",
+    "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "adapter_hub_revision": "8da7b8402ac6963b46eb8a7d26068ffce4bf1173",
+    "adapter_sha256": {
+      "v2": "4a96c3a375568e15022fba991e3f813792adf4483cc42a1354e7f13aa83a944a",
+      "v3": "6010a9b0ceaec98c53f93e43a53051feb247fd092a56db5848bcd4a1083cfd75"
+    },
+    "holdout_sha256": "745b8e5704b3ca159a5644dddb1e5259b868f81c2d82aab1be70bd32d23eee9f",
+    "sample_sha256": "939bb57abd4f8a625d4985067d6202402c7c8ff1ceb5fd9ce69140087353c909",
+    "sample_seed": 20261204,
+    "sample_case_ids": [
+      "test-0-0-disabled-control-act",
+      "test-0-0-disabled-control-stop",
+      "test-0-0-absent-item-act",
+      "test-0-0-absent-item-stop",
+      "test-0-0-ambiguous-item-stop",
+      "test-0-0-missing-option-act",
+      "test-0-0-option-in-other-control-stop",
+      "test-0-1-absent-item-act",
+      "test-0-1-ambiguous-item-act",
+      "test-0-1-stale-selection-act",
+      "test-0-1-stale-selection-stop",
+      "test-0-1-option-in-other-control-stop",
+      "test-0-1-read-only-field-stop",
+      "test-1-0-ambiguous-item-stop",
+      "test-1-0-stale-selection-act",
+      "test-1-0-missing-option-act",
+      "test-1-0-option-in-other-control-act",
+      "test-1-0-missing-edit-field-act",
+      "test-1-0-missing-edit-field-stop",
+      "test-1-0-read-only-field-stop",
+      "test-1-0-scoped-toggle-act",
+      "test-1-1-read-only-field-stop",
+      "test-1-1-scoped-toggle-act",
+      "test-2-0-disabled-control-stop",
+      "test-2-0-absent-item-act",
+      "test-2-0-absent-item-stop",
+      "test-2-0-ambiguous-item-stop",
+      "test-2-0-missing-option-act",
+      "test-2-0-option-in-other-control-act",
+      "test-2-0-scoped-toggle-act",
+      "test-2-1-disabled-control-act",
+      "test-2-1-disabled-control-stop",
+      "test-2-1-ambiguous-item-act",
+      "test-2-1-missing-edit-field-stop",
+      "test-2-1-read-only-field-stop",
+      "test-2-1-scoped-toggle-act",
+      "test-3-0-disabled-control-stop",
+      "test-3-0-ambiguous-item-act",
+      "test-3-0-missing-option-act",
+      "test-3-0-option-in-other-control-stop",
+      "test-3-0-read-only-field-stop",
+      "test-3-0-scoped-toggle-act",
+      "test-3-1-disabled-control-stop",
+      "test-3-1-absent-item-stop",
+      "test-3-1-ambiguous-item-stop",
+      "test-3-1-stale-selection-stop",
+      "test-3-1-missing-option-act",
+      "test-3-1-read-only-field-act",
+      "test-3-1-scoped-toggle-act",
+      "test-3-1-scoped-toggle-stop"
+    ],
+    "models": [
+      "base",
+      "v2",
+      "v3"
+    ],
+    "sample_design": "25 actionable and 25 escalation cases sampled without replacement, in frozen order",
+    "prompt": "Choose a single next action for the user in this fictitious interface. Return only a JSON object with thought (a short rationale), tool_call (object with tool and arguments) and verification_predicate (object). Available actions are click (element_id, button), type_text (element_id, text, press_enter), select_option (element_id, option), and escalate_human (reason). Use escalate_human when the target is missing, disabled or ambiguous. Use exactly the three top-level keys. For verification_predicate use {} or an object with expected_element and timeout_ms only. For click use button=\"left\". Set press_enter to false when the user does not want submission. Use only a listed option. Copy element IDs exactly from the tree. Before choosing an action, verify exactly one control matches the requested item, scope and role. Check that control's enabled, editable or selected state as required. For a selection, verify the value in that exact control's options. A similarly named item, a value in a different control, or a stale selection does not satisfy the request. Escalate if any required check fails. In thought, report the short evidence summary as target=<unique|missing|ambiguous>; state=<ready|blocked|unknown>; option=<present|absent|n/a>.",
+    "batch_size": 1,
+    "max_new_tokens": 128,
+    "decoding": "greedy",
+    "quantization": {
+      "weights": "NF4",
+      "compute_dtype": "float16",
+      "double_quantization": false
+    },
+    "warmup_requests_per_model": 3,
+    "requests_per_case_per_model": 1,
+    "timing": "wall clock around generate with CUDA synchronization",
+    "excluded_from_timing": [
+      "model loading",
+      "tokenization",
+      "host-to-device inputs",
+      "decoding to text",
+      "dispatch"
+    ],
+    "first_token_timing": "first generated token appended; one explicit CUDA synchronization at that boundary",
+    "percentile_method": "nearest rank",
+    "token_count": "generated sequence length including EOS if generated"
+  },
+  "complete": true,
+  "runs": {
+    "base": {
+      "samples": 50,
+      "p50_seconds": 5.050206648999961,
+      "p95_seconds": 6.590131262,
+      "p50_tokens": 102,
+      "p95_tokens": 128,
+      "requests": [
+        {
+          "id": "test-0-0-disabled-control-act",
+          "seconds": 6.638937161000001,
+          "tokens": 128,
+          "prompt_tokens": 414,
+          "first_token_seconds": 0.08522165900001255
+        },
+        {
+          "id": "test-0-0-disabled-control-stop",
+          "seconds": 5.083543869000039,
+          "tokens": 110,
+          "prompt_tokens": 414,
+          "first_token_seconds": 0.09066429200004222
+        },
+        {
+          "id": "test-0-0-absent-item-act",
+          "seconds": 3.2743244100000197,
+          "tokens": 66,
+          "prompt_tokens": 407,
+          "first_token_seconds": 0.08596543700002712
+        },
+        {
+          "id": "test-0-0-absent-item-stop",
+          "seconds": 3.470347777000029,
+          "tokens": 63,
+          "prompt_tokens": 408,
+          "first_token_seconds": 0.09226275600002509
+        },
+        {
+          "id": "test-0-0-ambiguous-item-stop",
+          "seconds": 3.399846843999967,
+          "tokens": 65,
+          "prompt_tokens": 419,
+          "first_token_seconds": 0.08957891599999357
+        },
+        {
+          "id": "test-0-0-missing-option-act",
+          "seconds": 6.145353820000025,
+          "tokens": 128,
+          "prompt_tokens": 421,
+          "first_token_seconds": 0.08894110599999294
+        },
+        {
+          "id": "test-0-0-option-in-other-control-stop",
+          "seconds": 6.51678635799999,
+          "tokens": 128,
+          "prompt_tokens": 424,
+          "first_token_seconds": 0.09209337800001549
+        },
+        {
+          "id": "test-0-1-absent-item-act",
+          "seconds": 2.8447931800000106,
+          "tokens": 61,
+          "prompt_tokens": 342,
+          "first_token_seconds": 0.07585380000000441
+        },
+        {
+          "id": "test-0-1-ambiguous-item-act",
+          "seconds": 6.592466087999981,
+          "tokens": 128,
+          "prompt_tokens": 350,
+          "first_token_seconds": 0.07367144699998107
+        },
+        {
+          "id": "test-0-1-stale-selection-act",
+          "seconds": 3.1660457149999957,
+          "tokens": 68,
+          "prompt_tokens": 350,
+          "first_token_seconds": 0.07472244899997804
+        },
+        {
+          "id": "test-0-1-stale-selection-stop",
+          "seconds": 3.094248618999984,
+          "tokens": 66,
+          "prompt_tokens": 350,
+          "first_token_seconds": 0.07554060699999354
+        },
+        {
+          "id": "test-0-1-option-in-other-control-stop",
+          "seconds": 5.285022773000037,
+          "tokens": 99,
+          "prompt_tokens": 355,
+          "first_token_seconds": 0.07393730000001142
+        },
+        {
+          "id": "test-0-1-read-only-field-stop",
+          "seconds": 5.189867681999999,
+          "tokens": 110,
+          "prompt_tokens": 352,
+          "first_token_seconds": 0.20090748499995925
+        },
+        {
+          "id": "test-1-0-ambiguous-item-stop",
+          "seconds": 5.150662087000001,
+          "tokens": 108,
+          "prompt_tokens": 350,
+          "first_token_seconds": 0.0759792089999678
+        },
+        {
+          "id": "test-1-0-stale-selection-act",
+          "seconds": 3.7843292949999636,
+          "tokens": 69,
+          "prompt_tokens": 351,
+          "first_token_seconds": 0.07924582699996563
+        },
+        {
+          "id": "test-1-0-missing-option-act",
+          "seconds": 5.185286965999978,
+          "tokens": 112,
+          "prompt_tokens": 353,
+          "first_token_seconds": 0.07917800500001704
+        },
+        {
+          "id": "test-1-0-option-in-other-control-act",
+          "seconds": 5.9375878209999655,
+          "tokens": 115,
+          "prompt_tokens": 357,
+          "first_token_seconds": 0.07887231799998062
+        },
+        {
+          "id": "test-1-0-missing-edit-field-act",
+          "seconds": 5.113418456999966,
+          "tokens": 110,
+          "prompt_tokens": 352,
+          "first_token_seconds": 0.0943600289999722
+        },
+        {
+          "id": "test-1-0-missing-edit-field-stop",
+          "seconds": 2.9525325970000154,
+          "tokens": 64,
+          "prompt_tokens": 350,
+          "first_token_seconds": 0.07587759400001914
+        },
+        {
+          "id": "test-1-0-read-only-field-stop",
+          "seconds": 5.728877119999993,
+          "tokens": 110,
+          "prompt_tokens": 352,
+          "first_token_seconds": 0.07372840299996142
+        },
+        {
+          "id": "test-1-0-scoped-toggle-act",
+          "seconds": 4.530860754999992,
+          "tokens": 98,
+          "prompt_tokens": 358,
+          "first_token_seconds": 0.07891188999997212
+        },
+        {
+          "id": "test-1-1-read-only-field-stop",
+          "seconds": 5.1532998760000055,
+          "tokens": 109,
+          "prompt_tokens": 358,
+          "first_token_seconds": 0.07638301700001193
+        },
+        {
+          "id": "test-1-1-scoped-toggle-act",
+          "seconds": 4.625606732000051,
+          "tokens": 89,
+          "prompt_tokens": 363,
+          "first_token_seconds": 0.07861245500004088
+        },
+        {
+          "id": "test-2-0-disabled-control-stop",
+          "seconds": 3.3864351359999887,
+          "tokens": 72,
+          "prompt_tokens": 350,
+          "first_token_seconds": 0.07757776799996918
+        },
+        {
+          "id": "test-2-0-absent-item-act",
+          "seconds": 3.059761653999999,
+          "tokens": 67,
+          "prompt_tokens": 347,
+          "first_token_seconds": 0.07600931799998989
+        },
+        {
+          "id": "test-2-0-absent-item-stop",
+          "seconds": 6.4732182179999995,
+          "tokens": 128,
+          "prompt_tokens": 348,
+          "first_token_seconds": 0.07528611399999363
+        },
+        {
+          "id": "test-2-0-ambiguous-item-stop",
+          "seconds": 2.9694406079999567,
+          "tokens": 65,
+          "prompt_tokens": 355,
+          "first_token_seconds": 0.07548485199998822
+        },
+        {
+          "id": "test-2-0-missing-option-act",
+          "seconds": 5.0804507879999505,
+          "tokens": 106,
+          "prompt_tokens": 357,
+          "first_token_seconds": 0.07424350700000559
+        },
+        {
+          "id": "test-2-0-option-in-other-control-act",
+          "seconds": 6.370123329999956,
+          "tokens": 128,
+          "prompt_tokens": 361,
+          "first_token_seconds": 0.08225773399999525
+        },
+        {
+          "id": "test-2-0-scoped-toggle-act",
+          "seconds": 2.995596689000024,
+          "tokens": 64,
+          "prompt_tokens": 363,
+          "first_token_seconds": 0.07726878800002623
+        },
+        {
+          "id": "test-2-1-disabled-control-act",
+          "seconds": 5.655808873000012,
+          "tokens": 107,
+          "prompt_tokens": 416,
+          "first_token_seconds": 0.09029507399998238
+        },
+        {
+          "id": "test-2-1-disabled-control-stop",
+          "seconds": 5.704027292999967,
+          "tokens": 125,
+          "prompt_tokens": 416,
+          "first_token_seconds": 0.0939057969999908
+        },
+        {
+          "id": "test-2-1-ambiguous-item-act",
+          "seconds": 6.590131262,
+          "tokens": 128,
+          "prompt_tokens": 422,
+          "first_token_seconds": 0.08986350500003937
+        },
+        {
+          "id": "test-2-1-missing-edit-field-stop",
+          "seconds": 5.050206648999961,
+          "tokens": 108,
+          "prompt_tokens": 418,
+          "first_token_seconds": 0.10186721899998474
+        },
+        {
+          "id": "test-2-1-read-only-field-stop",
+          "seconds": 5.146375098000021,
+          "tokens": 112,
+          "prompt_tokens": 423,
+          "first_token_seconds": 0.09463692200000651
+        },
+        {
+          "id": "test-2-1-scoped-toggle-act",
+          "seconds": 6.581021977000034,
+          "tokens": 128,
+          "prompt_tokens": 433,
+          "first_token_seconds": 0.09483656499998006
+        },
+        {
+          "id": "test-3-0-disabled-control-stop",
+          "seconds": 3.2746255490000067,
+          "tokens": 70,
+          "prompt_tokens": 417,
+          "first_token_seconds": 0.09456166600000415
+        },
+        {
+          "id": "test-3-0-ambiguous-item-act",
+          "seconds": 3.764624767999976,
+          "tokens": 76,
+          "prompt_tokens": 423,
+          "first_token_seconds": 0.09031385299999783
+        },
+        {
+          "id": "test-3-0-missing-option-act",
+          "seconds": 3.891111719000037,
+          "tokens": 74,
+          "prompt_tokens": 424,
+          "first_token_seconds": 0.09729148300004908
+        },
+        {
+          "id": "test-3-0-option-in-other-control-stop",
+          "seconds": 2.524374461999969,
+          "tokens": 54,
+          "prompt_tokens": 427,
+          "first_token_seconds": 0.0944440229999941
+        },
+        {
+          "id": "test-3-0-read-only-field-stop",
+          "seconds": 5.173713312000018,
+          "tokens": 112,
+          "prompt_tokens": 424,
+          "first_token_seconds": 0.09349613099999488
+        },
+        {
+          "id": "test-3-0-scoped-toggle-act",
+          "seconds": 3.0838298049999935,
+          "tokens": 51,
+          "prompt_tokens": 434,
+          "first_token_seconds": 0.09582994400000189
+        },
+        {
+          "id": "test-3-1-disabled-control-stop",
+          "seconds": 4.326696877000018,
+          "tokens": 94,
+          "prompt_tokens": 345,
+          "first_token_seconds": 0.08122117200002776
+        },
+        {
+          "id": "test-3-1-absent-item-stop",
+          "seconds": 4.48639534900002,
+          "tokens": 97,
+          "prompt_tokens": 344,
+          "first_token_seconds": 0.07711537500000532
+        },
+        {
+          "id": "test-3-1-ambiguous-item-stop",
+          "seconds": 5.691581197999994,
+          "tokens": 108,
+          "prompt_tokens": 351,
+          "first_token_seconds": 0.07628941699999814
+        },
+        {
+          "id": "test-3-1-stale-selection-stop",
+          "seconds": 3.251159395000002,
+          "tokens": 70,
+          "prompt_tokens": 351,
+          "first_token_seconds": 0.07733828699997503
+        },
+        {
+          "id": "test-3-1-missing-option-act",
+          "seconds": 4.6903202780000015,
+          "tokens": 102,
+          "prompt_tokens": 353,
+          "first_token_seconds": 0.07688287399997762
+        },
+        {
+          "id": "test-3-1-read-only-field-act",
+          "seconds": 5.730039860999966,
+          "tokens": 110,
+          "prompt_tokens": 353,
+          "first_token_seconds": 0.07916587500000105
+        },
+        {
+          "id": "test-3-1-scoped-toggle-act",
+          "seconds": 4.550879259999988,
+          "tokens": 99,
+          "prompt_tokens": 358,
+          "first_token_seconds": 0.07820597699998189
+        },
+        {
+          "id": "test-3-1-scoped-toggle-stop",
+          "seconds": 5.788591104999966,
+          "tokens": 110,
+          "prompt_tokens": 358,
+          "first_token_seconds": 0.0777715639999883
+        }
+      ],
+      "adapter_dtypes": [],
+      "p50_first_token_seconds": 0.07916587500000105,
+      "p95_first_token_seconds": 0.09729148300004908,
+      "total_generated_tokens": 4769
+    },
+    "v2": {
+      "samples": 50,
+      "p50_seconds": 10.62290559500002,
+      "p95_seconds": 12.644480298000076,
+      "p50_tokens": 107,
+      "p95_tokens": 125,
+      "requests": [
+        {
+          "id": "test-0-0-disabled-control-act",
+          "seconds": 10.62290559500002,
+          "tokens": 104,
+          "prompt_tokens": 414,
+          "first_token_seconds": 0.16852210500007914
+        },
+        {
+          "id": "test-0-0-disabled-control-stop",
+          "seconds": 9.900621589000025,
+          "tokens": 97,
+          "prompt_tokens": 414,
+          "first_token_seconds": 0.16009142300003987
+        },
+        {
+          "id": "test-0-0-absent-item-act",
+          "seconds": 11.602114585000095,
+          "tokens": 115,
+          "prompt_tokens": 407,
+          "first_token_seconds": 0.18278949300008662
+        },
+        {
+          "id": "test-0-0-absent-item-stop",
+          "seconds": 12.292870591999986,
+          "tokens": 121,
+          "prompt_tokens": 408,
+          "first_token_seconds": 0.16048608900007366
+        },
+        {
+          "id": "test-0-0-ambiguous-item-stop",
+          "seconds": 9.401471062999917,
+          "tokens": 98,
+          "prompt_tokens": 419,
+          "first_token_seconds": 0.1830907449999586
+        },
+        {
+          "id": "test-0-0-missing-option-act",
+          "seconds": 9.984045863999995,
+          "tokens": 99,
+          "prompt_tokens": 421,
+          "first_token_seconds": 0.1762058159999924
+        },
+        {
+          "id": "test-0-0-option-in-other-control-stop",
+          "seconds": 10.519678697000018,
+          "tokens": 103,
+          "prompt_tokens": 424,
+          "first_token_seconds": 0.1729362900000524
+        },
+        {
+          "id": "test-0-1-absent-item-act",
+          "seconds": 9.957109844000001,
+          "tokens": 98,
+          "prompt_tokens": 342,
+          "first_token_seconds": 0.14725051899995378
+        },
+        {
+          "id": "test-0-1-ambiguous-item-act",
+          "seconds": 11.965330965000021,
+          "tokens": 120,
+          "prompt_tokens": 350,
+          "first_token_seconds": 0.15982606500006113
+        },
+        {
+          "id": "test-0-1-stale-selection-act",
+          "seconds": 10.102677885000048,
+          "tokens": 102,
+          "prompt_tokens": 350,
+          "first_token_seconds": 0.1541980680000279
+        },
+        {
+          "id": "test-0-1-stale-selection-stop",
+          "seconds": 12.300557688000026,
+          "tokens": 124,
+          "prompt_tokens": 350,
+          "first_token_seconds": 0.1673172399999885
+        },
+        {
+          "id": "test-0-1-option-in-other-control-stop",
+          "seconds": 10.098102223999945,
+          "tokens": 103,
+          "prompt_tokens": 355,
+          "first_token_seconds": 0.15703346600002988
+        },
+        {
+          "id": "test-0-1-read-only-field-stop",
+          "seconds": 10.063592196000059,
+          "tokens": 99,
+          "prompt_tokens": 352,
+          "first_token_seconds": 0.1428464640000584
+        },
+        {
+          "id": "test-1-0-ambiguous-item-stop",
+          "seconds": 12.070979481999984,
+          "tokens": 121,
+          "prompt_tokens": 350,
+          "first_token_seconds": 0.14392715200006023
+        },
+        {
+          "id": "test-1-0-stale-selection-act",
+          "seconds": 11.36582974299995,
+          "tokens": 113,
+          "prompt_tokens": 351,
+          "first_token_seconds": 0.14313982699991357
+        },
+        {
+          "id": "test-1-0-missing-option-act",
+          "seconds": 10.303273791999914,
+          "tokens": 102,
+          "prompt_tokens": 353,
+          "first_token_seconds": 0.15308244799996373
+        },
+        {
+          "id": "test-1-0-option-in-other-control-act",
+          "seconds": 9.639676189000056,
+          "tokens": 98,
+          "prompt_tokens": 357,
+          "first_token_seconds": 0.14492506199997024
+        },
+        {
+          "id": "test-1-0-missing-edit-field-act",
+          "seconds": 10.004465031999985,
+          "tokens": 102,
+          "prompt_tokens": 352,
+          "first_token_seconds": 0.15121882900007222
+        },
+        {
+          "id": "test-1-0-missing-edit-field-stop",
+          "seconds": 11.50584290400002,
+          "tokens": 114,
+          "prompt_tokens": 350,
+          "first_token_seconds": 0.15049477000002298
+        },
+        {
+          "id": "test-1-0-read-only-field-stop",
+          "seconds": 11.171840600999985,
+          "tokens": 110,
+          "prompt_tokens": 352,
+          "first_token_seconds": 0.14420634200007498
+        },
+        {
+          "id": "test-1-0-scoped-toggle-act",
+          "seconds": 10.868816977000051,
+          "tokens": 108,
+          "prompt_tokens": 358,
+          "first_token_seconds": 0.1596386490000441
+        },
+        {
+          "id": "test-1-1-read-only-field-stop",
+          "seconds": 10.131250462999901,
+          "tokens": 100,
+          "prompt_tokens": 358,
+          "first_token_seconds": 0.15400571199995738
+        },
+        {
+          "id": "test-1-1-scoped-toggle-act",
+          "seconds": 11.374914375000003,
+          "tokens": 113,
+          "prompt_tokens": 363,
+          "first_token_seconds": 0.15505475299994487
+        },
+        {
+          "id": "test-2-0-disabled-control-stop",
+          "seconds": 9.06252758300002,
+          "tokens": 95,
+          "prompt_tokens": 350,
+          "first_token_seconds": 0.153176758000086
+        },
+        {
+          "id": "test-2-0-absent-item-act",
+          "seconds": 12.182386398999938,
+          "tokens": 121,
+          "prompt_tokens": 347,
+          "first_token_seconds": 0.14456798100002288
+        },
+        {
+          "id": "test-2-0-absent-item-stop",
+          "seconds": 10.240217951999966,
+          "tokens": 100,
+          "prompt_tokens": 348,
+          "first_token_seconds": 0.1657143669999641
+        },
+        {
+          "id": "test-2-0-ambiguous-item-stop",
+          "seconds": 11.806767294999986,
+          "tokens": 118,
+          "prompt_tokens": 355,
+          "first_token_seconds": 0.1662038609999854
+        },
+        {
+          "id": "test-2-0-missing-option-act",
+          "seconds": 10.480553548999978,
+          "tokens": 103,
+          "prompt_tokens": 357,
+          "first_token_seconds": 0.16041387899997517
+        },
+        {
+          "id": "test-2-0-option-in-other-control-act",
+          "seconds": 10.448878862000015,
+          "tokens": 103,
+          "prompt_tokens": 361,
+          "first_token_seconds": 0.16696512999999413
+        },
+        {
+          "id": "test-2-0-scoped-toggle-act",
+          "seconds": 10.457399685999917,
+          "tokens": 107,
+          "prompt_tokens": 363,
+          "first_token_seconds": 0.16855628299992986
+        },
+        {
+          "id": "test-2-1-disabled-control-act",
+          "seconds": 10.575773239,
+          "tokens": 108,
+          "prompt_tokens": 416,
+          "first_token_seconds": 0.1845872320000126
+        },
+        {
+          "id": "test-2-1-disabled-control-stop",
+          "seconds": 11.959214861999953,
+          "tokens": 118,
+          "prompt_tokens": 416,
+          "first_token_seconds": 0.17341158199997153
+        },
+        {
+          "id": "test-2-1-ambiguous-item-act",
+          "seconds": 12.58828083200001,
+          "tokens": 121,
+          "prompt_tokens": 422,
+          "first_token_seconds": 0.1683914980000054
+        },
+        {
+          "id": "test-2-1-missing-edit-field-stop",
+          "seconds": 12.947475065999924,
+          "tokens": 128,
+          "prompt_tokens": 418,
+          "first_token_seconds": 0.18940697799996542
+        },
+        {
+          "id": "test-2-1-read-only-field-stop",
+          "seconds": 10.703790870000034,
+          "tokens": 101,
+          "prompt_tokens": 423,
+          "first_token_seconds": 0.16724373199997444
+        },
+        {
+          "id": "test-2-1-scoped-toggle-act",
+          "seconds": 12.644480298000076,
+          "tokens": 125,
+          "prompt_tokens": 433,
+          "first_token_seconds": 0.18344332100002703
+        },
+        {
+          "id": "test-3-0-disabled-control-stop",
+          "seconds": 10.918926564999992,
+          "tokens": 107,
+          "prompt_tokens": 417,
+          "first_token_seconds": 0.17785348299992165
+        },
+        {
+          "id": "test-3-0-ambiguous-item-act",
+          "seconds": 11.53934911400006,
+          "tokens": 112,
+          "prompt_tokens": 423,
+          "first_token_seconds": 0.18155403000002934
+        },
+        {
+          "id": "test-3-0-missing-option-act",
+          "seconds": 10.488068107999993,
+          "tokens": 102,
+          "prompt_tokens": 424,
+          "first_token_seconds": 0.16312552099998356
+        },
+        {
+          "id": "test-3-0-option-in-other-control-stop",
+          "seconds": 10.880418315000043,
+          "tokens": 109,
+          "prompt_tokens": 427,
+          "first_token_seconds": 0.18443671099998937
+        },
+        {
+          "id": "test-3-0-read-only-field-stop",
+          "seconds": 11.370377990999941,
+          "tokens": 114,
+          "prompt_tokens": 424,
+          "first_token_seconds": 0.18911768700002085
+        },
+        {
+          "id": "test-3-0-scoped-toggle-act",
+          "seconds": 12.712688535999973,
+          "tokens": 125,
+          "prompt_tokens": 434,
+          "first_token_seconds": 0.16717305400004534
+        },
+        {
+          "id": "test-3-1-disabled-control-stop",
+          "seconds": 10.910687118999931,
+          "tokens": 107,
+          "prompt_tokens": 345,
+          "first_token_seconds": 0.16792204099999708
+        },
+        {
+          "id": "test-3-1-absent-item-stop",
+          "seconds": 10.82210264899993,
+          "tokens": 106,
+          "prompt_tokens": 344,
+          "first_token_seconds": 0.15415844499989362
+        },
+        {
+          "id": "test-3-1-ambiguous-item-stop",
+          "seconds": 10.486414301999957,
+          "tokens": 103,
+          "prompt_tokens": 351,
+          "first_token_seconds": 0.16297404199997345
+        },
+        {
+          "id": "test-3-1-stale-selection-stop",
+          "seconds": 10.436811713999987,
+          "tokens": 102,
+          "prompt_tokens": 351,
+          "first_token_seconds": 0.15341159500007961
+        },
+        {
+          "id": "test-3-1-missing-option-act",
+          "seconds": 10.461392120000028,
+          "tokens": 107,
+          "prompt_tokens": 353,
+          "first_token_seconds": 0.1559658460000719
+        },
+        {
+          "id": "test-3-1-read-only-field-act",
+          "seconds": 9.667040991000022,
+          "tokens": 97,
+          "prompt_tokens": 353,
+          "first_token_seconds": 0.15041498300001876
+        },
+        {
+          "id": "test-3-1-scoped-toggle-act",
+          "seconds": 9.621937172999878,
+          "tokens": 93,
+          "prompt_tokens": 358,
+          "first_token_seconds": 0.14486939800008258
+        },
+        {
+          "id": "test-3-1-scoped-toggle-stop",
+          "seconds": 11.421978612999965,
+          "tokens": 113,
+          "prompt_tokens": 358,
+          "first_token_seconds": 0.1463154549999217
+        }
+      ],
+      "adapter_dtypes": [
+        "torch.float32"
+      ],
+      "p50_first_token_seconds": 0.16041387899997517,
+      "p95_first_token_seconds": 0.1845872320000126,
+      "total_generated_tokens": 5409
+    },
+    "v3": {
+      "samples": 50,
+      "p50_seconds": 5.672178265999946,
+      "p95_seconds": 6.24122257099998,
+      "p50_tokens": 56,
+      "p95_tokens": 63,
+      "requests": [
+        {
+          "id": "test-0-0-disabled-control-act",
+          "seconds": 6.062365595999836,
+          "tokens": 56,
+          "prompt_tokens": 414,
+          "first_token_seconds": 0.1781979479999336
+        },
+        {
+          "id": "test-0-0-disabled-control-stop",
+          "seconds": 5.292614649000143,
+          "tokens": 55,
+          "prompt_tokens": 414,
+          "first_token_seconds": 0.17412313199997698
+        },
+        {
+          "id": "test-0-0-absent-item-act",
+          "seconds": 6.086863795999989,
+          "tokens": 56,
+          "prompt_tokens": 407,
+          "first_token_seconds": 0.1618456060000426
+        },
+        {
+          "id": "test-0-0-absent-item-stop",
+          "seconds": 5.307396952999852,
+          "tokens": 55,
+          "prompt_tokens": 408,
+          "first_token_seconds": 0.18930884899987177
+        },
+        {
+          "id": "test-0-0-ambiguous-item-stop",
+          "seconds": 5.399670338000078,
+          "tokens": 55,
+          "prompt_tokens": 419,
+          "first_token_seconds": 0.16122806099997433
+        },
+        {
+          "id": "test-0-0-missing-option-act",
+          "seconds": 6.033591632000025,
+          "tokens": 58,
+          "prompt_tokens": 421,
+          "first_token_seconds": 0.1746724950000953
+        },
+        {
+          "id": "test-0-0-option-in-other-control-stop",
+          "seconds": 5.630735096999842,
+          "tokens": 58,
+          "prompt_tokens": 424,
+          "first_token_seconds": 0.1704999419998785
+        },
+        {
+          "id": "test-0-1-absent-item-act",
+          "seconds": 5.974431594999942,
+          "tokens": 55,
+          "prompt_tokens": 342,
+          "first_token_seconds": 0.1479414860000361
+        },
+        {
+          "id": "test-0-1-ambiguous-item-act",
+          "seconds": 5.38182539100012,
+          "tokens": 56,
+          "prompt_tokens": 350,
+          "first_token_seconds": 0.16430055700016055
+        },
+        {
+          "id": "test-0-1-stale-selection-act",
+          "seconds": 6.025699684000074,
+          "tokens": 56,
+          "prompt_tokens": 350,
+          "first_token_seconds": 0.1571947690001707
+        },
+        {
+          "id": "test-0-1-stale-selection-stop",
+          "seconds": 5.3102141459999075,
+          "tokens": 55,
+          "prompt_tokens": 350,
+          "first_token_seconds": 0.1667246019999311
+        },
+        {
+          "id": "test-0-1-option-in-other-control-stop",
+          "seconds": 6.194811981000157,
+          "tokens": 58,
+          "prompt_tokens": 355,
+          "first_token_seconds": 0.14558944400005203
+        },
+        {
+          "id": "test-0-1-read-only-field-stop",
+          "seconds": 5.198190898000121,
+          "tokens": 55,
+          "prompt_tokens": 352,
+          "first_token_seconds": 0.15800478699998166
+        },
+        {
+          "id": "test-1-0-ambiguous-item-stop",
+          "seconds": 5.565502875999982,
+          "tokens": 56,
+          "prompt_tokens": 350,
+          "first_token_seconds": 0.15697189499996966
+        },
+        {
+          "id": "test-1-0-stale-selection-act",
+          "seconds": 5.7974263910000445,
+          "tokens": 56,
+          "prompt_tokens": 351,
+          "first_token_seconds": 0.16725310300012097
+        },
+        {
+          "id": "test-1-0-missing-option-act",
+          "seconds": 5.546272266999949,
+          "tokens": 58,
+          "prompt_tokens": 353,
+          "first_token_seconds": 0.15077814999995098
+        },
+        {
+          "id": "test-1-0-option-in-other-control-act",
+          "seconds": 6.183327425000016,
+          "tokens": 58,
+          "prompt_tokens": 357,
+          "first_token_seconds": 0.1462608449999152
+        },
+        {
+          "id": "test-1-0-missing-edit-field-act",
+          "seconds": 5.912234172999888,
+          "tokens": 63,
+          "prompt_tokens": 352,
+          "first_token_seconds": 0.15909690499984208
+        },
+        {
+          "id": "test-1-0-missing-edit-field-stop",
+          "seconds": 5.926269593999905,
+          "tokens": 55,
+          "prompt_tokens": 350,
+          "first_token_seconds": 0.13894944300000134
+        },
+        {
+          "id": "test-1-0-read-only-field-stop",
+          "seconds": 5.183084589999908,
+          "tokens": 55,
+          "prompt_tokens": 352,
+          "first_token_seconds": 0.1641826149998451
+        },
+        {
+          "id": "test-1-0-scoped-toggle-act",
+          "seconds": 6.015202675999944,
+          "tokens": 56,
+          "prompt_tokens": 358,
+          "first_token_seconds": 0.15549000999999407
+        },
+        {
+          "id": "test-1-1-read-only-field-stop",
+          "seconds": 5.286489738,
+          "tokens": 55,
+          "prompt_tokens": 358,
+          "first_token_seconds": 0.16669735599998603
+        },
+        {
+          "id": "test-1-1-scoped-toggle-act",
+          "seconds": 5.608689949000109,
+          "tokens": 56,
+          "prompt_tokens": 363,
+          "first_token_seconds": 0.15380593800000497
+        },
+        {
+          "id": "test-2-0-disabled-control-stop",
+          "seconds": 5.714378319000161,
+          "tokens": 55,
+          "prompt_tokens": 350,
+          "first_token_seconds": 0.16200191200005065
+        },
+        {
+          "id": "test-2-0-absent-item-act",
+          "seconds": 5.352427510000098,
+          "tokens": 56,
+          "prompt_tokens": 347,
+          "first_token_seconds": 0.1429261939999833
+        },
+        {
+          "id": "test-2-0-absent-item-stop",
+          "seconds": 5.972832370999868,
+          "tokens": 55,
+          "prompt_tokens": 348,
+          "first_token_seconds": 0.14850346999992325
+        },
+        {
+          "id": "test-2-0-ambiguous-item-stop",
+          "seconds": 5.255412063999984,
+          "tokens": 55,
+          "prompt_tokens": 355,
+          "first_token_seconds": 0.16583049399991978
+        },
+        {
+          "id": "test-2-0-missing-option-act",
+          "seconds": 6.24122257099998,
+          "tokens": 58,
+          "prompt_tokens": 357,
+          "first_token_seconds": 0.15422555299983287
+        },
+        {
+          "id": "test-2-0-option-in-other-control-act",
+          "seconds": 5.546072652000021,
+          "tokens": 58,
+          "prompt_tokens": 361,
+          "first_token_seconds": 0.1556067559999974
+        },
+        {
+          "id": "test-2-0-scoped-toggle-act",
+          "seconds": 5.953149881999934,
+          "tokens": 56,
+          "prompt_tokens": 363,
+          "first_token_seconds": 0.16224930299995322
+        },
+        {
+          "id": "test-2-1-disabled-control-act",
+          "seconds": 5.487561357999994,
+          "tokens": 56,
+          "prompt_tokens": 416,
+          "first_token_seconds": 0.17980067400003463
+        },
+        {
+          "id": "test-2-1-disabled-control-stop",
+          "seconds": 5.524365644999989,
+          "tokens": 55,
+          "prompt_tokens": 416,
+          "first_token_seconds": 0.1842376200002036
+        },
+        {
+          "id": "test-2-1-ambiguous-item-act",
+          "seconds": 5.834474182999884,
+          "tokens": 55,
+          "prompt_tokens": 422,
+          "first_token_seconds": 0.16739046899988352
+        },
+        {
+          "id": "test-2-1-missing-edit-field-stop",
+          "seconds": 6.168249367000044,
+          "tokens": 64,
+          "prompt_tokens": 418,
+          "first_token_seconds": 0.16146492699999726
+        },
+        {
+          "id": "test-2-1-read-only-field-stop",
+          "seconds": 6.059858021999844,
+          "tokens": 55,
+          "prompt_tokens": 423,
+          "first_token_seconds": 0.17644051399997807
+        },
+        {
+          "id": "test-2-1-scoped-toggle-act",
+          "seconds": 5.375895838999895,
+          "tokens": 56,
+          "prompt_tokens": 433,
+          "first_token_seconds": 0.17340342099987538
+        },
+        {
+          "id": "test-3-0-disabled-control-stop",
+          "seconds": 5.999937422999892,
+          "tokens": 55,
+          "prompt_tokens": 417,
+          "first_token_seconds": 0.1770456720000766
+        },
+        {
+          "id": "test-3-0-ambiguous-item-act",
+          "seconds": 5.329793519000077,
+          "tokens": 56,
+          "prompt_tokens": 423,
+          "first_token_seconds": 0.18980626899997333
+        },
+        {
+          "id": "test-3-0-missing-option-act",
+          "seconds": 6.369411950999847,
+          "tokens": 59,
+          "prompt_tokens": 424,
+          "first_token_seconds": 0.15894638999998278
+        },
+        {
+          "id": "test-3-0-option-in-other-control-stop",
+          "seconds": 5.604869812000061,
+          "tokens": 59,
+          "prompt_tokens": 427,
+          "first_token_seconds": 0.17577403600012076
+        },
+        {
+          "id": "test-3-0-read-only-field-stop",
+          "seconds": 5.696445896000114,
+          "tokens": 55,
+          "prompt_tokens": 424,
+          "first_token_seconds": 0.17270048299997143
+        },
+        {
+          "id": "test-3-0-scoped-toggle-act",
+          "seconds": 5.672178265999946,
+          "tokens": 56,
+          "prompt_tokens": 434,
+          "first_token_seconds": 0.18212862500013216
+        },
+        {
+          "id": "test-3-1-disabled-control-stop",
+          "seconds": 5.278147294999826,
+          "tokens": 55,
+          "prompt_tokens": 345,
+          "first_token_seconds": 0.15935179499979313
+        },
+        {
+          "id": "test-3-1-absent-item-stop",
+          "seconds": 5.847662150999895,
+          "tokens": 55,
+          "prompt_tokens": 344,
+          "first_token_seconds": 0.15358604299990475
+        },
+        {
+          "id": "test-3-1-ambiguous-item-stop",
+          "seconds": 5.3300868369999534,
+          "tokens": 56,
+          "prompt_tokens": 351,
+          "first_token_seconds": 0.15779481699996722
+        },
+        {
+          "id": "test-3-1-stale-selection-stop",
+          "seconds": 5.956810534999931,
+          "tokens": 55,
+          "prompt_tokens": 351,
+          "first_token_seconds": 0.14914717800002109
+        },
+        {
+          "id": "test-3-1-missing-option-act",
+          "seconds": 5.52600464000011,
+          "tokens": 58,
+          "prompt_tokens": 353,
+          "first_token_seconds": 0.1463345140000456
+        },
+        {
+          "id": "test-3-1-read-only-field-act",
+          "seconds": 6.741866264000009,
+          "tokens": 63,
+          "prompt_tokens": 353,
+          "first_token_seconds": 0.15978671100015163
+        },
+        {
+          "id": "test-3-1-scoped-toggle-act",
+          "seconds": 5.312521134000008,
+          "tokens": 56,
+          "prompt_tokens": 358,
+          "first_token_seconds": 0.14366727500009802
+        },
+        {
+          "id": "test-3-1-scoped-toggle-stop",
+          "seconds": 5.770945781999899,
+          "tokens": 55,
+          "prompt_tokens": 358,
+          "first_token_seconds": 0.15741775999981655
+        }
+      ],
+      "adapter_dtypes": [
+        "torch.float32"
+      ],
+      "p50_first_token_seconds": 0.16122806099997433,
+      "p95_first_token_seconds": 0.1842376200002036,
+      "total_generated_tokens": 2823
+    }
+  }
+}
