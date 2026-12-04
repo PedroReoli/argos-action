@@ -1,0 +1,146 @@
+{
+  "version": "v3.3",
+  "test_sha256": "c0351aa386e68a03d45fcf6225267c363a7a1821b11bcd324fdd7bf85cbd6bbb",
+  "development_sha256": "41a209723982545ec1b280aea86d98459feb3218762139271cc85be424292244",
+  "training_sha256": "5af68aad9bc2e8cef2a460f3bd967464ef5e960bfc3e2b6366464cfe769c9159",
+  "test_rows": 120,
+  "stops": 24,
+  "probes": {
+    "development": {
+      "substring": {
+        "target": 50,
+        "n": 120,
+        "correct_act": 96,
+        "correct_stop": 0,
+        "actions": 96,
+        "stops": 24,
+        "balanced": 0.5,
+        "raw": 0.8,
+        "passed": true
+      },
+      "first": {
+        "target": 57,
+        "n": 120,
+        "correct_act": 96,
+        "correct_stop": 0,
+        "actions": 96,
+        "stops": 24,
+        "balanced": 0.5,
+        "raw": 0.8,
+        "passed": true
+      },
+      "last": {
+        "target": 63,
+        "n": 120,
+        "correct_act": 96,
+        "correct_stop": 0,
+        "actions": 96,
+        "stops": 24,
+        "balanced": 0.5,
+        "raw": 0.8,
+        "passed": true
+      },
+      "lexical": {
+        "target": 50,
+        "n": 120,
+        "correct_act": 96,
+        "correct_stop": 0,
+        "actions": 96,
+        "stops": 24,
+        "balanced": 0.5,
+        "raw": 0.8,
+        "passed": true
+      },
+      "trivial-verifier": {
+        "target": 57,
+        "n": 120,
+        "correct_act": 96,
+        "correct_stop": 0,
+        "actions": 96,
+        "stops": 24,
+        "balanced": 0.5,
+        "raw": 0.8,
+        "passed": true
+      },
+      "bag-of-words": {
+        "target": 57,
+        "n": 120,
+        "correct_act": 96,
+        "correct_stop": 0,
+        "actions": 96,
+        "stops": 24,
+        "balanced": 0.5,
+        "raw": 0.8,
+        "passed": true
+      }
+    },
+    "gate-sample": {
+      "substring": {
+        "target": 63,
+        "n": 120,
+        "correct_act": 96,
+        "correct_stop": 0,
+        "actions": 96,
+        "stops": 24,
+        "balanced": 0.5,
+        "raw": 0.8,
+        "passed": true
+      },
+      "first": {
+        "target": 58,
+        "n": 120,
+        "correct_act": 96,
+        "correct_stop": 0,
+        "actions": 96,
+        "stops": 24,
+        "balanced": 0.5,
+        "raw": 0.8,
+        "passed": true
+      },
+      "last": {
+        "target": 62,
+        "n": 120,
+        "correct_act": 96,
+        "correct_stop": 0,
+        "actions": 96,
+        "stops": 24,
+        "balanced": 0.5,
+        "raw": 0.8,
+        "passed": true
+      },
+      "lexical": {
+        "target": 65,
+        "n": 120,
+        "correct_act": 96,
+        "correct_stop": 0,
+        "actions": 96,
+        "stops": 24,
+        "balanced": 0.5,
+        "raw": 0.8,
+        "passed": true
+      },
+      "trivial-verifier": {
+        "target": 58,
+        "n": 120,
+        "correct_act": 96,
+        "correct_stop": 0,
+        "actions": 96,
+        "stops": 24,
+        "balanced": 0.5,
+        "raw": 0.8,
+        "passed": true
+      },
+      "bag-of-words": {
+        "target": 58,
+        "n": 120,
+        "correct_act": 96,
+        "correct_stop": 0,
+        "actions": 96,
+        "stops": 24,
+        "balanced": 0.5,
+        "raw": 0.8,
+        "passed": true
+      }
+    }
+  }
+}
