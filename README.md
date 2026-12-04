@@ -29,6 +29,8 @@ The local demo also replays the recorded v1 response for two buttons both named 
 
 ## Independent evaluation after full v2 training
 
+The [v3 protocol](docs/V3_PROTOCOL.md) defines precondition pairs, a frozen 144-case test, and development-only checkpoint selection. The [archived baseline ladder](docs/results/v3/baseline_ladder.json) contains measured historical results. The v3 candidate needs a completed GPU run and frozen-test report before its scores are added.
+
 The T4 run trained the v2 adapter on 1,700 rows for 321 optimizer updates. All three checkpoints used the same explicit prompt and 72 synthetic cases across 12 families. See the [validation protocol](docs/V2_VALIDATION.md) and [raw responses and provenance](docs/results/argos-v2-colab.json).
 
 | Checkpoint | Valid schema | Correct tool | Correct target | Exact action | Valid escalation | Unnecessary escalation |
