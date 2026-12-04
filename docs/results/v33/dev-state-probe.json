@@ -1,0 +1,16 @@
+{
+  "split": "dev",
+  "n": 120,
+  "signal_hits": {
+    "disabled": 0,
+    "readonly": 0,
+    "empty_options": 0,
+    "role_collision": 0
+  },
+  "tp": 0,
+  "fn": 24,
+  "tn": 96,
+  "fp": 0,
+  "stop_recall": 0.0,
+  "balanced_accuracy": 0.5
+}

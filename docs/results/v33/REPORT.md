@@ -13,9 +13,13 @@ O portão antivazamento passou na primeira tentativa. A amostra de auditoria e o
 
 O máximo admitido para o alvo foi 72/120. Todas as sondas marcaram 50% de acurácia balanceada em agir/parar e 80% de acurácia bruta. Em ambas as amostras, acertaram 96/96 decisões acionáveis e 0/24 paradas. Essas medições descrevem o alcance das sondas usadas. [Contagens por tentativa](gate-attempt-1.json)
 
+## Sonda complementar de estado no desenvolvimento
+
+Uma regra recebeu apenas os controles da árvore e previu parada ao encontrar controle desabilitado, campo somente leitura, seletor sem opções ou controles com o mesmo nome e papéis diferentes. Cada sinal ocorreu em 0/120 árvores de desenvolvimento. A regra previu agir em todas: 0/24 paradas corretas, 96/96 ações corretas, recall de parada 0% e acurácia balanceada 50%. Esse desenvolvimento não mede o comportamento da sonda quando esses sinais estão presentes. A ausência da **opção pedida** em uma lista preenchida depende do objetivo; sem ele, a regra só observa se a lista está vazia. A análise é posterior ao congelamento e não entra no portão nem na seleção. [Contagens](dev-state-probe.json)
+
 ## Coleta
 
-Receita de treino disponível para as seeds 42, 43 e 44. A entrada contém 360 exemplos e 72 escalações. O executor e a seleção de limiar foram exercitados com propostas controladas no desenvolvimento. Ainda faltam os recibos das três seeds e as propostas do modelo no desenvolvimento. O cliente MCP disponível confirmou conexão com o Colab, mas só expôs a ferramenta de conexão.
+Receita de treino disponível para as seeds 42, 43 e 44. A entrada contém 360 exemplos e 72 escalações. O executor e a seleção de limiar foram exercitados com propostas controladas no desenvolvimento. Ainda faltam os recibos das três seeds e as propostas do modelo no desenvolvimento. O treino foi iniciado pelo MCP em uma Tesla T4.
 
 | Linha na suíte final | Métricas com Wilson | Critério |
 | --- | --- | --- |
