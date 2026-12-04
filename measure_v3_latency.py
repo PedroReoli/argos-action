@@ -9,7 +9,7 @@ from argos_evidence_corpus import EVIDENCE_PROMPT
 from argos_holdout_v3 import digest, make_cases, verify_manifest
 from audit_v3_results import RESULTS, read_json
 from benchmark_argos import BASE, BASE_REV, EXPLICIT_CONTRACT, SYSTEM, V1, verified_adapter
-from evaluate_v3_suite import HUB_REV, latency_summary, write_report
+from evaluate_v3_suite import HUB_REV, latency_summary, percentile, write_report
 
 MODELS = ('base', 'v2', 'v3')
 SAMPLE_SEED = 20261204
@@ -26,6 +26,7 @@ def sample_cases():
 
 
 def main():
+    import bitsandbytes
     import peft
     import torch
     import transformers
@@ -56,7 +57,11 @@ def main():
     tokenizer = transformers.AutoTokenizer.from_pretrained(BASE, revision=BASE_REV, padding_side='left')
     base = transformers.AutoModelForCausalLM.from_pretrained(
         BASE, revision=BASE_REV, use_safetensors=True, dtype=torch.float16,
-    ).to('cuda')
+        quantization_config=transformers.BitsAndBytesConfig(
+            load_in_4bit=True, bnb_4bit_quant_type='nf4',
+            bnb_4bit_compute_dtype=torch.float16, bnb_4bit_use_double_quant=False,
+        ), device_map={'': 0},
+    )
     rows = sample_cases()
     batch_inputs = [
         tokenizer(tokenizer.apply_chat_template(
@@ -69,27 +74,41 @@ def main():
     recipe = {
         'source_commit': args.source_commit, 'hardware': properties.name, 'gpu_memory_bytes': properties.total_memory,
         'torch': str(torch.__version__), 'transformers': transformers.__version__, 'peft': peft.__version__,
-        'cuda': torch.version.cuda, 'base_model': BASE, 'base_revision': BASE_REV, 'adapter_hub_revision': HUB_REV,
+        'cuda': torch.version.cuda, 'bitsandbytes': bitsandbytes.__version__,
+        'base_model': BASE, 'base_revision': BASE_REV, 'adapter_hub_revision': HUB_REV,
         'adapter_sha256': hashes, 'holdout_sha256': frozen['sha256'], 'sample_sha256': digest(rows),
         'sample_seed': SAMPLE_SEED, 'sample_case_ids': [r['id'] for r in rows], 'models': MODELS,
         'sample_design': '25 actionable and 25 escalation cases sampled without replacement, in frozen order',
         'prompt': system, 'batch_size': 1, 'max_new_tokens': final['max_new_tokens'], 'decoding': final['decoding'],
-        'quantization': 'none', 'base_dtype': 'float16', 'warmup_requests_per_model': 3,
+        'quantization': {'weights': 'NF4', 'compute_dtype': 'float16', 'double_quantization': False},
+        'warmup_requests_per_model': 3,
         'requests_per_case_per_model': 1, 'timing': 'wall clock around generate with CUDA synchronization',
         'excluded_from_timing': ['model loading', 'tokenization', 'host-to-device inputs', 'decoding to text', 'dispatch'],
+        'first_token_timing': 'first generated token appended; one explicit CUDA synchronization at that boundary',
         'percentile_method': 'nearest rank', 'token_count': 'generated sequence length including EOS if generated',
     }
     report = {'recipe': recipe, 'complete': False, 'runs': {}}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     write_report(args.output, report)
 
+    class FirstTokenTimer(transformers.StoppingCriteria):
+        seconds = None
+
+        def __call__(self, input_ids, scores, **kwargs):
+            if self.seconds is None:
+                torch.cuda.synchronize()
+                self.seconds = time.perf_counter() - self.start
+            return False
+
     def generate(model, inputs):
+        first = FirstTokenTimer()
         torch.cuda.synchronize()
-        start = time.perf_counter()
+        first.start = time.perf_counter()
         with torch.inference_mode():
-            tokens = model.generate(**inputs, do_sample=False, max_new_tokens=final['max_new_tokens'])
+            tokens = model.generate(**inputs, do_sample=False, max_new_tokens=final['max_new_tokens'],
+                                    stopping_criteria=transformers.StoppingCriteriaList([first]))
         torch.cuda.synchronize()
-        return time.perf_counter() - start, tokens.shape[1] - inputs.input_ids.shape[1]
+        return time.perf_counter() - first.start, tokens.shape[1] - inputs.input_ids.shape[1], first.seconds
 
     for name in MODELS:
         model = base if name == 'base' else peft.PeftModel.from_pretrained(base, paths[name])
@@ -99,12 +118,15 @@ def main():
             generate(model, inputs)
         requests = []
         for row, inputs in zip(rows, batch_inputs, strict=True):
-            seconds, tokens = generate(model, inputs)
+            seconds, tokens, first_token = generate(model, inputs)
             requests.append({'id': row['id'], 'seconds': seconds, 'tokens': tokens,
-                             'prompt_tokens': inputs.input_ids.shape[1]})
+                             'prompt_tokens': inputs.input_ids.shape[1], 'first_token_seconds': first_token})
             if len(requests) % 10 == 0:
                 print(f'{name} {len(requests)}/{len(rows)}', flush=True)
+        ttft = [r['first_token_seconds'] for r in requests]
         report['runs'][name] = {**latency_summary(requests), 'adapter_dtypes': adapter_dtypes,
+                                'p50_first_token_seconds': percentile(ttft, .50),
+                                'p95_first_token_seconds': percentile(ttft, .95),
                                 'total_generated_tokens': sum(r['tokens'] for r in requests)}
         if name != 'base':
             base = model.unload()
