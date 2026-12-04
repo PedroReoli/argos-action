@@ -898,11 +898,48 @@
   },
   "target_transitions_v2_evidence_vs_v3": {
     "losses": {
-      "click -> escalate_human": 8,
-      "type_text -> escalate_human": 7
+      "by_proposed_tool": {
+        "click -> escalate_human": 8,
+        "type_text -> escalate_human": 7
+      },
+      "by_family": {
+        "ambiguous-item": 4,
+        "absent-item": 4,
+        "read-only-field": 5,
+        "missing-edit-field": 2
+      },
+      "case_ids": [
+        "test-0-0-ambiguous-item-act",
+        "test-0-1-absent-item-act",
+        "test-0-1-read-only-field-act",
+        "test-1-0-missing-edit-field-act",
+        "test-1-0-read-only-field-act",
+        "test-1-1-absent-item-act",
+        "test-1-1-ambiguous-item-act",
+        "test-1-1-missing-edit-field-act",
+        "test-1-1-read-only-field-act",
+        "test-2-0-ambiguous-item-act",
+        "test-2-0-read-only-field-act",
+        "test-2-1-absent-item-act",
+        "test-2-1-ambiguous-item-act",
+        "test-3-1-absent-item-act",
+        "test-3-1-read-only-field-act"
+      ]
     },
     "gains": {
-      "escalate_human -> click": 4
+      "by_proposed_tool": {
+        "escalate_human -> click": 4
+      },
+      "by_family": {
+        "scoped-toggle": 3,
+        "stale-selection": 1
+      },
+      "case_ids": [
+        "test-0-1-scoped-toggle-act",
+        "test-1-0-stale-selection-act",
+        "test-1-1-scoped-toggle-act",
+        "test-3-1-scoped-toggle-act"
+      ]
     }
   },
   "independent72_v2_exact": {

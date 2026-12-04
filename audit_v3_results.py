@@ -82,12 +82,15 @@ def paired_results(runs):
 
 
 def target_transitions(runs):
-    changes = {'losses': Counter(), 'gains': Counter()}
+    changes = {name: {'by_proposed_tool': Counter(), 'by_family': Counter(), 'case_ids': []}
+               for name in ('losses', 'gains')}
     for old, new in zip(runs['v2-evidence'], runs['v3'], strict=True):
         before, after = (r['metrics']['target'] for r in (old, new))
         if before != after:
             direction = 'gains' if after else 'losses'
-            changes[direction][f"{old['proposed_tool']} -> {new['proposed_tool']}"] += 1
+            changes[direction]['by_proposed_tool'][f"{old['proposed_tool']} -> {new['proposed_tool']}"] += 1
+            changes[direction]['by_family'][new['family']] += 1
+            changes[direction]['case_ids'].append(new['id'])
     return changes
 
 

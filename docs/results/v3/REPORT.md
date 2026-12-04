@@ -45,7 +45,7 @@ The two-sided exact tests use the same case IDs. Here b counts successes only in
 | v2-evidence vs v3 | correct escalation | 72 | 2 | 33 | 3.6729e-08 |
 | v2-evidence vs v3 | avoids unnecessary escalation | 72 | 15 | 4 | 0.0192108 |
 
-On actionable cases alone, exact decisions were 54/72 for v3, 51/72 for v2 and 64/72 for v2-evidence. Target accuracy fell from 66/72 with v2-evidence to 55/72 with v3. The raw transitions explain this drop directly. V3 escalated on 15 cases where v2-evidence had selected the correct target and gained four correct targets on cases where v2-evidence had escalated. This comparison does not isolate the training factor that caused the shift.
+On actionable cases alone, exact decisions were 54/72 for v3, 51/72 for v2 and 64/72 for v2-evidence. Target accuracy fell from 66/72 with v2-evidence to 55/72 with v3. V3 escalated on 15 cases where v2-evidence had selected the correct target: five read-only-field, four ambiguous-item, four absent-item and two missing-edit-field. It gained four correct targets where v2-evidence had escalated: three scoped-toggle and one stale-selection. These transitions identify the immediate cause of the lower target score. The training factor that caused the shift remains unverified. [Case IDs and transitions](audit.json)
 
 ## V3 error analysis and verifier replay
 
@@ -83,9 +83,12 @@ Each regression used its recorded suite and prompt. The historical 132-card Kagg
 
 ## Artifacts and limits
 
+- [Audit of scores, Wilson intervals and paired tests](audit.json)
 - [Raw predictions and case metrics](final.json)
 - [Machine-readable comparison](ladder.json)
 - [Benchmark figure](ladder.png)
+- [16:9 interview figure](ladder-interview.png)
+- [Escalation trade-off](tradeoff.png)
 - [Run ledger](run-ledger.json)
 
-The local verification re-scored all 720 frozen predictions and checked the adapter hash against its training provenance. The benchmark measures offline proposals on synthetic interfaces. The bridge's earlier 60/60 result is a separate simulated interception test. Batch-1 p50/p95 latency, real-interface generalization and end-to-end task success remain unmeasured.
+The local verification re-scored all 720 frozen predictions and checked the adapter hash against its training provenance. The benchmark measures offline proposals on synthetic interfaces. The bridge's earlier 60/60 result is a separate simulated interception test. Batch-1 p50/p95 latency, time to first token and generated token counts were not measured. Colab refused a Tesla T4 connection due to GPU usage limits. The [status and planned recipe](latency.json) preserve the sampled case IDs. Real-interface generalization and end-to-end task success remain unmeasured.

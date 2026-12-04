@@ -10,7 +10,8 @@ from benchmark_argos import score
 from evaluate_v3_suite import MODELS, proposed_tool, summarize, write_report
 
 ROOT = Path(__file__).resolve().parent
-AXES = ('schema', 'tool', 'target', 'action', 'escalation_recall', 'unnecessary_escalation')
+PLOT_MODELS = {'v1': 'v1', 'v2': 'v2', 'v2-evidence': 'v2-evidence', 'v3': 'v3'}
+PLOT_COLORS = ('#aebbc8', '#7a93ab', '#527691', '#126e83')
 
 
 def archived(output):
@@ -59,32 +60,92 @@ def final_report(path, output):
         performance = {key: value for key, value in run['latency'].items() if key != 'requests'} if run['latency'] else None
         ladder['checkpoints'][name] = {'status': 'measured', 'metrics': run['metrics'], 'gate': run['gate'], 'latency': performance}
     write_report(output / 'ladder.json', ladder)
+    plot_ladder(ladder, output)
 
+
+def plot_ladder(ladder, output):
     import matplotlib.pyplot as plt
 
-    fig, axes = plt.subplots(2, 4, figsize=(19, 8), layout='constrained')
-    display = ('Base', 'v1', 'v2', 'v2 evid.', 'v3')
-    plots = axes.flatten()
-    for label, axis in zip(AXES, plots, strict=False):
-        points = [item['metrics'][label] for item in ladder['checkpoints'].values()]
-        values = [100 * p['hits'] / p['total'] for p in points]
-        bounds = [[max(0, value - 100 * p['wilson_95'][0]) for value, p in zip(values, points, strict=True)],
-                  [max(0, 100 * p['wilson_95'][1] - value) for value, p in zip(values, points, strict=True)]]
-        bars = axis.bar(display, values, yerr=bounds, capsize=3, color='#166781')
-        axis.bar_label(bars, [f"{p['hits']}/{p['total']}" for p in points], fontsize=8)
-        axis.set(title=label.replace('_', ' ').capitalize(), ylabel='%', ylim=(0, 115))
-    for percentile, axis in zip(('p50', 'p95'), plots[6:], strict=True):
-        axis.set_title(f'Latency {percentile}')
-        timings = [(name, point['latency'][percentile + '_seconds'])
-                   for name, point in zip(display, ladder['checkpoints'].values(), strict=True) if point['latency']]
-        if timings:
-            axis.bar(*zip(*timings, strict=True), color='#166781')
-            axis.set_ylabel('seconds')
-        else:
-            axis.text(.5, .5, 'Not measured', ha='center', va='center', transform=axis.transAxes)
-            axis.set(xticks=[], yticks=[])
-    fig.suptitle('Argos-Action | Frozen synthetic v3 holdout')
-    fig.savefig(output / 'ladder.png', dpi=170)
+    limits = ladder['checkpoints']['v3']['gate']['thresholds']
+    minimum, maximum = limits['valid_escalations_min'], limits['unnecessary_escalations_max']
+    main_metrics = ('action', 'escalation_recall', 'unnecessary_escalation')
+    views = [
+        ('ladder.png', 'Argos-Action | Frozen benchmark',
+         (*main_metrics, 'schema', 'tool', 'target'),
+         ('Exact decision', 'Correct escalations', 'Unnecessary escalations\nLower is better',
+          'Valid schema', 'Correct tool', 'Correct target'), 'Min.', 'Max.',
+         'Counts on the same cases · Error bars show 95% Wilson intervals'),
+        ('ladder-interview.png', 'Argos-Action | Teste congelado',
+         main_metrics,
+         ('Decisão exata', 'Escalações corretas', 'Escalações indevidas\nMenor é melhor'), 'Mín.', 'Máx.',
+         'Contagens nos mesmos casos · Barras de erro mostram IC 95% de Wilson'),
+    ]
+    for filename, title, metrics, labels, min_label, max_label, footer in views:
+        complete = filename == 'ladder.png'
+        models = {'base': 'Base', **PLOT_MODELS} if complete else PLOT_MODELS
+        colors = ('#d4dde4', *PLOT_COLORS) if complete else PLOT_COLORS
+        measurements = [ladder['checkpoints'][model]['metrics'] for model in models]
+        fig, axes = plt.subplots(len(metrics) // 3, 3, figsize=(16, 9))
+        fig.subplots_adjust(left=.065, right=.975, top=.83 if complete else .78, bottom=.14 if complete else .19,
+                            wspace=.28, hspace=.52)
+        for axis, metric, heading in zip(axes.flat, metrics, labels, strict=True):
+            limit = {'escalation_recall': minimum, 'unnecessary_escalation': maximum}.get(metric)
+            points = [measurement[metric] for measurement in measurements]
+            totals = {point['total'] for point in points}
+            total, = totals
+            values = [point['hits'] for point in points]
+            lower = [max(0, p['hits'] - p['total'] * p['wilson_95'][0]) for p in points]
+            upper = [max(0, p['total'] * p['wilson_95'][1] - p['hits']) for p in points]
+            color = '#b44049' if metric == 'unnecessary_escalation' else PLOT_COLORS[-1]
+            bars = axis.bar(list(models.values()), values, width=.64,
+                            color=(*colors[:-1], color), yerr=[lower, upper], capsize=5,
+                            error_kw={'elinewidth': 1.4, 'zorder': 4})
+            axis.bar_label(bars, [f'{p["hits"]}/{total}' for p in points], padding=5, fontsize=13, weight='bold',
+                           bbox={'facecolor': 'white', 'edgecolor': 'none', 'pad': 1.2}, zorder=6)
+            if limit is not None:
+                label = min_label if metric == 'escalation_recall' else max_label
+                axis.axhline(limit, color='#27384e', linestyle='--', linewidth=1.6)
+                recall_panel = metric == 'escalation_recall'
+                axis.text(.02 if recall_panel else .98, limit + (2.3 if recall_panel else -1.1), f'{label} {limit}/{total}',
+                          transform=axis.get_yaxis_transform(), ha='left' if recall_panel else 'right', va='center', fontsize=12,
+                          bbox={'facecolor': 'white', 'edgecolor': 'none', 'pad': 2}, zorder=5)
+            top = max(p['total'] * p['wilson_95'][1] for p in points)
+            axis.set(title=heading, ylim=(0, max(limit or 0, top) + total * .1))
+            axis.title.set_fontsize(17)
+            axis.tick_params(axis='both', labelsize=13)
+            axis.grid(axis='y', color='#e2e7ed', linewidth=.8)
+            axis.set_axisbelow(True)
+            axis.spines[['top', 'right']].set_visible(False)
+        fig.suptitle(title, fontsize=25, fontweight='bold', y=.93)
+        fig.text(.5, .09, footer, ha='center', fontsize=14, color='#36465a')
+        fig.savefig(output / filename, dpi=160)
+        plt.close(fig)
+
+    fig, axis = plt.subplots(figsize=(16, 9), layout='constrained')
+    models = {'base': 'Base', **PLOT_MODELS}
+    colors = ('#8f9cac', *PLOT_COLORS)
+    for model, color in zip(models, colors, strict=True):
+        point = ladder['checkpoints'][model]['metrics']
+        x = point['escalation_recall']['hits']
+        y = point['unnecessary_escalation']['hits']
+        label = {'v1': (-10, 16), 'v2': (13, 8), 'base': (15, -9)}.get(model, (10, 10))
+        axis.scatter(x, y, color=color, s=165, edgecolor='white', linewidth=1, zorder=4)
+        axis.annotate(f'{models[model]} ({x}, {y})', (x, y), xytext=label, textcoords='offset points',
+                      ha='right' if model == 'v1' else 'left', fontsize=14)
+    axis.fill_between([minimum, 72], 0, maximum, color='#cbe9dc', alpha=.8)
+    axis.axvline(minimum, color='#27384e', linestyle='--', linewidth=1.6)
+    axis.axhline(maximum, color='#27384e', linestyle='--', linewidth=1.6)
+    axis.set(xlim=(0, 73), ylim=(0, 23), title='Argos-Action | Troca entre escalar e agir',
+             xlabel='Escalações corretas (de 72) · Mais é melhor',
+             ylabel='Escalações indevidas (de 72) · Menos é melhor')
+    axis.text(69, 3, 'Metas de\nescalação', fontsize=11, ha='center', va='center')
+    axis.title.set_fontsize(24)
+    axis.xaxis.label.set_fontsize(16)
+    axis.yaxis.label.set_fontsize(16)
+    axis.tick_params(labelsize=13)
+    axis.grid(color='#e2e7ed', linewidth=.8)
+    axis.set_axisbelow(True)
+    fig.savefig(output / 'tradeoff.png', dpi=160)
     plt.close(fig)
 
 
@@ -92,8 +153,11 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--final', type=Path)
+    p.add_argument('--plots-from-ladder', type=Path)
     args = p.parse_args()
-    if args.final:
+    if args.plots_from_ladder:
+        plot_ladder(json.loads(args.plots_from_ladder.read_text(encoding='utf-8')), args.output)
+    elif args.final:
         final_report(args.final, args.output)
     else:
         archived(args.output)
