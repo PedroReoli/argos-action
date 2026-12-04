@@ -161,6 +161,21 @@ Num produto de acesso remoto, o modelo propõe uma ação. O executor lê novame
 9. **O verificador resolveu?** O replay recuperou 12 bloqueios e chegou a 70/72 escalações corretas. Os 17 pedidos indevidos e as duas perdas por seleção desatualizada continuam visíveis.
 10. **Já rodaria isso em produção?** Primeiro mediria generalização, segurança do executor e sucesso ponta a ponta em interfaces reais. O resultado publicado mede propostas sintéticas offline.
 
+## v3.1: generalização
+
+O teste OOD usou 120 casos com duas representações inéditas e 24 escalações obrigatórias. A taxa de escalação indevida é a métrica primária.
+
+| Modelo | Decisão exata | Recall de escalação | Escalação indevida | Critério |
+| --- | ---: | ---: | ---: | --- |
+| Base | 22/120 [12,43–26,20] | 0/24 [0,00–13,80] | 2/96 [0,57–7,28] | reprovou |
+| LoRA v2 | 33/120 [20,30–36,09] | 5/24 [9,24–40,47] | 6/96 [2,90–12,97] | reprovou |
+| LoRA v2-evidence | 40/120 [25,53–42,17] | 23/24 [79,76–99,26] | 73/96 [66,61–83,47] | reprovou |
+| LoRA v3 | 53/120 [35,60–53,10] | 21/24 [69,00–95,66] | 54/96 [46,28–65,74] | reprovou |
+| V3 + limiar | 54/120 [36,39–53,92] | 20/24 [64,15–93,32] | 51/96 [43,22–62,79] | reprovou |
+| v3 + verificador (replay) | 56/120 [37,98–55,56] | 24/24 [86,20–100,00] | 54/96 [46,28–65,74] | reprovou |
+
+As faixas são intervalos de Wilson de 95%. Nenhum limiar respeitou o teto de 5/72 indevidas no desenvolvimento. A regra alternativa escolheu o ponto **acima de todos os scores**, que não adiciona escalações pelo limiar. No OOD, esse ponto fez 51/96 indevidas, acima do máximo de 7/96. O [relatório](results/v31/REPORT.md) inclui McNemar, a [curva de calibração](results/v31/calibration-dev.png), o [gráfico OOD × congelado](results/v31/ood-vs-frozen.png) e o replay. Sucesso ponta a ponta em aplicativo real segue sem medição.
+
 ## Índice de evidências
 
 - [Predições congeladas](results/v3/final.json) · [Auditoria e diferenças pareadas](results/v3/audit.json) · [Escada em JSON](results/v3/ladder.json)

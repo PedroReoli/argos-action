@@ -87,7 +87,7 @@ def make_plots(ood, historical, dev, old, output):
 
     models = ('base', 'v2', 'v2-evidence', 'v3', 'v3-calibrated')
     props = {'action': 'Decisões exatas', 'escalation_recall': 'Escalações corretas',
-             'unnecessary_escalation': 'Escalações indevidas · menor é melhor'}
+             'unnecessary_escalation': 'Escalações indevidas\nMenor é melhor'}
     fig, axes = plt.subplots(1, 3, figsize=(16, 9))
     fig.subplots_adjust(left=.06, right=.985, top=.78, bottom=.23, wspace=.23)
     for ax, (metric, heading) in zip(axes, props.items(), strict=True):
@@ -147,8 +147,12 @@ def main(args):
         calibrated = report['runs']['v3-calibrated']
         assert calibrated['cases'] == apply_threshold(v3, report['threshold'])
         assert report['comparisons']['v3_vs_calibrated'] == paired(v3, calibrated['cases'])
+    original_colab = ood['recipe']['source_commit'] == '6a7b00f0bc679317fb9e91f04d81039a7f294c92'
     for baseline in ('v2', 'v2-evidence'):
-        assert ood['comparisons'][f'v3_vs_{baseline}'] == paired(ood['runs'][baseline]['cases'], ood['runs']['v3']['cases'])
+        left, right = (ood['runs'][name]['cases'] for name in (baseline, 'v3'))
+        # The initial Colab evaluator stored v3 first in comparisons against a baseline.
+        expected = paired(right, left) if original_colab else paired(left, right)
+        assert ood['comparisons'][f'v3_vs_{baseline}'] == expected
     replay = verifier_replay(ood['runs']['v3']['cases'])
     write_report(args.output / 'verifier-replay.json', replay)
     for stage, report in (('dev', dev), ('ood', ood), ('old', old)):

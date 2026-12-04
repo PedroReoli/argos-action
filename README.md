@@ -43,6 +43,12 @@ A atualização **v3-pro** acrescenta a medição de latência na T4 com o mesmo
 
 ![Slide comparando decisão exata, escalação correta e escalação indevida](docs/results/v3/ladder-interview.png)
 
+## Generalização v3.1
+
+O teste OOD usou duas novas representações de árvore e 120 casos sintéticos. A v3 teve 53/120 decisões exatas, 21/24 escalações corretas e 54/96 indevidas. O [relatório de generalização](docs/results/v31/REPORT.md) mostra a calibração e o replay do verificador em linhas separadas.
+
+![Comparação do teste congelado com o OOD](docs/results/v31/ood-vs-frozen.png)
+
 ## Independent evaluation after full v2 training
 
 The T4 run trained the v2 adapter on 1,700 rows for 321 optimizer updates. All three checkpoints used the same explicit prompt and 72 synthetic cases across 12 families. See the [validation protocol](docs/V2_VALIDATION.md) and [raw responses and provenance](docs/results/argos-v2-colab.json).
