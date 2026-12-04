@@ -1,0 +1,67 @@
+{
+  "sources": {
+    "prior-generators": 2696,
+    "v3/train": 576,
+    "v31/train": 360,
+    "v3/dev": 72,
+    "v31/dev": 90,
+    "v3/test": 144,
+    "v31/test": 120,
+    "kaggle/train.jsonl": 1700,
+    "kaggle/test.jsonl": 300,
+    "kaggle/holdout_v2.jsonl": 132,
+    "c657c987e4e4a8b72da6a98f623c60a79896aed1:data/train.jsonl": 1700,
+    "9155aabbde612308939583a3bf9f95c4171f8ded:data/train.jsonl": 1700,
+    "a8adbdd0a9bf95dc04fc6eebeb22883f6ad9d380:data/train.jsonl": 1700,
+    "c657c987e4e4a8b72da6a98f623c60a79896aed1:data/test.jsonl": 300,
+    "9155aabbde612308939583a3bf9f95c4171f8ded:data/test.jsonl": 300,
+    "a8adbdd0a9bf95dc04fc6eebeb22883f6ad9d380:data/test.jsonl": 300
+  },
+  "splits": {
+    "train": {
+      "sha256": "f4e85a810fd001f5dbae30346415f8c510f76ee56cec9aa8f5bedb69e25adb16",
+      "rows": 360,
+      "stops": 72,
+      "factorial_cells": 120,
+      "id_overlap": 0,
+      "role_sequence_overlap": 0,
+      "label_trigrams": {
+        "new_normalized_labels": 614,
+        "prior_normalized_labels": 1127,
+        "exact_normalized_matches": 0,
+        "max_trigram_jaccard": 0.297297,
+        "at_or_above_0_80": 0
+      }
+    },
+    "dev": {
+      "sha256": "b93bfcb7132cc39e0b4f78f09f236c83e4e9934519438161c3a805d9bea21fea",
+      "rows": 120,
+      "stops": 24,
+      "factorial_cells": 120,
+      "id_overlap": 0,
+      "role_sequence_overlap": 0,
+      "label_trigrams": {
+        "new_normalized_labels": 330,
+        "prior_normalized_labels": 1741,
+        "exact_normalized_matches": 0,
+        "max_trigram_jaccard": 0.5,
+        "at_or_above_0_80": 0
+      }
+    },
+    "test": {
+      "sha256": "791e3ba51685f228f63536fcdf6564ffdc6da084296df23a47b6af27f16b9c17",
+      "rows": 120,
+      "stops": 24,
+      "factorial_cells": 120,
+      "id_overlap": 0,
+      "role_sequence_overlap": 0,
+      "label_trigrams": {
+        "new_normalized_labels": 273,
+        "prior_normalized_labels": 2071,
+        "exact_normalized_matches": 0,
+        "max_trigram_jaccard": 0.666667,
+        "at_or_above_0_80": 0
+      }
+    }
+  }
+}
