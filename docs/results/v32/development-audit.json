@@ -1,0 +1,13 @@
+{
+  "split": "dev",
+  "n": 120,
+  "target_identified_by_annotation_suffix": 120,
+  "verifier_only": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.15",
+    "samples": 7200,
+    "p50_ms": 0.0075,
+    "p95_ms": 0.0151,
+    "scope": "local development click probes, prepared inputs, no model"
+  }
+}

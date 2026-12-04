@@ -183,6 +183,10 @@ Dentro de cada família, os casos que exigem escalação ficaram concentrados em
 
 ## Índice de evidências
 
+### v3.2 — auditoria antes da avaliação ao vivo
+
+O protocolo passou a avaliar o sistema completo ao vivo. No desenvolvimento, uma pista no nome de uma anotação permitiu identificar o alvo em 120/120 casos. O teste foi preservado e o resultado final do sistema permanece não medido. [Relatório v3.2](results/v32/REPORT.md) · [Protocolo](V32_PROTOCOL.md) · [Manifesto congelado](../data/metadata/v32-manifest.json)
+
 - [Predições congeladas](results/v3/final.json) · [Auditoria e diferenças pareadas](results/v3/audit.json) · [Escada em JSON](results/v3/ladder.json)
 - [Desenvolvimento](results/v3/development.json) · [Registro das rodadas](results/v3/run-ledger.json) · [Regressões](results/v3/regressions.json)
 - [Agregados dos 132 cartões](results/v3/historical-132.json) · [Rerun histórico em T4](results/v3/baseline-rerun-colab.json) · [Baseline histórico](results/v3/baseline_ladder.json)
