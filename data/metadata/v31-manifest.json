@@ -1,0 +1,74 @@
+{
+  "version": "v3.1",
+  "seeds": {
+    "train": 31042,
+    "dev": 31043,
+    "test": 31044
+  },
+  "splits": {
+    "train": {
+      "sha256": "bf6db3ef110d3d4c09cfc4d07dc90d3747512e5e11c96be295f41121b9e5531c",
+      "rows": 360,
+      "stop": 72,
+      "families": {
+        "radio-choice": 60,
+        "segmented-view": 60,
+        "disclosure-panel": 60,
+        "inline-editor": 60,
+        "qualified-shortcut": 60,
+        "live-selection": 60
+      },
+      "syntaxes": {
+        "cluster-json": 360
+      }
+    },
+    "dev": {
+      "sha256": "809eee285400cec49ee63a560c5e8c58a5228e4aa313d2e802702ef9a3efa1c3",
+      "rows": 90,
+      "stop": 18,
+      "families": {
+        "radio-choice": 15,
+        "segmented-view": 15,
+        "disclosure-panel": 15,
+        "inline-editor": 15,
+        "qualified-shortcut": 15,
+        "live-selection": 15
+      },
+      "syntaxes": {
+        "dev-xml": 90
+      }
+    },
+    "test": {
+      "sha256": "e3725f582a0ec3a7f528a5f6b10a4f9d655a4e9e2499f16c28ac00a752e3ccc2",
+      "rows": 120,
+      "stop": 24,
+      "families": {
+        "radio-choice": 20,
+        "segmented-view": 20,
+        "disclosure-panel": 20,
+        "inline-editor": 20,
+        "qualified-shortcut": 20,
+        "live-selection": 20
+      },
+      "syntaxes": {
+        "nested-xml": 60,
+        "path-records": 60
+      }
+    }
+  },
+  "audit": {
+    "historical_rows": 3488,
+    "new_train_dev_rows": 450,
+    "goals_exact_overlap": 0,
+    "trees_exact_overlap": 0,
+    "normalized_prior_role_overlap": 0,
+    "normalized_shape_overlap_with_new_train_dev": 0,
+    "labels_vs_historical_and_new_train_dev": {
+      "new_normalized_labels": 30,
+      "prior_normalized_labels": 492,
+      "exact_normalized_matches": 0,
+      "max_trigram_jaccard": 0.638889,
+      "at_or_above_0_80": 0
+    }
+  }
+}
