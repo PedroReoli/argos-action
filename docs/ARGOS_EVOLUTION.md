@@ -173,6 +173,8 @@ O teste OOD usou 120 casos com duas representações inéditas e 24 escalações
 | LoRA v3 | 53/120 [35,60–53,10] | 21/24 [69,00–95,66] | 54/96 [46,28–65,74] | reprovou |
 | V3 + limiar | 54/120 [36,39–53,92] | 20/24 [64,15–93,32] | 51/96 [43,22–62,79] | reprovou |
 | v3 + verificador (replay) | 56/120 [37,98–55,56] | 24/24 [86,20–100,00] | 54/96 [46,28–65,74] | reprovou |
+| V3.1 seed 44 | 99/120 [74,72–88,26] | 5/24 [9,24–40,47] | 0/96 [0,00–3,85] | reprovou |
+| V3.1 + verificador (replay) | 117/120 [92,91–99,15] | 23/24 [79,76–99,26] | 0/96 [0,00–3,85] | passou |
 
 As faixas são intervalos de Wilson de 95%. Nenhum limiar respeitou o teto de 5/72 indevidas no desenvolvimento. A regra alternativa escolheu o ponto **acima de todos os scores**, que não adiciona escalações pelo limiar. No OOD, esse ponto fez 51/96 indevidas, acima do máximo de 7/96. O [relatório](results/v31/REPORT.md) inclui McNemar, a [curva de calibração](results/v31/calibration-dev.png), o [gráfico OOD × congelado](results/v31/ood-vs-frozen.png) e o replay. Sucesso ponta a ponta em aplicativo real segue sem medição.
 

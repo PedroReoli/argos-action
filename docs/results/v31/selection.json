@@ -1,0 +1,28 @@
+{
+  "name": "v31-seed44",
+  "development_sha256": "7ed45ff899ad5e780d46afb6f480e9640dcd3097a870e1a06fd7bad236cdd68f",
+  "adapter_sha256": "fff85c6f21d229fc3bf35b357a4a81d42904d60831c0b1307ca0dba4cd4f249a",
+  "ranks": {
+    "v31-seed42": [
+      0,
+      -13,
+      72,
+      0,
+      -42
+    ],
+    "v31-seed43": [
+      0,
+      -13,
+      72,
+      0,
+      -43
+    ],
+    "v31-seed44": [
+      0,
+      -11,
+      74,
+      0,
+      -44
+    ]
+  }
+}

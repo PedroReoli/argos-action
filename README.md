@@ -47,6 +47,8 @@ A atualização **v3-pro** acrescenta a medição de latência na T4 com o mesmo
 
 O teste OOD usou duas novas representações de árvore e 120 casos sintéticos. A v3 teve 53/120 decisões exatas, 21/24 escalações corretas e 54/96 indevidas. O [relatório de generalização](docs/results/v31/REPORT.md) mostra a calibração e o replay do verificador em linhas separadas.
 
+A continuação escolhida em desenvolvimento (seed 44) reprovou no critério OOD por perder escalações necessárias. Em replay offline, a combinação com o verificador passou nas três metas. A tabela completa e as comparações pareadas estão no relatório.
+
 ![Comparação do teste congelado com o OOD](docs/results/v31/ood-vs-frozen.png)
 
 ## Independent evaluation after full v2 training
