@@ -1,4 +1,4 @@
-# Argos-Action-1.5B da base à v3.1
+# Argos-Action-1.5B da base à v3.3
 
 1. Eu queria saber até onde um modelo de 1,5 bilhão de parâmetros conseguiria propor uma ação de interface usando só o objetivo e a árvore de acessibilidade.
 2. Usei o Qwen2.5 como referência e treinei a LoRA v1 para aprender o contrato de saída. O resultado histórico de formato expôs a necessidade de medir a decisão.
@@ -191,7 +191,7 @@ O protocolo passou a avaliar o sistema completo ao vivo. No desenvolvimento, uma
 
 ### v3.3 — ciclo confirmatório
 
-IDs, anotações, nomes e ordem têm fluxos aleatórios independentes. Antes do congelamento, seis sondas sem acesso ao objetivo ficaram dentro dos limites pré-registrados no desenvolvimento e numa amostra separada. O maior acerto de alvo nessa amostra foi 65/120 e o teto era 72/120. O veredito do sistema depende da avaliação única ao vivo. [Protocolo](V33_PROTOCOL.md) · [Medições e estado do treino](results/v33/REPORT.md)
+IDs, anotações, nomes e ordem têm fluxos aleatórios independentes. Antes do congelamento, seis sondas sem acesso ao objetivo ficaram dentro dos limites pré-registrados no desenvolvimento e numa amostra separada. O maior acerto de alvo nessa amostra foi 65/120 e o teto era 72/120. O sistema reprovou ao interromper 29/96 casos acionáveis (máximo 7). Recuperou 21/24 paradas obrigatórias, frente a 7/24 do modelo isolado. [Gráfico confirmatório](results/v33/confirmatory.png). [Protocolo](V33_PROTOCOL.md) · [Medições e estado do treino](results/v33/REPORT.md)
 
 - [Predições congeladas](results/v3/final.json) · [Auditoria e diferenças pareadas](results/v3/audit.json) · [Escada em JSON](results/v3/ladder.json)
 - [Desenvolvimento](results/v3/development.json) · [Registro das rodadas](results/v3/run-ledger.json) · [Regressões](results/v3/regressions.json)

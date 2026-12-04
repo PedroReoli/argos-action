@@ -1,5 +1,7 @@
 # 👁️ Argos-Action v2.0: Small Language Model Policy & Deterministic MCP Safety Gateway for Computer Use
 
+**v3.3 confirmatory evaluation.** The live model with its deterministic verifier stopped on 21/24 required cases and 29/96 actionable cases. The preregistered maximum was 7 unnecessary stops. The system and isolated model both failed. [Report and confidence intervals](docs/results/v33/REPORT.md) · [Version comparison](docs/ARGOS_EVOLUTION.md)
+
 [![Dataset on HF](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset%20v2.0-blue)](https://huggingface.co/datasets/pedroreoli/argos-computer-use-mcp)
 [![Model on HF](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Model%20(LoRA)-orange)](https://huggingface.co/pedroreoli/argos-action-1.5b)
 [![Space Playground](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Protocol%20Playground-purple)](https://huggingface.co/spaces/pedroreoli/argos-action-demo)

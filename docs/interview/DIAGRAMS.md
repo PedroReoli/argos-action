@@ -50,7 +50,7 @@ flowchart TD
  E -. mesmo adaptador .-> L[v3-pro · latência T4]
  E --> F[v3.1 · transferência e replay]
  F --> G[v3.2 · pista detectada e ciclo interrompido]
- G --> H[v3.3 · gerador cego e verificação ao vivo prevista]
+ G --> H[v3.3 · gerador cego e reprovação ao vivo no simulador]
 ```
 
 As setas contam a história da pesquisa. A continuação de treino da v3.3 parte da LoRA v3. Para o slide de desempenho, abra a [escada do teste congelado](../results/v3/ladder-interview.png). Para discutir transferência, abra [OOD e congelado](../results/v31/ood-vs-frozen.png). Leia os denominadores de cada suíte antes de comparar alturas. [docs/results/v3/REPORT.md @ f25d884](https://github.com/PedroReoli/argos-action/blob/f25d884ce586390a742729cc79e6af52abb91200/docs/results/v3/REPORT.md) [docs/results/v31/REPORT.md @ f25d884](https://github.com/PedroReoli/argos-action/blob/f25d884ce586390a742729cc79e6af52abb91200/docs/results/v31/REPORT.md) [docs/V33_PROTOCOL.md @ f25d884](https://github.com/PedroReoli/argos-action/blob/f25d884ce586390a742729cc79e6af52abb91200/docs/V33_PROTOCOL.md)
