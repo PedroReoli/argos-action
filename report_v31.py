@@ -82,18 +82,27 @@ def verify_report(report, stage, expected):
             raise ValueError(f'Archived {stage} scores for {name} differ from replay')
 
 
-def make_plots(ood, historical, dev, old, output):
+def make_plots(ood, historical, dev, old, output, candidate=None):
     import matplotlib.pyplot as plt
 
     models = ('base', 'v2', 'v2-evidence', 'v3', 'v3-calibrated')
+    captions = ('Base', 'v2', 'v2-evid.', 'v3', 'v3 + limiar')
+    old_runs = {**historical, 'v3-calibrated': old['runs']['v3-calibrated']}
+    ood_runs = ood['runs'].copy()
+    if candidate is not None:
+        winner = candidate['selection']['name']
+        models += (winner,)
+        captions += ('v3.1',)
+        old_runs[winner] = candidate['old']['runs'][winner]
+        ood_runs[winner] = candidate['ood']['runs'][winner]
     props = {'action': 'Decisões exatas', 'escalation_recall': 'Escalações corretas',
              'unnecessary_escalation': 'Escalações indevidas\nMenor é melhor'}
     fig, axes = plt.subplots(1, 3, figsize=(16, 9))
     fig.subplots_adjust(left=.06, right=.985, top=.78, bottom=.23, wspace=.23)
     for ax, (metric, heading) in zip(axes, props.items(), strict=True):
         for caption, runs, offset, color in (
-            ('Congelado v3', {**historical, 'v3-calibrated': old['runs']['v3-calibrated']}, -.19, '#7891a8'),
-            ('OOD v3.1', ood['runs'], .19, '#126e83'),
+            ('Teste antigo', old_runs, -.19, '#7891a8'),
+            ('OOD v3.1', ood_runs, .19, '#126e83'),
         ):
             points = [runs[name]['metrics'][metric] for name in models]
             values = [100 * p['hits'] / p['total'] for p in points]
@@ -102,7 +111,7 @@ def make_plots(ood, historical, dev, old, output):
             ax.bar([i+offset for i in range(len(models))], values, width=.35, color=color,
                    yerr=errors, capsize=3, label=caption)
         ax.set_title(heading, fontsize=17)
-        ax.set_xticks(range(len(models)), ('Base', 'v2', 'v2-evid.', 'v3', 'v3 + limiar'), rotation=24)
+        ax.set_xticks(range(len(models)), captions, rotation=24)
         ax.set_ylabel('% dos casos elegíveis')
         ax.set_ylim(0, 109)
         ax.grid(axis='y', alpha=.25)
@@ -110,7 +119,9 @@ def make_plots(ood, historical, dev, old, output):
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc='lower center', bbox_to_anchor=(.5, .11), ncol=2, fontsize=13, frameon=False)
     fig.suptitle('Argos-Action | Generalização fora do treino', fontsize=24, fontweight='bold', y=.92)
-    fig.text(.5, .055, 'IC 95% Wilson · v3 + limiar no teste antigo é uma análise pós-hoc',
+    note = 'v3 + limiar e v3.1 no teste antigo são análises pós-hoc' if candidate else (
+        'v3 + limiar no teste antigo é uma análise pós-hoc')
+    fig.text(.5, .055, f'IC 95% Wilson · {note}',
              ha='center', fontsize=13)
     fig.savefig(output / 'ood-vs-frozen.png', dpi=160)
     plt.close(fig)
