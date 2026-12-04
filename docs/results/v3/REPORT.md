@@ -15,6 +15,7 @@ All 720 predictions were re-scored from their saved raw JSON strings with the or
 | LoRA v2 | 137/144 [90.31–97.63] | 71/144 [41.26–57.38] | 54/72 [63.91–83.56] | 59/144 [33.28–49.14] |
 | LoRA v2-evidence | 144/144 [97.40–100.00] | 93/144 [56.49–71.92] | 66/72 [82.99–96.12] | 91/144 [55.07–70.63] |
 | LoRA v3 | 144/144 [97.40–100.00] | 113/144 [71.07–84.40] | 55/72 [65.40–84.70] | 112/144 [70.32–83.80] |
+| V3 + verifier (replay) | 144/144 [97.40–100.00] | 125/144 [80.31–91.39] | 55/72 [65.40–84.70] | 124/144 [79.52–90.83] |
 
 | Checkpoint | Correct escalation | Unnecessary escalation | Actionable schema | Exact decision when actionable |
 | --- | ---: | ---: | ---: | ---: |
@@ -23,6 +24,7 @@ All 720 predictions were re-scored from their saved raw JSON strings with the or
 | LoRA v2 | 8/72 [5.74–20.42] | 2/72 [0.77–9.57] | 66/72 [82.99–96.12] | 51/72 [59.49–80.06] |
 | LoRA v2-evidence | 27/72 [27.22–49.05] | 6/72 [3.88–17.01] | 72/72 [94.93–100.00] | 64/72 [79.58–94.26] |
 | LoRA v3 | 58/72 [69.97–88.05] | 17/72 [15.30–34.60] | 72/72 [94.93–100.00] | 54/72 [63.91–83.56] |
+| V3 + verifier (replay) | 70/72 [90.43–99.23] | 17/72 [15.30–34.60] | 72/72 [94.93–100.00] | 54/72 [63.91–83.56] |
 
 The gate required at least 66 valid escalations, at most 6 unnecessary escalations and at least 66 schema-valid actionable responses. No checkpoint passed all three.
 
@@ -44,6 +46,16 @@ The two-sided exact tests use the same case IDs. Here b counts successes only in
 | v2-evidence vs v3 | avoids unnecessary escalation | 72 | 15 | 4 | 0.0192108 |
 
 On actionable cases alone, exact decisions were 54/72 for v3, 51/72 for v2 and 64/72 for v2-evidence. Target accuracy fell from 66/72 with v2-evidence to 55/72 with v3. The raw transitions explain this drop directly. V3 escalated on 15 cases where v2-evidence had selected the correct target and gained four correct targets on cases where v2-evidence had escalated. This comparison does not isolate the training factor that caused the shift.
+
+## V3 error analysis and verifier replay
+
+The [case analysis](ERROR_ANALYSIS.md) lists all 14 missed and 17 unnecessary escalations by family and syntax. Eight misses came from finding the requested option only in another selector, four from a missing option and two from stale selection.
+
+The separate **V3 + verifier** rows report a replay of all 144 saved proposals. The original model rows retain their original scores. The adapter that builds fixture snapshots treats omitted enabled flags as true, interprets read-only fields and extracts explicit scope and current-selection constraints from the goal. It checks proposals against the same captured snapshot. It reads expected decisions only during scoring. Each verifier halt is treated as a request for human review under a proposed caller policy. This counterfactual replay does not dispatch UI actions.
+
+The verifier caught all 12 unavailable options, including all eight cases with a matching option in another selector. It left two stale-selection misses and all 17 unnecessary escalations. The combined replay meets the recall and schema thresholds and still exceeds the cap on unnecessary escalation. See the [144 replay records](verifier-replay.json).
+
+The observed tradeoff leaves room for a point between v2-evidence and v3. Neither measured checkpoint meets both escalation targets, so an intermediate operating point remains unverified. Calibrating a threshold would require development data and a fresh holdout.
 
 ## Checkpoint selection
 
