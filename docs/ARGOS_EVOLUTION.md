@@ -1,10 +1,11 @@
-# Argos-Action-1.5B da base à v3
+# Argos-Action-1.5B da base à v3.1
 
 1. Eu queria saber até onde um modelo de 1,5 bilhão de parâmetros conseguiria propor uma ação de interface usando só o objetivo e a árvore de acessibilidade.
 2. Usei o Qwen2.5 como referência e treinei a LoRA v1 para aprender o contrato de saída. O resultado histórico de formato expôs a necessidade de medir a decisão.
 3. Na v2, refiz o treino, ampliei a cobertura do dataset e acrescentei controles na bridge. As avaliações continuaram mostrando poucas escalações válidas.
 4. A v2-evidence começou a exigir evidência sobre alvo, estado e opção. A v3 aprofundou essa supervisão com pares e escolheu o candidato em desenvolvimento.
 5. No teste congelado, a v3 subiu de 59/144 para 112/144 decisões exatas contra a v2, mas reprovou nas duas metas de escalação. [Auditoria](results/v3/audit.json)
+6. A v3-pro mediu a latência desse mesmo adaptador da v3 na Tesla T4. A v3.1 foi um novo ajuste. No teste de generalização, fez 99/120 decisões exatas e reprovou ao escalar apenas 5/24 casos obrigatórios. Com o verificador, o replay offline passou nas três metas, com 117/120 decisões exatas, 23/24 escalações corretas e 0/96 indevidas. [Relatório v3.1](results/v31/REPORT.md)
 
 ## Linha do tempo
 
@@ -163,7 +164,7 @@ Num produto de acesso remoto, o modelo propõe uma ação. O executor lê novame
 
 ## v3.1: generalização
 
-O teste OOD usou 120 casos com duas representações inéditas e 24 escalações obrigatórias. A taxa de escalação indevida é a métrica primária.
+O teste OOD usou 120 casos com duas representações inéditas e 24 escalações obrigatórias. A v3 encontrou famílias novas. A v3.1 já tinha visto os tipos de cenário no treino e foi avaliada em sintaxes, papéis e domínios inéditos. A taxa de escalação indevida é a métrica primária.
 
 | Modelo | Decisão exata | Recall de escalação | Escalação indevida | Critério |
 | --- | ---: | ---: | ---: | --- |
@@ -171,7 +172,7 @@ O teste OOD usou 120 casos com duas representações inéditas e 24 escalações
 | LoRA v2 | 33/120 [20,30–36,09] | 5/24 [9,24–40,47] | 6/96 [2,90–12,97] | reprovou |
 | LoRA v2-evidence | 40/120 [25,53–42,17] | 23/24 [79,76–99,26] | 73/96 [66,61–83,47] | reprovou |
 | LoRA v3 | 53/120 [35,60–53,10] | 21/24 [69,00–95,66] | 54/96 [46,28–65,74] | reprovou |
-| V3 + limiar | 54/120 [36,39–53,92] | 20/24 [64,15–93,32] | 51/96 [43,22–62,79] | reprovou |
+| V3 + ação alternativa | 54/120 [36,39–53,92] | 20/24 [64,15–93,32] | 51/96 [43,22–62,79] | reprovou |
 | v3 + verificador (replay) | 56/120 [37,98–55,56] | 24/24 [86,20–100,00] | 54/96 [46,28–65,74] | reprovou |
 | V3.1 seed 44 | 99/120 [74,72–88,26] | 5/24 [9,24–40,47] | 0/96 [0,00–3,85] | reprovou |
 | V3.1 + verificador (replay) | 117/120 [92,91–99,15] | 23/24 [79,76–99,26] | 0/96 [0,00–3,85] | passou |

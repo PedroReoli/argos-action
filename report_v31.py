@@ -86,7 +86,7 @@ def make_plots(ood, historical, dev, old, output, candidate=None):
     import matplotlib.pyplot as plt
 
     models = ('base', 'v2', 'v2-evidence', 'v3', 'v3-calibrated')
-    captions = ('Base', 'v2', 'v2-evid.', 'v3', 'v3 + limiar')
+    captions = ('Base', 'v2', 'v2-evid.', 'v3', 'v3 + ação\nalternativa')
     old_runs = {**historical, 'v3-calibrated': old['runs']['v3-calibrated']}
     ood_runs = ood['runs'].copy()
     if candidate is not None:
@@ -95,21 +95,34 @@ def make_plots(ood, historical, dev, old, output, candidate=None):
         captions += ('v3.1',)
         old_runs[winner] = candidate['old']['runs'][winner]
         ood_runs[winner] = candidate['ood']['runs'][winner]
+        models += ('v31-replay',)
+        captions += ('v3.1 +\nverificador',)
+        ood_runs['v31-replay'] = candidate['replay']['run']
     props = {'action': 'Decisões exatas', 'escalation_recall': 'Escalações corretas',
              'unnecessary_escalation': 'Escalações indevidas\nMenor é melhor'}
     fig, axes = plt.subplots(1, 3, figsize=(16, 9))
-    fig.subplots_adjust(left=.06, right=.985, top=.78, bottom=.23, wspace=.23)
+    fig.subplots_adjust(left=.06, right=.985, top=.78, bottom=.26, wspace=.23)
     for ax, (metric, heading) in zip(axes, props.items(), strict=True):
         for caption, runs, offset, color in (
             ('Teste antigo', old_runs, -.19, '#7891a8'),
             ('OOD v3.1', ood_runs, .19, '#126e83'),
         ):
-            points = [runs[name]['metrics'][metric] for name in models]
+            positions, points = [], []
+            for i, name in enumerate(models):
+                if name not in runs:
+                    ax.text(i + offset, 4, '—', color=color, ha='center', fontsize=11)
+                    continue
+                positions.append(i + offset)
+                points.append(runs[name]['metrics'][metric])
             values = [100 * p['hits'] / p['total'] for p in points]
             errors = [[max(0, v - p['wilson_95'][0] * 100) for v, p in zip(values, points, strict=True)],
                       [max(0, p['wilson_95'][1] * 100 - v) for v, p in zip(values, points, strict=True)]]
-            ax.bar([i+offset for i in range(len(models))], values, width=.35, color=color,
+            ax.bar(positions, values, width=.35, color=color,
                    yerr=errors, capsize=3, label=caption)
+            for x, value in zip(positions, values, strict=True):
+                if value == 0:
+                    ax.annotate('0', (x, 0), xytext=(0, -2), textcoords='offset points',
+                                color=color, ha='center', va='top', fontsize=9, annotation_clip=False)
         ax.set_title(heading, fontsize=17)
         ax.set_xticks(range(len(models)), captions, rotation=24)
         ax.set_ylabel('% dos casos elegíveis')
@@ -118,10 +131,11 @@ def make_plots(ood, historical, dev, old, output, candidate=None):
         ax.spines[['top', 'right']].set_visible(False)
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc='lower center', bbox_to_anchor=(.5, .11), ncol=2, fontsize=13, frameon=False)
-    fig.suptitle('Argos-Action | Generalização fora do treino', fontsize=24, fontweight='bold', y=.92)
-    note = 'v3 + limiar e v3.1 no teste antigo são análises pós-hoc' if candidate else (
-        'v3 + limiar no teste antigo é uma análise pós-hoc')
-    fig.text(.5, .055, f'IC 95% Wilson · {note}',
+    fig.suptitle('Argos-Action | Teste congelado e teste de generalização', fontsize=24, fontweight='bold', y=.92)
+    note = ('Teste antigo da v3.1 e da v3 + ação alternativa: pós-hoc. — Sem medição.\n'
+            'v3.1 + verificador: replay offline, passou nas três metas OOD.') if candidate else (
+                'Teste antigo da v3 + ação alternativa: pós-hoc.')
+    fig.text(.5, .045, f'IC 95% Wilson · {note}',
              ha='center', fontsize=13)
     fig.savefig(output / 'ood-vs-frozen.png', dpi=160)
     plt.close(fig)
@@ -168,7 +182,13 @@ def main(args):
     write_report(args.output / 'verifier-replay.json', replay)
     for stage, report in (('dev', dev), ('ood', ood), ('old', old)):
         write_report(args.output / f'{stage}.json', report)
-    make_plots(ood, historical['runs'], dev['calibration'], old, args.output)
+    candidate = None
+    if (args.input / 'selection.json').is_file():
+        candidate = {'selection': read(args.input / 'selection.json'),
+                     'old': read(args.input / 'candidate-old.json'),
+                     'ood': read(args.input / 'candidate-ood.json'),
+                     'replay': read(args.input / 'candidate-verifier-replay.json')}
+    make_plots(ood, historical['runs'], dev['calibration'], old, args.output, candidate)
 
 
 if __name__ == '__main__':
