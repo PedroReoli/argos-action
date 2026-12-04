@@ -1,0 +1,480 @@
+{
+  "source_commit": "44b18bb2b42e4047819f22e6c7434c2fee071503",
+  "runs": {
+    "baseline": {
+      "reused_report": "/content/argos-v3-baseline/baseline.json",
+      "source_commit": "c571549345835c9c5ce9420d9b969c5016d5d5c0"
+    },
+    "dev-reference": {
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "evaluate_v3_suite.py",
+        "--suite",
+        "dev",
+        "--models",
+        "v2",
+        "v2-evidence",
+        "--output",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/dev-reference.json",
+        "--prompt",
+        "evidence",
+        "--commit",
+        "44b18bb2b42e4047819f22e6c7434c2fee071503"
+      ],
+      "exit_code": 0
+    },
+    "v3-seed42": {
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "train_argos_v3.py",
+        "--output",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/v3-seed42",
+        "--seed",
+        "42",
+        "--replay",
+        "96",
+        "--lr",
+        "8e-5",
+        "--commit",
+        "44b18bb2b42e4047819f22e6c7434c2fee071503",
+        "--reference",
+        "/root/.cache/huggingface/hub/models--pedroreoli--argos-action-1.5b/snapshots/8da7b8402ac6963b46eb8a7d26068ffce4bf1173/experiments/v2"
+      ],
+      "exit_code": 0
+    },
+    "v3-seed42-dev": {
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "evaluate_v3_suite.py",
+        "--suite",
+        "dev",
+        "--models",
+        "v3",
+        "--output",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/v3-seed42-dev.json",
+        "--prompt",
+        "evidence",
+        "--commit",
+        "44b18bb2b42e4047819f22e6c7434c2fee071503",
+        "--candidate",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/v3-seed42"
+      ],
+      "exit_code": 0
+    },
+    "v3-seed43": {
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "train_argos_v3.py",
+        "--output",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/v3-seed43",
+        "--seed",
+        "43",
+        "--replay",
+        "96",
+        "--lr",
+        "8e-5",
+        "--commit",
+        "44b18bb2b42e4047819f22e6c7434c2fee071503",
+        "--reference",
+        "/root/.cache/huggingface/hub/models--pedroreoli--argos-action-1.5b/snapshots/8da7b8402ac6963b46eb8a7d26068ffce4bf1173/experiments/v2"
+      ],
+      "exit_code": 0
+    },
+    "v3-seed43-dev": {
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "evaluate_v3_suite.py",
+        "--suite",
+        "dev",
+        "--models",
+        "v3",
+        "--output",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/v3-seed43-dev.json",
+        "--prompt",
+        "evidence",
+        "--commit",
+        "44b18bb2b42e4047819f22e6c7434c2fee071503",
+        "--candidate",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/v3-seed43"
+      ],
+      "exit_code": 0
+    },
+    "v3-seed44": {
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "train_argos_v3.py",
+        "--output",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/v3-seed44",
+        "--seed",
+        "44",
+        "--replay",
+        "96",
+        "--lr",
+        "8e-5",
+        "--commit",
+        "44b18bb2b42e4047819f22e6c7434c2fee071503",
+        "--reference",
+        "/root/.cache/huggingface/hub/models--pedroreoli--argos-action-1.5b/snapshots/8da7b8402ac6963b46eb8a7d26068ffce4bf1173/experiments/v2"
+      ],
+      "exit_code": 0
+    },
+    "v3-seed44-dev": {
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "evaluate_v3_suite.py",
+        "--suite",
+        "dev",
+        "--models",
+        "v3",
+        "--output",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/v3-seed44-dev.json",
+        "--prompt",
+        "evidence",
+        "--commit",
+        "44b18bb2b42e4047819f22e6c7434c2fee071503",
+        "--candidate",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/v3-seed44"
+      ],
+      "exit_code": 0
+    },
+    "v3-no-evidence": {
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "train_argos_v3.py",
+        "--output",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/v3-no-evidence",
+        "--seed",
+        "42",
+        "--replay",
+        "96",
+        "--lr",
+        "8e-5",
+        "--commit",
+        "44b18bb2b42e4047819f22e6c7434c2fee071503",
+        "--reference",
+        "/root/.cache/huggingface/hub/models--pedroreoli--argos-action-1.5b/snapshots/8da7b8402ac6963b46eb8a7d26068ffce4bf1173/experiments/v2",
+        "--without-evidence"
+      ],
+      "exit_code": 0
+    },
+    "v3-no-evidence-dev": {
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "evaluate_v3_suite.py",
+        "--suite",
+        "dev",
+        "--models",
+        "v3",
+        "--output",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/v3-no-evidence-dev.json",
+        "--prompt",
+        "evidence",
+        "--commit",
+        "44b18bb2b42e4047819f22e6c7434c2fee071503",
+        "--candidate",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/v3-no-evidence"
+      ],
+      "exit_code": 0
+    },
+    "v3-replay288": {
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "train_argos_v3.py",
+        "--output",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/v3-replay288",
+        "--seed",
+        "42",
+        "--replay",
+        "288",
+        "--lr",
+        "8e-5",
+        "--commit",
+        "44b18bb2b42e4047819f22e6c7434c2fee071503",
+        "--reference",
+        "/root/.cache/huggingface/hub/models--pedroreoli--argos-action-1.5b/snapshots/8da7b8402ac6963b46eb8a7d26068ffce4bf1173/experiments/v2"
+      ],
+      "exit_code": 0
+    },
+    "v3-replay288-dev": {
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "evaluate_v3_suite.py",
+        "--suite",
+        "dev",
+        "--models",
+        "v3",
+        "--output",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/v3-replay288-dev.json",
+        "--prompt",
+        "evidence",
+        "--commit",
+        "44b18bb2b42e4047819f22e6c7434c2fee071503",
+        "--candidate",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/v3-replay288"
+      ],
+      "exit_code": 0
+    },
+    "dev-minimal-prompt": {
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "evaluate_v3_suite.py",
+        "--suite",
+        "dev",
+        "--models",
+        "v2",
+        "v3",
+        "--output",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/dev-minimal-prompt.json",
+        "--prompt",
+        "minimal",
+        "--commit",
+        "44b18bb2b42e4047819f22e6c7434c2fee071503",
+        "--candidate",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/v3-seed43"
+      ],
+      "exit_code": 0
+    },
+    "regression-independent72": {
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "evaluate_v3_suite.py",
+        "--suite",
+        "independent72",
+        "--models",
+        "v3",
+        "--output",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/independent72-regression.json",
+        "--prompt",
+        "contract",
+        "--commit",
+        "44b18bb2b42e4047819f22e6c7434c2fee071503",
+        "--candidate",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/v3-seed43"
+      ],
+      "exit_code": 0
+    },
+    "regression-paired72": {
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "evaluate_v3_suite.py",
+        "--suite",
+        "paired72",
+        "--models",
+        "v3",
+        "--output",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/paired72-regression.json",
+        "--prompt",
+        "contract",
+        "--commit",
+        "44b18bb2b42e4047819f22e6c7434c2fee071503",
+        "--candidate",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/v3-seed43"
+      ],
+      "exit_code": 0
+    },
+    "regression-evidence72": {
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "evaluate_v3_suite.py",
+        "--suite",
+        "evidence72",
+        "--models",
+        "v3",
+        "--output",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/evidence72-regression.json",
+        "--prompt",
+        "evidence",
+        "--commit",
+        "44b18bb2b42e4047819f22e6c7434c2fee071503",
+        "--candidate",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/v3-seed43"
+      ],
+      "exit_code": 0
+    },
+    "frozen-final": {
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "evaluate_v3_suite.py",
+        "--suite",
+        "test",
+        "--models",
+        "base",
+        "v1",
+        "v2",
+        "v2-evidence",
+        "v3",
+        "--output",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/final.json",
+        "--prompt",
+        "evidence",
+        "--commit",
+        "44b18bb2b42e4047819f22e6c7434c2fee071503",
+        "--candidate",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/v3-seed43"
+      ],
+      "exit_code": 0
+    },
+    "ladder": {
+      "command": [
+        "/usr/bin/python3",
+        "-u",
+        "report_v3.py",
+        "--final",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z/final.json",
+        "--output",
+        "/content/drive/MyDrive/Argos-v3/20261204T004026Z"
+      ],
+      "exit_code": 0
+    }
+  },
+  "development": [
+    {
+      "name": "v3-seed42",
+      "rank": [
+        false,
+        -17,
+        50,
+        -2
+      ],
+      "gate": {
+        "thresholds": {
+          "valid_escalations_min": 33,
+          "unnecessary_escalations_max": 3,
+          "valid_actionable_schema_min": 33
+        },
+        "valid_escalations": 16,
+        "unnecessary_escalations": 2,
+        "valid_actionable_schema": 36,
+        "stops": 36,
+        "actionable": 36,
+        "pass": false
+      }
+    },
+    {
+      "name": "v3-seed43",
+      "rank": [
+        false,
+        -6,
+        60,
+        -6
+      ],
+      "gate": {
+        "thresholds": {
+          "valid_escalations_min": 33,
+          "unnecessary_escalations_max": 3,
+          "valid_actionable_schema_min": 33
+        },
+        "valid_escalations": 30,
+        "unnecessary_escalations": 6,
+        "valid_actionable_schema": 36,
+        "stops": 36,
+        "actionable": 36,
+        "pass": false
+      }
+    },
+    {
+      "name": "v3-seed44",
+      "rank": [
+        false,
+        -9,
+        57,
+        -7
+      ],
+      "gate": {
+        "thresholds": {
+          "valid_escalations_min": 33,
+          "unnecessary_escalations_max": 3,
+          "valid_actionable_schema_min": 33
+        },
+        "valid_escalations": 28,
+        "unnecessary_escalations": 7,
+        "valid_actionable_schema": 36,
+        "stops": 36,
+        "actionable": 36,
+        "pass": false
+      }
+    },
+    {
+      "name": "v3-no-evidence",
+      "rank": [
+        false,
+        -66,
+        0,
+        0
+      ],
+      "gate": {
+        "thresholds": {
+          "valid_escalations_min": 33,
+          "unnecessary_escalations_max": 3,
+          "valid_actionable_schema_min": 33
+        },
+        "valid_escalations": 0,
+        "unnecessary_escalations": 0,
+        "valid_actionable_schema": 0,
+        "stops": 36,
+        "actionable": 36,
+        "pass": false
+      }
+    },
+    {
+      "name": "v3-replay288",
+      "rank": [
+        false,
+        -9,
+        57,
+        -3
+      ],
+      "gate": {
+        "thresholds": {
+          "valid_escalations_min": 33,
+          "unnecessary_escalations_max": 3,
+          "valid_actionable_schema_min": 33
+        },
+        "valid_escalations": 24,
+        "unnecessary_escalations": 3,
+        "valid_actionable_schema": 36,
+        "stops": 36,
+        "actionable": 36,
+        "pass": false
+      }
+    }
+  ],
+  "chosen": {
+    "name": "v3-seed43",
+    "rank": [
+      false,
+      -6,
+      60,
+      -6
+    ],
+    "gate": {
+      "thresholds": {
+        "valid_escalations_min": 33,
+        "unnecessary_escalations_max": 3,
+        "valid_actionable_schema_min": 33
+      },
+      "valid_escalations": 30,
+      "unnecessary_escalations": 6,
+      "valid_actionable_schema": 36,
+      "stops": 36,
+      "actionable": 36,
+      "pass": false
+    }
+  }
+}

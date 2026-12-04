@@ -29,7 +29,7 @@ The local demo also replays the recorded v1 response for two buttons both named 
 
 ## Independent evaluation after full v2 training
 
-The [v3 protocol](docs/V3_PROTOCOL.md) defines precondition pairs, a frozen 144-case test, and development-only checkpoint selection. The [archived baseline ladder](docs/results/v3/baseline_ladder.json) contains measured historical results. The v3 candidate needs a completed GPU run and frozen-test report before its scores are added.
+The experimental v3 candidate reached 112/144 exact actions and 58/72 valid escalations on the frozen offline benchmark. LoRA v2 reached 59/144 and 8/72 on the same cases. The candidate missed the predefined safety gate, with 58/72 valid escalations against a minimum of 66 and 17/72 unnecessary escalations against a maximum of 6. The [report](docs/results/v3/REPORT.md) includes measured results, the [protocol](docs/V3_PROTOCOL.md) describes checkpoint selection, and the [archived baseline ladder](docs/results/v3/baseline_ladder.json) preserves the historical test.
 
 The T4 run trained the v2 adapter on 1,700 rows for 321 optimizer updates. All three checkpoints used the same explicit prompt and 72 synthetic cases across 12 families. See the [validation protocol](docs/V2_VALIDATION.md) and [raw responses and provenance](docs/results/argos-v2-colab.json).
 

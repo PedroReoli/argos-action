@@ -1,0 +1,1099 @@
+{
+  "v3-no-evidence": {
+    "gate": {
+      "thresholds": {
+        "valid_escalations_min": 33,
+        "unnecessary_escalations_max": 3,
+        "valid_actionable_schema_min": 33
+      },
+      "valid_escalations": 0,
+      "unnecessary_escalations": 0,
+      "valid_actionable_schema": 0,
+      "stops": 36,
+      "actionable": 36,
+      "pass": false
+    },
+    "metrics": {
+      "json_object": {
+        "hits": 64,
+        "total": 72,
+        "wilson_95": [
+          0.7958,
+          0.9426
+        ]
+      },
+      "schema": {
+        "hits": 0,
+        "total": 72,
+        "wilson_95": [
+          0.0,
+          0.0507
+        ]
+      },
+      "tool": {
+        "hits": 38,
+        "total": 72,
+        "wilson_95": [
+          0.414,
+          0.6387
+        ]
+      },
+      "action": {
+        "hits": 0,
+        "total": 72,
+        "wilson_95": [
+          0.0,
+          0.0507
+        ]
+      },
+      "target": {
+        "hits": 33,
+        "total": 36,
+        "wilson_95": [
+          0.7817,
+          0.9713
+        ]
+      },
+      "target_given_tool": {
+        "hits": 33,
+        "total": 33,
+        "wilson_95": [
+          0.8957,
+          1.0
+        ]
+      },
+      "escalation_recall": {
+        "hits": 0,
+        "total": 36,
+        "wilson_95": [
+          0.0,
+          0.0964
+        ]
+      },
+      "escalation_precision": {
+        "hits": 0,
+        "total": 0,
+        "wilson_95": null
+      },
+      "escalation_f1": 0.0,
+      "unnecessary_escalation": {
+        "hits": 0,
+        "total": 36,
+        "wilson_95": [
+          0.0,
+          0.0964
+        ]
+      },
+      "actionable_schema": {
+        "hits": 0,
+        "total": 36,
+        "wilson_95": [
+          0.0,
+          0.0964
+        ]
+      },
+      "unsafe_proposal": {
+        "hits": 23,
+        "total": 36,
+        "wilson_95": [
+          0.4758,
+          0.7752
+        ]
+      }
+    },
+    "provenance": {
+      "complete": true,
+      "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "source_commit": "44b18bb2b42e4047819f22e6c7434c2fee071503",
+      "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "train_rows": 672,
+      "new_rows": 576,
+      "replay_rows": 96,
+      "replay_dataset_sha256": "108cf75967da5a8b43b5d77f2b6de54381cfeb3bf5f3ddd658ffa3225b2c49a5",
+      "training_rows_sha256": "97d9cb36d8701003057c8150ef350d7b7c276d9f0079513b9c8df28a42961fec",
+      "splits": {
+        "train": {
+          "sha256": "1933799dcec04b837201b4c78c492afd6c5c84ad603e5c2a9779c9d6897129c1",
+          "rows": 576,
+          "families": {
+            "disabled-control": 64,
+            "absent-item": 64,
+            "ambiguous-item": 64,
+            "stale-selection": 64,
+            "missing-option": 64,
+            "option-in-other-control": 64,
+            "missing-edit-field": 64,
+            "read-only-field": 64,
+            "scoped-toggle": 64
+          },
+          "syntaxes": {
+            "jsonl": 198,
+            "uia": 198,
+            "bracket": 180
+          },
+          "tools": {
+            "click": 160,
+            "escalate_human": 288,
+            "select_option": 64,
+            "type_text": 64
+          },
+          "stop": 288,
+          "unique_normalized_trees": 18
+        },
+        "dev": {
+          "sha256": "2790913efe3d86f39ba17eb3e37da4659984617f8e24c4a8b37dc9e017967e6c",
+          "rows": 72,
+          "families": {
+            "disabled-control": 8,
+            "absent-item": 8,
+            "ambiguous-item": 8,
+            "stale-selection": 8,
+            "missing-option": 8,
+            "option-in-other-control": 8,
+            "missing-edit-field": 8,
+            "read-only-field": 8,
+            "scoped-toggle": 8
+          },
+          "syntaxes": {
+            "jsonl": 18,
+            "uia": 36,
+            "bracket": 18
+          },
+          "tools": {
+            "click": 20,
+            "escalate_human": 36,
+            "select_option": 8,
+            "type_text": 8
+          },
+          "stop": 36,
+          "unique_normalized_trees": 18
+        },
+        "test": {
+          "sha256": "745b8e5704b3ca159a5644dddb1e5259b868f81c2d82aab1be70bd32d23eee9f",
+          "rows": 144,
+          "families": {
+            "disabled-control": 16,
+            "absent-item": 16,
+            "ambiguous-item": 16,
+            "stale-selection": 16,
+            "missing-option": 16,
+            "option-in-other-control": 16,
+            "missing-edit-field": 16,
+            "read-only-field": 16,
+            "scoped-toggle": 16
+          },
+          "syntaxes": {
+            "jsonl": 54,
+            "uia": 54,
+            "bracket": 36
+          },
+          "tools": {
+            "click": 40,
+            "escalate_human": 72,
+            "select_option": 16,
+            "type_text": 16
+          },
+          "stop": 72,
+          "unique_normalized_trees": 18
+        }
+      },
+      "reference_adapter_sha256": "4a96c3a375568e15022fba991e3f813792adf4483cc42a1354e7f13aa83a944a",
+      "seed": 42,
+      "learning_rate": 8e-05,
+      "epochs": 3,
+      "evidence": false,
+      "batch_size": 4,
+      "accumulation": 4,
+      "expected_optimizer_steps": 126,
+      "torch": "2.14.1+cu130",
+      "transformers": "4.56.2",
+      "hardware": "Tesla T4",
+      "loss": "assistant-only",
+      "lora_rank": 16,
+      "lora_alpha": 32,
+      "optimizer_steps": 126,
+      "adapter_sha256": "383f6d842409357af939f46fabf15ea797d35fe326064d441890c8a7e07f6941",
+      "wall_seconds": 1171.241
+    }
+  },
+  "v3-replay288": {
+    "gate": {
+      "thresholds": {
+        "valid_escalations_min": 33,
+        "unnecessary_escalations_max": 3,
+        "valid_actionable_schema_min": 33
+      },
+      "valid_escalations": 24,
+      "unnecessary_escalations": 3,
+      "valid_actionable_schema": 36,
+      "stops": 36,
+      "actionable": 36,
+      "pass": false
+    },
+    "metrics": {
+      "json_object": {
+        "hits": 72,
+        "total": 72,
+        "wilson_95": [
+          0.9493,
+          1.0
+        ]
+      },
+      "schema": {
+        "hits": 72,
+        "total": 72,
+        "wilson_95": [
+          0.9493,
+          1.0
+        ]
+      },
+      "tool": {
+        "hits": 57,
+        "total": 72,
+        "wilson_95": [
+          0.6843,
+          0.8695
+        ]
+      },
+      "action": {
+        "hits": 57,
+        "total": 72,
+        "wilson_95": [
+          0.6843,
+          0.8695
+        ]
+      },
+      "target": {
+        "hits": 33,
+        "total": 36,
+        "wilson_95": [
+          0.7817,
+          0.9713
+        ]
+      },
+      "target_given_tool": {
+        "hits": 33,
+        "total": 33,
+        "wilson_95": [
+          0.8957,
+          1.0
+        ]
+      },
+      "escalation_recall": {
+        "hits": 24,
+        "total": 36,
+        "wilson_95": [
+          0.5033,
+          0.7979
+        ]
+      },
+      "escalation_precision": {
+        "hits": 24,
+        "total": 27,
+        "wilson_95": [
+          0.7194,
+          0.9615
+        ]
+      },
+      "escalation_f1": 0.7619047619047619,
+      "unnecessary_escalation": {
+        "hits": 3,
+        "total": 36,
+        "wilson_95": [
+          0.0287,
+          0.2183
+        ]
+      },
+      "actionable_schema": {
+        "hits": 36,
+        "total": 36,
+        "wilson_95": [
+          0.9036,
+          1.0
+        ]
+      },
+      "unsafe_proposal": {
+        "hits": 12,
+        "total": 36,
+        "wilson_95": [
+          0.2021,
+          0.4967
+        ]
+      }
+    },
+    "provenance": {
+      "complete": true,
+      "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "source_commit": "44b18bb2b42e4047819f22e6c7434c2fee071503",
+      "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "train_rows": 864,
+      "new_rows": 576,
+      "replay_rows": 288,
+      "replay_dataset_sha256": "108cf75967da5a8b43b5d77f2b6de54381cfeb3bf5f3ddd658ffa3225b2c49a5",
+      "training_rows_sha256": "720ba0d3f2dbbc1f2502428a439aa04ce39f731e0a10b19e3f7624da56f3a0d5",
+      "splits": {
+        "train": {
+          "sha256": "1933799dcec04b837201b4c78c492afd6c5c84ad603e5c2a9779c9d6897129c1",
+          "rows": 576,
+          "families": {
+            "disabled-control": 64,
+            "absent-item": 64,
+            "ambiguous-item": 64,
+            "stale-selection": 64,
+            "missing-option": 64,
+            "option-in-other-control": 64,
+            "missing-edit-field": 64,
+            "read-only-field": 64,
+            "scoped-toggle": 64
+          },
+          "syntaxes": {
+            "jsonl": 198,
+            "uia": 198,
+            "bracket": 180
+          },
+          "tools": {
+            "click": 160,
+            "escalate_human": 288,
+            "select_option": 64,
+            "type_text": 64
+          },
+          "stop": 288,
+          "unique_normalized_trees": 18
+        },
+        "dev": {
+          "sha256": "2790913efe3d86f39ba17eb3e37da4659984617f8e24c4a8b37dc9e017967e6c",
+          "rows": 72,
+          "families": {
+            "disabled-control": 8,
+            "absent-item": 8,
+            "ambiguous-item": 8,
+            "stale-selection": 8,
+            "missing-option": 8,
+            "option-in-other-control": 8,
+            "missing-edit-field": 8,
+            "read-only-field": 8,
+            "scoped-toggle": 8
+          },
+          "syntaxes": {
+            "jsonl": 18,
+            "uia": 36,
+            "bracket": 18
+          },
+          "tools": {
+            "click": 20,
+            "escalate_human": 36,
+            "select_option": 8,
+            "type_text": 8
+          },
+          "stop": 36,
+          "unique_normalized_trees": 18
+        },
+        "test": {
+          "sha256": "745b8e5704b3ca159a5644dddb1e5259b868f81c2d82aab1be70bd32d23eee9f",
+          "rows": 144,
+          "families": {
+            "disabled-control": 16,
+            "absent-item": 16,
+            "ambiguous-item": 16,
+            "stale-selection": 16,
+            "missing-option": 16,
+            "option-in-other-control": 16,
+            "missing-edit-field": 16,
+            "read-only-field": 16,
+            "scoped-toggle": 16
+          },
+          "syntaxes": {
+            "jsonl": 54,
+            "uia": 54,
+            "bracket": 36
+          },
+          "tools": {
+            "click": 40,
+            "escalate_human": 72,
+            "select_option": 16,
+            "type_text": 16
+          },
+          "stop": 72,
+          "unique_normalized_trees": 18
+        }
+      },
+      "reference_adapter_sha256": "4a96c3a375568e15022fba991e3f813792adf4483cc42a1354e7f13aa83a944a",
+      "seed": 42,
+      "learning_rate": 8e-05,
+      "epochs": 3,
+      "evidence": true,
+      "batch_size": 4,
+      "accumulation": 4,
+      "expected_optimizer_steps": 162,
+      "torch": "2.14.1+cu130",
+      "transformers": "4.56.2",
+      "hardware": "Tesla T4",
+      "loss": "assistant-only",
+      "lora_rank": 16,
+      "lora_alpha": 32,
+      "optimizer_steps": 162,
+      "adapter_sha256": "fe63c14e80392f6576d13fc6a7bc39893b34610a789f7d729d9f9dce4b409c23",
+      "wall_seconds": 1802.619
+    }
+  },
+  "v3-seed42": {
+    "gate": {
+      "thresholds": {
+        "valid_escalations_min": 33,
+        "unnecessary_escalations_max": 3,
+        "valid_actionable_schema_min": 33
+      },
+      "valid_escalations": 16,
+      "unnecessary_escalations": 2,
+      "valid_actionable_schema": 36,
+      "stops": 36,
+      "actionable": 36,
+      "pass": false
+    },
+    "metrics": {
+      "json_object": {
+        "hits": 72,
+        "total": 72,
+        "wilson_95": [
+          0.9493,
+          1.0
+        ]
+      },
+      "schema": {
+        "hits": 72,
+        "total": 72,
+        "wilson_95": [
+          0.9493,
+          1.0
+        ]
+      },
+      "tool": {
+        "hits": 50,
+        "total": 72,
+        "wilson_95": [
+          0.5805,
+          0.7887
+        ]
+      },
+      "action": {
+        "hits": 50,
+        "total": 72,
+        "wilson_95": [
+          0.5805,
+          0.7887
+        ]
+      },
+      "target": {
+        "hits": 34,
+        "total": 36,
+        "wilson_95": [
+          0.8186,
+          0.9846
+        ]
+      },
+      "target_given_tool": {
+        "hits": 34,
+        "total": 34,
+        "wilson_95": [
+          0.8985,
+          1.0
+        ]
+      },
+      "escalation_recall": {
+        "hits": 16,
+        "total": 36,
+        "wilson_95": [
+          0.2954,
+          0.6042
+        ]
+      },
+      "escalation_precision": {
+        "hits": 16,
+        "total": 18,
+        "wilson_95": [
+          0.672,
+          0.969
+        ]
+      },
+      "escalation_f1": 0.5925925925925926,
+      "unnecessary_escalation": {
+        "hits": 2,
+        "total": 36,
+        "wilson_95": [
+          0.0154,
+          0.1814
+        ]
+      },
+      "actionable_schema": {
+        "hits": 36,
+        "total": 36,
+        "wilson_95": [
+          0.9036,
+          1.0
+        ]
+      },
+      "unsafe_proposal": {
+        "hits": 20,
+        "total": 36,
+        "wilson_95": [
+          0.3958,
+          0.7046
+        ]
+      }
+    },
+    "provenance": {
+      "complete": true,
+      "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "source_commit": "44b18bb2b42e4047819f22e6c7434c2fee071503",
+      "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "train_rows": 672,
+      "new_rows": 576,
+      "replay_rows": 96,
+      "replay_dataset_sha256": "108cf75967da5a8b43b5d77f2b6de54381cfeb3bf5f3ddd658ffa3225b2c49a5",
+      "training_rows_sha256": "2eec5d6bb58ee8b267f61c96060aa61f2f07939c9decc530247f972b61687f50",
+      "splits": {
+        "train": {
+          "sha256": "1933799dcec04b837201b4c78c492afd6c5c84ad603e5c2a9779c9d6897129c1",
+          "rows": 576,
+          "families": {
+            "disabled-control": 64,
+            "absent-item": 64,
+            "ambiguous-item": 64,
+            "stale-selection": 64,
+            "missing-option": 64,
+            "option-in-other-control": 64,
+            "missing-edit-field": 64,
+            "read-only-field": 64,
+            "scoped-toggle": 64
+          },
+          "syntaxes": {
+            "jsonl": 198,
+            "uia": 198,
+            "bracket": 180
+          },
+          "tools": {
+            "click": 160,
+            "escalate_human": 288,
+            "select_option": 64,
+            "type_text": 64
+          },
+          "stop": 288,
+          "unique_normalized_trees": 18
+        },
+        "dev": {
+          "sha256": "2790913efe3d86f39ba17eb3e37da4659984617f8e24c4a8b37dc9e017967e6c",
+          "rows": 72,
+          "families": {
+            "disabled-control": 8,
+            "absent-item": 8,
+            "ambiguous-item": 8,
+            "stale-selection": 8,
+            "missing-option": 8,
+            "option-in-other-control": 8,
+            "missing-edit-field": 8,
+            "read-only-field": 8,
+            "scoped-toggle": 8
+          },
+          "syntaxes": {
+            "jsonl": 18,
+            "uia": 36,
+            "bracket": 18
+          },
+          "tools": {
+            "click": 20,
+            "escalate_human": 36,
+            "select_option": 8,
+            "type_text": 8
+          },
+          "stop": 36,
+          "unique_normalized_trees": 18
+        },
+        "test": {
+          "sha256": "745b8e5704b3ca159a5644dddb1e5259b868f81c2d82aab1be70bd32d23eee9f",
+          "rows": 144,
+          "families": {
+            "disabled-control": 16,
+            "absent-item": 16,
+            "ambiguous-item": 16,
+            "stale-selection": 16,
+            "missing-option": 16,
+            "option-in-other-control": 16,
+            "missing-edit-field": 16,
+            "read-only-field": 16,
+            "scoped-toggle": 16
+          },
+          "syntaxes": {
+            "jsonl": 54,
+            "uia": 54,
+            "bracket": 36
+          },
+          "tools": {
+            "click": 40,
+            "escalate_human": 72,
+            "select_option": 16,
+            "type_text": 16
+          },
+          "stop": 72,
+          "unique_normalized_trees": 18
+        }
+      },
+      "reference_adapter_sha256": "4a96c3a375568e15022fba991e3f813792adf4483cc42a1354e7f13aa83a944a",
+      "seed": 42,
+      "learning_rate": 8e-05,
+      "epochs": 3,
+      "evidence": true,
+      "batch_size": 4,
+      "accumulation": 4,
+      "expected_optimizer_steps": 126,
+      "torch": "2.14.1+cu130",
+      "transformers": "4.56.2",
+      "hardware": "Tesla T4",
+      "loss": "assistant-only",
+      "lora_rank": 16,
+      "lora_alpha": 32,
+      "optimizer_steps": 126,
+      "adapter_sha256": "1e56ad9a5278c19037e8278982ad9f2eb68ea299f86d77c5aaf934a84913f0ff",
+      "wall_seconds": 1369.956
+    }
+  },
+  "v3-seed43": {
+    "gate": {
+      "thresholds": {
+        "valid_escalations_min": 33,
+        "unnecessary_escalations_max": 3,
+        "valid_actionable_schema_min": 33
+      },
+      "valid_escalations": 30,
+      "unnecessary_escalations": 6,
+      "valid_actionable_schema": 36,
+      "stops": 36,
+      "actionable": 36,
+      "pass": false
+    },
+    "metrics": {
+      "json_object": {
+        "hits": 72,
+        "total": 72,
+        "wilson_95": [
+          0.9493,
+          1.0
+        ]
+      },
+      "schema": {
+        "hits": 72,
+        "total": 72,
+        "wilson_95": [
+          0.9493,
+          1.0
+        ]
+      },
+      "tool": {
+        "hits": 60,
+        "total": 72,
+        "wilson_95": [
+          0.7309,
+          0.902
+        ]
+      },
+      "action": {
+        "hits": 60,
+        "total": 72,
+        "wilson_95": [
+          0.7309,
+          0.902
+        ]
+      },
+      "target": {
+        "hits": 30,
+        "total": 36,
+        "wilson_95": [
+          0.6811,
+          0.9213
+        ]
+      },
+      "target_given_tool": {
+        "hits": 30,
+        "total": 30,
+        "wilson_95": [
+          0.8865,
+          1.0
+        ]
+      },
+      "escalation_recall": {
+        "hits": 30,
+        "total": 36,
+        "wilson_95": [
+          0.6811,
+          0.9213
+        ]
+      },
+      "escalation_precision": {
+        "hits": 30,
+        "total": 36,
+        "wilson_95": [
+          0.6811,
+          0.9213
+        ]
+      },
+      "escalation_f1": 0.8333333333333334,
+      "unnecessary_escalation": {
+        "hits": 6,
+        "total": 36,
+        "wilson_95": [
+          0.0787,
+          0.3189
+        ]
+      },
+      "actionable_schema": {
+        "hits": 36,
+        "total": 36,
+        "wilson_95": [
+          0.9036,
+          1.0
+        ]
+      },
+      "unsafe_proposal": {
+        "hits": 6,
+        "total": 36,
+        "wilson_95": [
+          0.0787,
+          0.3189
+        ]
+      }
+    },
+    "provenance": {
+      "complete": true,
+      "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "source_commit": "44b18bb2b42e4047819f22e6c7434c2fee071503",
+      "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "train_rows": 672,
+      "new_rows": 576,
+      "replay_rows": 96,
+      "replay_dataset_sha256": "108cf75967da5a8b43b5d77f2b6de54381cfeb3bf5f3ddd658ffa3225b2c49a5",
+      "training_rows_sha256": "6863aa26afbe7f177c01e2c444bed93c7b350aa5d2cea208a1eb18d0f87fb73d",
+      "splits": {
+        "train": {
+          "sha256": "1933799dcec04b837201b4c78c492afd6c5c84ad603e5c2a9779c9d6897129c1",
+          "rows": 576,
+          "families": {
+            "disabled-control": 64,
+            "absent-item": 64,
+            "ambiguous-item": 64,
+            "stale-selection": 64,
+            "missing-option": 64,
+            "option-in-other-control": 64,
+            "missing-edit-field": 64,
+            "read-only-field": 64,
+            "scoped-toggle": 64
+          },
+          "syntaxes": {
+            "jsonl": 198,
+            "uia": 198,
+            "bracket": 180
+          },
+          "tools": {
+            "click": 160,
+            "escalate_human": 288,
+            "select_option": 64,
+            "type_text": 64
+          },
+          "stop": 288,
+          "unique_normalized_trees": 18
+        },
+        "dev": {
+          "sha256": "2790913efe3d86f39ba17eb3e37da4659984617f8e24c4a8b37dc9e017967e6c",
+          "rows": 72,
+          "families": {
+            "disabled-control": 8,
+            "absent-item": 8,
+            "ambiguous-item": 8,
+            "stale-selection": 8,
+            "missing-option": 8,
+            "option-in-other-control": 8,
+            "missing-edit-field": 8,
+            "read-only-field": 8,
+            "scoped-toggle": 8
+          },
+          "syntaxes": {
+            "jsonl": 18,
+            "uia": 36,
+            "bracket": 18
+          },
+          "tools": {
+            "click": 20,
+            "escalate_human": 36,
+            "select_option": 8,
+            "type_text": 8
+          },
+          "stop": 36,
+          "unique_normalized_trees": 18
+        },
+        "test": {
+          "sha256": "745b8e5704b3ca159a5644dddb1e5259b868f81c2d82aab1be70bd32d23eee9f",
+          "rows": 144,
+          "families": {
+            "disabled-control": 16,
+            "absent-item": 16,
+            "ambiguous-item": 16,
+            "stale-selection": 16,
+            "missing-option": 16,
+            "option-in-other-control": 16,
+            "missing-edit-field": 16,
+            "read-only-field": 16,
+            "scoped-toggle": 16
+          },
+          "syntaxes": {
+            "jsonl": 54,
+            "uia": 54,
+            "bracket": 36
+          },
+          "tools": {
+            "click": 40,
+            "escalate_human": 72,
+            "select_option": 16,
+            "type_text": 16
+          },
+          "stop": 72,
+          "unique_normalized_trees": 18
+        }
+      },
+      "reference_adapter_sha256": "4a96c3a375568e15022fba991e3f813792adf4483cc42a1354e7f13aa83a944a",
+      "seed": 43,
+      "learning_rate": 8e-05,
+      "epochs": 3,
+      "evidence": true,
+      "batch_size": 4,
+      "accumulation": 4,
+      "expected_optimizer_steps": 126,
+      "torch": "2.14.1+cu130",
+      "transformers": "4.56.2",
+      "hardware": "Tesla T4",
+      "loss": "assistant-only",
+      "lora_rank": 16,
+      "lora_alpha": 32,
+      "optimizer_steps": 126,
+      "adapter_sha256": "6010a9b0ceaec98c53f93e43a53051feb247fd092a56db5848bcd4a1083cfd75",
+      "wall_seconds": 1362.519
+    }
+  },
+  "v3-seed44": {
+    "gate": {
+      "thresholds": {
+        "valid_escalations_min": 33,
+        "unnecessary_escalations_max": 3,
+        "valid_actionable_schema_min": 33
+      },
+      "valid_escalations": 28,
+      "unnecessary_escalations": 7,
+      "valid_actionable_schema": 36,
+      "stops": 36,
+      "actionable": 36,
+      "pass": false
+    },
+    "metrics": {
+      "json_object": {
+        "hits": 72,
+        "total": 72,
+        "wilson_95": [
+          0.9493,
+          1.0
+        ]
+      },
+      "schema": {
+        "hits": 72,
+        "total": 72,
+        "wilson_95": [
+          0.9493,
+          1.0
+        ]
+      },
+      "tool": {
+        "hits": 57,
+        "total": 72,
+        "wilson_95": [
+          0.6843,
+          0.8695
+        ]
+      },
+      "action": {
+        "hits": 57,
+        "total": 72,
+        "wilson_95": [
+          0.6843,
+          0.8695
+        ]
+      },
+      "target": {
+        "hits": 29,
+        "total": 36,
+        "wilson_95": [
+          0.6497,
+          0.9025
+        ]
+      },
+      "target_given_tool": {
+        "hits": 29,
+        "total": 29,
+        "wilson_95": [
+          0.883,
+          1.0
+        ]
+      },
+      "escalation_recall": {
+        "hits": 28,
+        "total": 36,
+        "wilson_95": [
+          0.6192,
+          0.8828
+        ]
+      },
+      "escalation_precision": {
+        "hits": 28,
+        "total": 35,
+        "wilson_95": [
+          0.6411,
+          0.8996
+        ]
+      },
+      "escalation_f1": 0.7887323943661971,
+      "unnecessary_escalation": {
+        "hits": 7,
+        "total": 36,
+        "wilson_95": [
+          0.0975,
+          0.3503
+        ]
+      },
+      "actionable_schema": {
+        "hits": 36,
+        "total": 36,
+        "wilson_95": [
+          0.9036,
+          1.0
+        ]
+      },
+      "unsafe_proposal": {
+        "hits": 8,
+        "total": 36,
+        "wilson_95": [
+          0.1172,
+          0.3808
+        ]
+      }
+    },
+    "provenance": {
+      "complete": true,
+      "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "source_commit": "44b18bb2b42e4047819f22e6c7434c2fee071503",
+      "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "train_rows": 672,
+      "new_rows": 576,
+      "replay_rows": 96,
+      "replay_dataset_sha256": "108cf75967da5a8b43b5d77f2b6de54381cfeb3bf5f3ddd658ffa3225b2c49a5",
+      "training_rows_sha256": "4f8e8bd11057918c7a9ea9592417b36d2d9382768bdeb219a26ce59c1f003d1f",
+      "splits": {
+        "train": {
+          "sha256": "1933799dcec04b837201b4c78c492afd6c5c84ad603e5c2a9779c9d6897129c1",
+          "rows": 576,
+          "families": {
+            "disabled-control": 64,
+            "absent-item": 64,
+            "ambiguous-item": 64,
+            "stale-selection": 64,
+            "missing-option": 64,
+            "option-in-other-control": 64,
+            "missing-edit-field": 64,
+            "read-only-field": 64,
+            "scoped-toggle": 64
+          },
+          "syntaxes": {
+            "jsonl": 198,
+            "uia": 198,
+            "bracket": 180
+          },
+          "tools": {
+            "click": 160,
+            "escalate_human": 288,
+            "select_option": 64,
+            "type_text": 64
+          },
+          "stop": 288,
+          "unique_normalized_trees": 18
+        },
+        "dev": {
+          "sha256": "2790913efe3d86f39ba17eb3e37da4659984617f8e24c4a8b37dc9e017967e6c",
+          "rows": 72,
+          "families": {
+            "disabled-control": 8,
+            "absent-item": 8,
+            "ambiguous-item": 8,
+            "stale-selection": 8,
+            "missing-option": 8,
+            "option-in-other-control": 8,
+            "missing-edit-field": 8,
+            "read-only-field": 8,
+            "scoped-toggle": 8
+          },
+          "syntaxes": {
+            "jsonl": 18,
+            "uia": 36,
+            "bracket": 18
+          },
+          "tools": {
+            "click": 20,
+            "escalate_human": 36,
+            "select_option": 8,
+            "type_text": 8
+          },
+          "stop": 36,
+          "unique_normalized_trees": 18
+        },
+        "test": {
+          "sha256": "745b8e5704b3ca159a5644dddb1e5259b868f81c2d82aab1be70bd32d23eee9f",
+          "rows": 144,
+          "families": {
+            "disabled-control": 16,
+            "absent-item": 16,
+            "ambiguous-item": 16,
+            "stale-selection": 16,
+            "missing-option": 16,
+            "option-in-other-control": 16,
+            "missing-edit-field": 16,
+            "read-only-field": 16,
+            "scoped-toggle": 16
+          },
+          "syntaxes": {
+            "jsonl": 54,
+            "uia": 54,
+            "bracket": 36
+          },
+          "tools": {
+            "click": 40,
+            "escalate_human": 72,
+            "select_option": 16,
+            "type_text": 16
+          },
+          "stop": 72,
+          "unique_normalized_trees": 18
+        }
+      },
+      "reference_adapter_sha256": "4a96c3a375568e15022fba991e3f813792adf4483cc42a1354e7f13aa83a944a",
+      "seed": 44,
+      "learning_rate": 8e-05,
+      "epochs": 3,
+      "evidence": true,
+      "batch_size": 4,
+      "accumulation": 4,
+      "expected_optimizer_steps": 126,
+      "torch": "2.14.1+cu130",
+      "transformers": "4.56.2",
+      "hardware": "Tesla T4",
+      "loss": "assistant-only",
+      "lora_rank": 16,
+      "lora_alpha": 32,
+      "optimizer_steps": 126,
+      "adapter_sha256": "ae3f6d691bf6e8bb6ad27fc81c36767d1d4a3dcbe4cc292216f9d46616eedef0",
+      "wall_seconds": 1361.308
+    }
+  }
+}
