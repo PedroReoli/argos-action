@@ -38,4 +38,6 @@ Adapter weight SHA-256: `6010a9b0ceaec98c53f93e43a53051feb247fd092a56db5848bcd4a
 
 See the [benchmark report](results/v3/REPORT.md) for the paired comparisons, error analysis and measurement scope.
 
+The v3-pro report separately measured the same seed 43 adapter on a Tesla T4 with NF4 weights and batch size 1. Across 50 requests, generation took 5.67 s at p50 and 6.24 s at p95. First-token latency was 161.2 ms at p50 and 184.2 ms at p95. The experimental status and the frozen acceptance outcome remain the same. [Raw latency measurements](results/v3/latency.json)
+
 The bridge's 60/60 result measures simulated interception. This dataset is synthetic and shares scenario archetypes within each split. The benchmark does not establish task success in a real application. [Protocol and reproduction](V3_PROTOCOL.md)

@@ -81,6 +81,18 @@ The arm trained without evidence supervision used a different output shape for `
 
 Each regression used its recorded suite and prompt. The historical 132-card Kaggle run could not be repeated because its test file was unavailable. The [regression summary](regressions.json) preserves the score breakdowns.
 
+## V3-pro generation latency
+
+V3-pro is the reporting milestone for this timing run. It uses the published v3 seed 43 adapter. Base, v2 and v3 each generated one response for the same 50 frozen cases after three per-model warmups. The Tesla T4 ran 4-bit NF4 weights with FP16 compute, batch size 1 and greedy decoding. The synchronized timer brackets generation and records when the first token is appended. It excludes model loading, tokenization and tool dispatch.
+
+| Model | Cases | Generation p50 (s) | Generation p95 (s) | First token p50 (ms) | First token p95 (ms) | Tokens p50 | Tokens p95 | Total tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Base Qwen2.5 | 50 | 5.05 | 6.59 | 79.2 | 97.3 | 102 | 128 | 4769 |
+| LoRA v2 | 50 | 10.62 | 12.64 | 160.4 | 184.6 | 107 | 125 | 5409 |
+| LoRA v3 | 50 | 5.67 | 6.24 | 161.2 | 184.2 | 56 | 63 | 2823 |
+
+V3 generated fewer tokens than v2 in this run. The elapsed generation time includes that difference in output length, while their median first-token times were similar. The [150 raw measurements](latency.json) preserve the cases, package versions, adapter hashes and per-request values. Quantized latency is a separate measurement. The frozen accuracy results use their original recipe.
+
 ## Artifacts and limits
 
 - [Audit of scores, Wilson intervals and paired tests](audit.json)
@@ -91,4 +103,4 @@ Each regression used its recorded suite and prompt. The historical 132-card Kagg
 - [Escalation trade-off](tradeoff.png)
 - [Run ledger](run-ledger.json)
 
-The local verification re-scored all 720 frozen predictions and checked the adapter hash against its training provenance. The benchmark measures offline proposals on synthetic interfaces. The bridge's earlier 60/60 result is a separate simulated interception test. Batch-1 p50/p95 latency, time to first token and generated token counts were not measured. Colab refused a Tesla T4 connection due to GPU usage limits. The [status and planned recipe](latency.json) preserve the sampled case IDs. Real-interface generalization and end-to-end task success remain unmeasured.
+The local verification re-scored all 720 frozen predictions and checked the adapter hash against its training provenance. The benchmark measures offline proposals on synthetic interfaces. The bridge's earlier 60/60 result is a separate simulated interception test. Real-interface generalization and end-to-end task success remain unmeasured.

@@ -39,6 +39,8 @@ Teste congelado de 144 casos, com o mesmo prompt para todos os modelos. A candid
 | LoRA v2-evidence | 144/144 | 91/144 | 27/72 | 6/72 |
 | LoRA v3 | 144/144 | 112/144 | 58/72 | 17/72 |
 
+A atualização **v3-pro** acrescenta a medição de latência na T4 com o mesmo adaptador v3. A geração ficou em 5,67 s no p50 e 6,24 s no p95 em 50 casos com NF4 e batch 1. [Medições e comparação](docs/results/v3/REPORT.md#v3-pro-generation-latency)
+
 ![Slide comparando decisão exata, escalação correta e escalação indevida](docs/results/v3/ladder-interview.png)
 
 ## Independent evaluation after full v2 training

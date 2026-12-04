@@ -91,7 +91,17 @@ A v2-evidence acertou 64/72 decisões acionáveis e fez 27/72 escalações corre
 
 Rodei o verificador sobre as 144 propostas salvas. O replay assume que um bloqueio vira escalação e usa a mesma captura estruturada antes do despacho. A combinação passou de 58/72 para **70/72 escalações corretas**. Barrou **8/8** casos de opção no seletor vizinho e outros quatro de opção indisponível. Mudou **0/17** escalações indevidas. As duas perdas restantes ocorrem quando o modelo aponta para outro item que está selecionado. A checagem confirma o estado do ID proposto, sem conferir se seu nome coincide com o solicitado. [Replay completo](results/v3/verifier-replay.json)
 
-**Latência p50/p95, primeiro token e tokens gerados no ensaio de latência: não medidos.** O Colab recusou a conexão à T4 por limite de uso de GPU. A receita prevista registra 50 casos, batch 1, geração determinística e NF4 com computação em FP16. Os tempos por lote da avaliação original não entram nessa medição. [Status e IDs planejados](results/v3/latency.json)
+### Latência da v3-pro
+
+**v3-pro** identifica a entrega do benchmark com a medição de latência. O adaptador é o mesmo LoRA v3, seed 43. Na Tesla T4 do Colab, medi uma geração para cada um dos mesmos 50 casos por modelo, após três aquecimentos por checkpoint. A base foi carregada em NF4, com computação FP16 e batch 1. O prompt foi o do teste congelado e a geração foi determinística. Registrei o tempo de geração e o primeiro token com sincronização CUDA. Carregamento, tokenização e despacho ficaram fora da medição.
+
+| Modelo | Casos | Geração p50 (s) | Geração p95 (s) | Primeiro token p50 (ms) | Primeiro token p95 (ms) | Tokens p50 | Tokens p95 | Tokens totais |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Base Qwen2.5 | 50 | 5,05 | 6,59 | 79,2 | 97,3 | 102 | 128 | 4769 |
+| LoRA v2 | 50 | 10,62 | 12,64 | 160,4 | 184,6 | 107 | 125 | 5409 |
+| LoRA v3 | 50 | 5,67 | 6,24 | 161,2 | 184,2 | 56 | 63 | 2823 |
+
+A v3 teve menor p50 e p95 de geração que a v2 neste ensaio. A mediana do primeiro token ficou próxima, e a v3 gerou 56 tokens no p50, ante 107 na v2. A comparação, portanto, inclui a diferença no comprimento das respostas. As 150 requisições e os percentis recalculados estão no JSON. Ambiente de execução com PyTorch 2.14.1+cu130, CUDA 13.0, Transformers 4.56.2, PEFT 0.17.1 e bitsandbytes 0.48.1. [Medições brutas](results/v3/latency.json)
 
 ## Limitações e próximos passos
 
@@ -156,6 +166,6 @@ Num produto de acesso remoto, o modelo propõe uma ação. O executor lê novame
 - [Predições congeladas](results/v3/final.json) · [Auditoria e diferenças pareadas](results/v3/audit.json) · [Escada em JSON](results/v3/ladder.json)
 - [Desenvolvimento](results/v3/development.json) · [Registro das rodadas](results/v3/run-ledger.json) · [Regressões](results/v3/regressions.json)
 - [Agregados dos 132 cartões](results/v3/historical-132.json) · [Rerun histórico em T4](results/v3/baseline-rerun-colab.json) · [Baseline histórico](results/v3/baseline_ladder.json)
-- [Análise de casos](results/v3/ERROR_ANALYSIS.md) · [Replay do verificador](results/v3/verifier-replay.json) · [Status da latência](results/v3/latency.json)
+- [Análise de casos](results/v3/ERROR_ANALYSIS.md) · [Replay do verificador](results/v3/verifier-replay.json) · [Medições de latência](results/v3/latency.json)
 - [Gráfico completo](results/v3/ladder.png) · [Slide 16:9](results/v3/ladder-interview.png) · [Gráfico de trade-off](results/v3/tradeoff.png)
 - [Relatório técnico](results/v3/REPORT.md) · [Protocolo](V3_PROTOCOL.md) · [Model card](MODEL_CARD_V3.md)
