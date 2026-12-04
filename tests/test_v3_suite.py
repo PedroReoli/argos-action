@@ -2,6 +2,8 @@ import json
 import unittest
 
 from argos_holdout_v3 import make_cases, normal_shape, verify_manifest
+from argos_mcp_bridge import ArgosPrediction
+from argos_v3_preconditions import Control, precondition_failure
 from benchmark_argos import score
 from evaluate_v3_suite import gate, mcnemar, proposed_tool, summarize
 
@@ -37,3 +39,18 @@ class V3SuiteTests(unittest.TestCase):
         old = [{'id': 'a', 'metrics': {'action': False}}, {'id': 'b', 'metrics': {'action': True}}]
         new = [{'id': 'b', 'metrics': {'action': True}}, {'id': 'a', 'metrics': {'action': True}}]
         self.assertEqual(mcnemar(old, new, 'action'), {'gains': 1, 'losses': 0, 'p_exact_two_sided': 1.0})
+
+    def test_host_checks_the_option_on_the_proposed_control(self):
+        proposal = ArgosPrediction.from_raw(json.dumps({'thought': 'Select size',
+            'tool_call': {'tool': 'select_option', 'arguments': {'element_id': 'target', 'option': 'Medium'}},
+            'verification_predicate': {}}))
+        controls = (Control('target', 'editor', True, options=('Small',)),
+                    Control('distractor', 'export', True, options=('Medium',)))
+        self.assertEqual(precondition_failure(proposal, controls, proposed_snapshot='1', current_snapshot='1'),
+                         'option_unavailable_in_target')
+        self.assertEqual(precondition_failure(proposal, controls, proposed_snapshot='1', current_snapshot='2'),
+                         'snapshot_changed')
+        self.assertEqual(precondition_failure(proposal, controls, proposed_snapshot='1', current_snapshot='1', required_scope='export'),
+                         'wrong_scope')
+        ready = (Control('target', 'editor', True, options=('Medium',)),)
+        self.assertIsNone(precondition_failure(proposal, ready, proposed_snapshot='1', current_snapshot='1'))
