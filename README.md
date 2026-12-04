@@ -27,9 +27,21 @@ The catalog demo runs the Python bridge on a prepared proposal, applies only the
 
 The local demo also replays the recorded v1 response for two buttons both named **Details**. The Python bridge converts the saved response, then the browser verifies that only the correct product details opened. The same replay stops when the recorded target disappears. [Replay the recorded response](docs/BENCHMARK_PILOT.md#replay-a-recorded-model-response)
 
-## Independent evaluation after full v2 training
+## Evolução v1 → v3
 
-The experimental v3 candidate reached 112/144 exact actions and 58/72 valid escalations on the frozen offline benchmark. LoRA v2 reached 59/144 and 8/72 on the same cases. The candidate missed the predefined safety gate, with 58/72 valid escalations against a minimum of 66 and 17/72 unnecessary escalations against a maximum of 6. The [report](docs/results/v3/REPORT.md) includes measured results, the [protocol](docs/V3_PROTOCOL.md) describes checkpoint selection, and the [archived baseline ladder](docs/results/v3/baseline_ladder.json) preserves the historical test.
+Teste congelado de 144 casos, com o mesmo prompt para todos os modelos. A candidata v3 reprovou nos critérios de escalação. Veja o [documento comparativo e roteiro de entrevista](docs/ARGOS_EVOLUTION.md) e o [relatório auditado](docs/results/v3/REPORT.md).
+
+| Modelo | Schema | Decisão exata | Escalação correta | Escalação indevida |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Base Qwen2.5 | 97/144 | 33/144 | 8/72 | 1/72 |
+| LoRA v1 | 45/144 | 26/144 | 7/72 | 1/72 |
+| LoRA v2 | 137/144 | 59/144 | 8/72 | 2/72 |
+| LoRA v2-evidence | 144/144 | 91/144 | 27/72 | 6/72 |
+| LoRA v3 | 144/144 | 112/144 | 58/72 | 17/72 |
+
+![Slide comparando decisão exata, escalação correta e escalação indevida](docs/results/v3/ladder-interview.png)
+
+## Independent evaluation after full v2 training
 
 The T4 run trained the v2 adapter on 1,700 rows for 321 optimizer updates. All three checkpoints used the same explicit prompt and 72 synthetic cases across 12 families. See the [validation protocol](docs/V2_VALIDATION.md) and [raw responses and provenance](docs/results/argos-v2-colab.json).
 
